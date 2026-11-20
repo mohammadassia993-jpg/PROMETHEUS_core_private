@@ -310,3 +310,14 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision commit: 1858e536d56e40f89c7faab268d9e93c54d2fbe9
 - Scope: central API/integration registry; API gateway governance and resilience; identity and authorization of connected parties; request/response validation; replay and duplicate protection; rate limits; webhook security; data minimization and protection; external-provider governance and replaceability; interface versioning; anomaly monitoring; resilient failure handling; outbound connection controls; incident response; roles and responsibilities; integrations and mandatory tests.
 - Continuation point: next section 11.38.
+
+
+## Section 11.38 — Secrets, Credentials & Cryptographic Key Management System
+- Status: Approved in principle under the general design-approval rule; open to review and refinement during the comprehensive architectural review (no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md`
+- Source commit: 2567ceeae60a8a61f0bfee48c6bd1c6e9b663854
+- Source verification: fetched from GitHub on `main`; saved content length matched the submitted source (16,790 characters), with opening and closing text checked.
+- Decision record: `docs/decisions/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: c11b024c6b9de02bb1c3a5e7c90bd4860b7a1590
+- Scope: centralized secret storage; secure credential and key lifecycle; prohibition of exposed secrets in code, repositories, logs and AI context; key/data separation; least-privilege and temporary access; project isolation; rotation and revocation; certificate and signing-key governance; password handling; backup and recovery; insider-risk controls; provider portability; cryptographic agility; audit records; mandatory security tests; risk-based autonomy and integrations.
+- Continuation point: next section 11.39.
