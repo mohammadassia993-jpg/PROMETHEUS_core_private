@@ -244,3 +244,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; exact full-text comparison passed (7,346 characters).
 - Scope: central source registry and classification; source trust and data-quality assessment; cross-validation; provenance and transformation lineage; detection of misleading, stale or poisoned data; freshness and usage policies; conflict handling; internal knowledge governance; agent-generated data controls; data incidents; mandatory tests; integrations and future extensibility.
 - Continuation point: next section 11.32.
+
+
+## Section 11.32 — Agent Context Engineering, Management & Isolation System
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_32_AGENT_CONTEXT_ENGINEERING_MANAGEMENT_ISOLATION.md`
+- Commit: 40903574941b6c34252ae7a64465eca4ec743545
+- Verification: fetched from GitHub on `main`; exact full-text comparison passed (9,146 characters).
+- Scope: separation of context, memory and knowledge; dynamic context construction and classification; instruction/data separation; agent, project and client isolation; context limits and handoff summaries; conflict handling and context invalidation; sensitive-data minimization; provenance; temporary and reusable contexts; quality monitoring; mandatory tests; integrations and future extensibility.
+- Continuation point: next section 11.33.
