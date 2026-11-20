@@ -253,3 +253,15 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; exact full-text comparison passed (9,146 characters).
 - Scope: separation of context, memory and knowledge; dynamic context construction and classification; instruction/data separation; agent, project and client isolation; context limits and handoff summaries; conflict handling and context invalidation; sensitive-data minimization; provenance; temporary and reusable contexts; quality monitoring; mandatory tests; integrations and future extensibility.
 - Continuation point: next section 11.33.
+
+
+## Section 11.33 — Agent Identity Assurance, Integrity & Anti-Impersonation System
+- Status: Approved in principle under the general design-approval rule (architectural approval only; no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_INTEGRITY_ANTI_IMPERSONATION.md`
+- Source commit: c46e795e3248b1b01e7f2720ca321c07a0fda71e
+- Source verification: fetched from GitHub on `main`; exact full-text comparison passed (9,019 characters).
+- Decision record: `docs/decisions/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: bc06b9e5e04f8d5b74bdb6a6420f1d3ef02b5038
+- Decision verification: true
+- Scope: unique agent identities; issuance and authenticity; identity integrity; separation of identity and authorization; delegation chains; signed/traceable messages and results; runtime integrity; credential protection; impersonation detection; lifecycle and compromise response; distinct agent/model/tool/user identities; audit trail; risk-based verification; mandatory tests and integrations.
+- Continuation point: next section 11.34.
