@@ -226,3 +226,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; exact full-text comparison passed (8,693 characters).
 - Scope: normal, adversarial and stress testing; isolated test environments; instruction-injection and manipulation resistance; conflict-of-interest and collusion checks; load, outage and failure testing; autonomy-boundary and output-reliability checks; multi-agent collaboration; self-healing tests; compound scenarios; result matrices; security-failure gates; continuous retesting; anti-evaluation-gaming controls; integrations, mandatory pre-approval tests and future extensibility.
 - Continuation point: next section 11.30.
+
+
+## Section 11.30 — Agent Tools Governance, Tool Security & Lifecycle Management
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md`
+- Commit: 21026e80793a5d42ef71e5e8f8b39b23cc1f6bf2
+- Verification: fetched from GitHub on `main`; exact full-text comparison passed (9,545 characters).
+- Scope: central tool registry and classification; tool lifecycle; trust and security assessment; least privilege and runtime isolation; secrets management; versioning and updates; malicious-tool detection; dependency mapping; alternatives and replacement; usage, performance, cost and license monitoring; tool states and emergency shutdown; governance anti-tampering; integrations, mandatory tests and future extensibility.
+- Continuation point: next section 11.31.
