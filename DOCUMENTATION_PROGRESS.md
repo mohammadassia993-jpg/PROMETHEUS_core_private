@@ -49,3 +49,11 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Read-back verification: successful; fetched content length 6743 characters; beginning and ending match the submitted text.
 - Status: source text saved and verified. This does not imply architectural approval of every proposal in the text; proposal/approval status must be tracked separately.
 - Next transfer point: continue from the material immediately following “اقتراح معماري” in the user's original document. Do not jump to section 45.
+
+
+## قرار AF-001 — الإنشاء الديناميكي للوكلاء
+- الحالة: معتمد مبدئياً من المستخدم.
+- الملف المحفوظ: `docs/decisions/AF-001_DYNAMIC_AGENT_CREATION.md`
+- Commit الحفظ: `9d487b965c0edb478d0b10fff1a00efda5e72bc4`
+- التحقق: أُعيدت قراءة الملف من GitHub وتأكد وجود نص القرار والنتيجة المعمارية.
+- النطاق: حفظ القرار وتوثيقه فقط؛ لا تنفيذ تشغيلي أو منح صلاحيات فعلية.
