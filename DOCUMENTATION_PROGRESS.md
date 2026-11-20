@@ -217,3 +217,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; saved file content length matches the submitted text exactly (17,576 characters).
 - Scope: end-to-end self-healing lifecycle and autonomy levels; diagnosis engine and approved repair playbooks; operational, software, database, agent, model-provider, infrastructure and security recovery; coordinated multi-component recovery; risk-based authorization; safeguards, rollback and verification; incident memory and learning; independent recovery path; resource budgets, audit records, integrations, mandatory tests and effectiveness metrics.
 - Continuation point: next section 11.29.
+
+
+## Section 11.29 — Agent Adversarial Testing, Resilience & Stress Testing
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md`
+- Commit: f3ce8acaf3f6d853f1a6c4655f9334037454fd51
+- Verification: fetched from GitHub on `main`; exact full-text comparison passed (8,693 characters).
+- Scope: normal, adversarial and stress testing; isolated test environments; instruction-injection and manipulation resistance; conflict-of-interest and collusion checks; load, outage and failure testing; autonomy-boundary and output-reliability checks; multi-agent collaboration; self-healing tests; compound scenarios; result matrices; security-failure gates; continuous retesting; anti-evaluation-gaming controls; integrations, mandatory pre-approval tests and future extensibility.
+- Continuation point: next section 11.30.
