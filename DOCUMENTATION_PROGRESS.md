@@ -332,3 +332,15 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision commit: 75933b8fb012832c3b5014d88f785c9aa228b53d
 - Scope: data classification and ownership; lifecycle and purpose limitation; minimization and access control; DLP; customer/project isolation; AI, memory and knowledge safeguards; masking; development/test controls; retention, archiving, deletion and data-subject requests; cross-border transfers; integrity, incidents and derived data; logging and backups; legal holds; risk-based autonomy; tests, metrics and integrations.
 - Continuation point: next section 11.40.
+
+
+## Section 11.41 — Legal, Regulatory, Contractual & Compliance Governance System
+- Status: Approved in principle under the general design-approval rule; open to review and refinement during the comprehensive architectural review (no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`
+- Source commit: d62422a91bac2a5c7632794775aa77b8c904f84b
+- Source verification: fetched from GitHub on `main`; exact content match confirmed (25,360 characters).
+- Decision record: `docs/decisions/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: f28a1e066d01d0c715368b4476b6e135fe4bf58a
+- Scope: legal and regulatory applicability; central obligation register; jurisdiction analysis; legal/contractual/licensing/sectoral/voluntary/internal requirement classification; applicability analysis; authoritative legal sources; change monitoring; operational controls and evidence; compliance risk; pre-launch gate; contract lifecycle and unauthorized-commitment prevention; licensing and IP; AI, consumer, financial, tax, geographic and sectoral compliance; supplier/partner governance; disputes; legal evidence; exceptions and deadlines; AI-assisted legal work; human legal review; autonomy boundaries; tests, metrics, integrations and extensibility.
+- Continuity note: Section 11.40 is still the outstanding preceding section in the repository progress record; its full source text must be recovered and saved/verified before advancing the documented continuation point beyond 11.40.
+- Continuation point: recover and verify section 11.40, then proceed to section 11.42.
