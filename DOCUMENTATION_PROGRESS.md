@@ -172,3 +172,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - التحقق: أُعيدت قراءة الملف من GitHub وتأكد التطابق الكامل للنص المستلم (8230 حرفاً).
 - ملاحظة: حفظ المقترح لا يعني اعتماده أو تطبيقه.
 - نقطة الاستمرار: بعد القسم 11.23؛ بانتظار القسم التالي من المستخدم.
+
+
+## Section 11.24 — Evidence Governance, Provenance, Integrity & Verification Chain
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md`
+- Commit: created; commit SHA not exposed in response
+- Verification: fetched from GitHub on `main`; full content matched the submitted text (10044 characters).
+- Scope: central evidence registry; distinction between claims, evidence, observations, conclusions, verification and approval; provenance and integrity; independent review; conflict and forgery detection; external evidence; uncertainty states; privacy and lifecycle; withdrawal/correction of prior approvals; integration and mandatory tests.
+- Continuation point: next section 11.25.
