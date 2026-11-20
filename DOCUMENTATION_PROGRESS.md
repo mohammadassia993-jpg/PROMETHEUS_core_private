@@ -190,3 +190,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; full content matched the submitted text (10195 characters).
 - Scope: central policy registry and classifications; instruction authority hierarchy; separation of instructions from untrusted data; policy evaluation and conflict resolution; prevention of unauthorized overrides; change requests and exceptions; prompt-injection defenses; version distribution; emergency policies; compliance monitoring and audit records; integrations, mandatory tests and future extensibility.
 - Continuation point: next section 11.26.
+
+
+## Section 11.26 — System Change Management, Release Governance & Safe Deployment
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md`
+- Commit: fd052f1ada8137453caf05032dd34b92b2396d3b
+- Verification: fetched from GitHub on `main`; full content matched the submitted text (13807 characters).
+- Scope: change requests and risk classification; impact/dependency analysis; separated environments and production-change controls; independent technical/security review; test gates; release/version and third-party dependency governance; build artifact provenance; explicit release authorization; staged rollout and post-release monitoring; data migration; rollback/recovery; emergency changes; audit trail; integrations, mandatory tests and future extensibility.
+- Continuation point: next section 11.27.
