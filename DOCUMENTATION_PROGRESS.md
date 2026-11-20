@@ -344,3 +344,14 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Scope: legal and regulatory applicability; central obligation register; jurisdiction analysis; legal/contractual/licensing/sectoral/voluntary/internal requirement classification; applicability analysis; authoritative legal sources; change monitoring; operational controls and evidence; compliance risk; pre-launch gate; contract lifecycle and unauthorized-commitment prevention; licensing and IP; AI, consumer, financial, tax, geographic and sectoral compliance; supplier/partner governance; disputes; legal evidence; exceptions and deadlines; AI-assisted legal work; human legal review; autonomy boundaries; tests, metrics, integrations and extensibility.
 - Continuity note: Section 11.40 is still the outstanding preceding section in the repository progress record; its full source text must be recovered and saved/verified before advancing the documented continuation point beyond 11.40.
 - Continuation point: recover and verify section 11.40, then proceed to section 11.42.
+
+## Section 11.42 — Financial Governance, Accounting, Revenue, Expenses & Cash Flow Management System
+- Status: Approved in principle under the general design-approval rule; open to review and refinement during the comprehensive architectural review (no implementation or financial/operational authorization implied).
+- Source file: `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`
+- Source commit: 23daba1665dae65a3e9f572bd91f514a14baba6d
+- Source verification: fetched from GitHub on `main`; saved content length 28,765 characters; opening and closing text checked.
+- Decision record: `docs/decisions/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: 7fd804d9bd7eb226c140e0bef92a399014a5c909
+- Scope: central accounting and financial ledger; chart of accounts; revenue recognition and proof of payment; invoices and expenses; budgets and cash flow; account and payment-provider management; blockchain-payment verification; reconciliation and idempotency; refunds and disputes; profitability and cost allocation; pricing and multi-currency; customer/project fund segregation; subscriptions; fraud detection; tax obligations; reserves; reporting and forecasting; evidence retention; autonomy boundaries; separation of personal, factory and customer funds; recovery, audit, mandatory tests, financial KPIs and integrations.
+- Continuity note: Section 11.40 remains an outstanding gap in the repository record and must be recovered and saved/verified; section 11.41 is already saved and verified. Do not infer that 11.40 is saved from the existence of 11.41 or 11.42.
+- Continuation point: next section 11.43, while separately tracking recovery of section 11.40.
