@@ -288,3 +288,14 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision commit: 53353360e9f7c031bf8d50981e1ac5e1d758af1a
 - Scope: multi-level runtime isolation across tasks, agents, projects and environments; controlled file, process and network access; resource limits; temporary and persistent environments; prevention of privilege escalation and control tampering; incident containment and evidence preservation; continuous environment integrity monitoring; validated transfer of outputs; outage handling; lifecycle and test-environment protection; infrastructure-neutral isolation options; mandatory security and recovery tests.
 - Continuation point: next section 11.36.
+
+
+## Section 11.36 — Software Supply Chain Governance, Dependency Integrity & Component Security System
+- Status: Approved in principle under the general design-approval rule; explicitly open to review and refinement during the comprehensive architectural review (no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md`
+- Source commit: 5b649d28b113a2aefea7ecc38f103face2508722
+- Source verification: fetched from GitHub on `main`; saved content length matched the submitted source (6,580 characters), with the opening and closing text checked.
+- Decision record: `docs/decisions/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: 809f76bc7dbef4a4c8b4c9743ddce0afb87c00b2
+- Scope: central component registry; source provenance and integrity verification; vulnerability and nested-dependency analysis; SBOM; license governance; risk-based approval states; controlled updates and rollback; supply-chain attack prevention; trusted internal component cache; build provenance and reproducibility; compromised-component response; bounded exceptions; integrations and mandatory tests.
+- Continuation point: next section 11.37.
