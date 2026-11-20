@@ -277,3 +277,14 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision verification: true
 - Scope: agent instruction and configuration governance; separation of identity, instructions, configuration, task context and secrets; instruction hierarchy; anti-tampering and prompt-injection protection; templates; multi-model compatibility; integrity/version controls; environment separation; behavioral testing and drift detection; staged rollout/rollback; audit and emergency freeze.
 - Continuation point: next section 11.35.
+
+
+## Section 11.35 — Agent Runtime Isolation, Execution Containment & Environment Security System
+- Status: Approved in principle under the general design-approval rule (architectural approval only; no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md`
+- Source commit: 01bf44dca433f2d5743ee07fe545cf1bb212d946
+- Source verification: fetched from GitHub on `main`; saved content length matched the submitted source (8,554 characters), with the opening and closing text checked.
+- Decision record: `docs/decisions/SECTION_11_35_AGENT_RUNTIME_ISOLATION_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: 53353360e9f7c031bf8d50981e1ac5e1d758af1a
+- Scope: multi-level runtime isolation across tasks, agents, projects and environments; controlled file, process and network access; resource limits; temporary and persistent environments; prevention of privilege escalation and control tampering; incident containment and evidence preservation; continuous environment integrity monitoring; validated transfer of outputs; outage handling; lifecycle and test-environment protection; infrastructure-neutral isolation options; mandatory security and recovery tests.
+- Continuation point: next section 11.36.
