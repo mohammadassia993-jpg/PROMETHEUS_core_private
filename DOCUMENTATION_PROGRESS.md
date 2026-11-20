@@ -181,3 +181,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; full content matched the submitted text (10044 characters).
 - Scope: central evidence registry; distinction between claims, evidence, observations, conclusions, verification and approval; provenance and integrity; independent review; conflict and forgery detection; external evidence; uncertainty states; privacy and lifecycle; withdrawal/correction of prior approvals; integration and mandatory tests.
 - Continuation point: next section 11.25.
+
+
+## Section 11.25 — Policy Governance, Instruction Hierarchy & Conflict Resolution
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_25_POLICY_GOVERNANCE_INSTRUCTION_HIERARCHY_CONFLICT_RESOLUTION.md`
+- Commit: c151752f90431deac750b0dc319df6ee43520666
+- Verification: fetched from GitHub on `main`; full content matched the submitted text (10195 characters).
+- Scope: central policy registry and classifications; instruction authority hierarchy; separation of instructions from untrusted data; policy evaluation and conflict resolution; prevention of unauthorized overrides; change requests and exceptions; prompt-injection defenses; version distribution; emergency policies; compliance monitoring and audit records; integrations, mandatory tests and future extensibility.
+- Continuation point: next section 11.26.
