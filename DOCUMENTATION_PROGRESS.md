@@ -235,3 +235,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; exact full-text comparison passed (9,545 characters).
 - Scope: central tool registry and classification; tool lifecycle; trust and security assessment; least privilege and runtime isolation; secrets management; versioning and updates; malicious-tool detection; dependency mapping; alternatives and replacement; usage, performance, cost and license monitoring; tool states and emergency shutdown; governance anti-tampering; integrations, mandatory tests and future extensibility.
 - Continuation point: next section 11.31.
+
+
+## Section 11.31 — Data Sources Governance, Data Quality & Reliability Management
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_31_DATA_SOURCES_GOVERNANCE_QUALITY_RELIABILITY.md`
+- Commit: 15b537652cad31d89c480395105e175d98bd92a0
+- Verification: fetched from GitHub on `main`; exact full-text comparison passed (7,346 characters).
+- Scope: central source registry and classification; source trust and data-quality assessment; cross-validation; provenance and transformation lineage; detection of misleading, stale or poisoned data; freshness and usage policies; conflict handling; internal knowledge governance; agent-generated data controls; data incidents; mandatory tests; integrations and future extensibility.
+- Continuation point: next section 11.32.
