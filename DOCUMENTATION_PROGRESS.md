@@ -368,3 +368,15 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Scope: centralized resource and asset registry; physical and digital assets; procurement requests and needs analysis; prevention of duplicate/unnecessary purchases; supplier discovery, due diligence, risk assessment and approval; procurement lifecycle and separation of request, approval, receipt, invoice review and payment; supplier performance and concentration risk; inventory and consumable digital quotas; subscriptions and licenses; maintenance, capacity and total cost of ownership; free/open-source-first resource policy; secure retirement and supplier exit; vendor/asset security; agent purchasing autonomy boundaries; mandatory tests, KPIs, integrations and extensibility.
 - Continuity note: Section 11.40 remains an outstanding repository gap and must be recovered and saved/verified separately. Sections 11.41 and 11.42 remain recorded as saved and verified. Do not infer that 11.40 is saved.
 - Continuation point: next section 11.44; separately track recovery of section 11.40.
+
+
+## القسم 11.44 — نظام إدارة المشاريع والمحافظ والبرامج والأولويات والاعتماديات والجدولة الاستراتيجية
+- الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام، وقابل للمراجعة والتنقيح ضمن المراجعة المعمارية الشاملة.
+- ملف المصدر: docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md
+- Commit المصدر: 4d5e327df76ad67d2116599112c165ee30cf4f31
+- SHA ملف المصدر بعد إعادة القراءة: 6d86e44bcfec9d8cc23053ff6abf0f8456686895
+- التحقق: أُعيدت قراءة الملف؛ الطول 30,722 حرفاً، وتحققت بداية النص ونهايته ووجود القسم 11.44.43.
+- ملف القرار: docs/decisions/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING_APPROVED_IN_PRINCIPLE.md
+- Commit القرار: 8d5876a336ba47da1a12a4a9f81ab2be73ab7e1b
+- فجوة توثيق قائمة: القسم 11.40 ما زال بحاجة إلى الاستعادة والحفظ؛ القسمان 11.41 و11.42 محفوظان وموثقان.
+- نقطة الاستمرار: القسم 11.45.
