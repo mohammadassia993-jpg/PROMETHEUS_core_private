@@ -265,3 +265,15 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision verification: true
 - Scope: unique agent identities; issuance and authenticity; identity integrity; separation of identity and authorization; delegation chains; signed/traceable messages and results; runtime integrity; credential protection; impersonation detection; lifecycle and compromise response; distinct agent/model/tool/user identities; audit trail; risk-based verification; mandatory tests and integrations.
 - Continuation point: next section 11.34.
+
+
+## Section 11.34 — Agent Core Instructions, Configuration Governance & Behavioral Integrity System
+- Status: Approved in principle under the general design-approval rule (architectural approval only; no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_BEHAVIORAL_INTEGRITY.md`
+- Source commit: 3f953fb5bd99e702e35f56d0da069d0354eaad1b
+- Source verification: fetched from GitHub on `main`; exact full-text comparison passed (10,729 characters).
+- Decision record: `docs/decisions/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: fa34132777e891e9a7374fe70d645819f983abc0
+- Decision verification: true
+- Scope: agent instruction and configuration governance; separation of identity, instructions, configuration, task context and secrets; instruction hierarchy; anti-tampering and prompt-injection protection; templates; multi-model compatibility; integrity/version controls; environment separation; behavioral testing and drift detection; staged rollout/rollback; audit and emergency freeze.
+- Continuation point: next section 11.35.
