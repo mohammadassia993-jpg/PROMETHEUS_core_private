@@ -321,3 +321,14 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Decision commit: c11b024c6b9de02bb1c3a5e7c90bd4860b7a1590
 - Scope: centralized secret storage; secure credential and key lifecycle; prohibition of exposed secrets in code, repositories, logs and AI context; key/data separation; least-privilege and temporary access; project isolation; rotation and revocation; certificate and signing-key governance; password handling; backup and recovery; insider-risk controls; provider portability; cryptographic agility; audit records; mandatory security tests; risk-based autonomy and integrations.
 - Continuation point: next section 11.39.
+
+
+## Section 11.39 — Data Classification, Protection, Data Loss Prevention & Lifecycle Management
+- Status: Approved in principle under the general design-approval rule; open to review and refinement during the comprehensive architectural review (no implementation or operational authorization implied).
+- Source file: `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md`
+- Source commit: c69ba58eff792dba1912cdce88c4513986219d29
+- Source verification: fetched from GitHub on `main`; content length 22,010 characters; opening and closing text checked.
+- Decision record: `docs/decisions/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: 75933b8fb012832c3b5014d88f785c9aa228b53d
+- Scope: data classification and ownership; lifecycle and purpose limitation; minimization and access control; DLP; customer/project isolation; AI, memory and knowledge safeguards; masking; development/test controls; retention, archiving, deletion and data-subject requests; cross-border transfers; integrity, incidents and derived data; logging and backups; legal holds; risk-based autonomy; tests, metrics and integrations.
+- Continuation point: next section 11.40.
