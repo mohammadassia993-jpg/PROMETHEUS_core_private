@@ -355,3 +355,16 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Scope: central accounting and financial ledger; chart of accounts; revenue recognition and proof of payment; invoices and expenses; budgets and cash flow; account and payment-provider management; blockchain-payment verification; reconciliation and idempotency; refunds and disputes; profitability and cost allocation; pricing and multi-currency; customer/project fund segregation; subscriptions; fraud detection; tax obligations; reserves; reporting and forecasting; evidence retention; autonomy boundaries; separation of personal, factory and customer funds; recovery, audit, mandatory tests, financial KPIs and integrations.
 - Continuity note: Section 11.40 remains an outstanding gap in the repository record and must be recovered and saved/verified; section 11.41 is already saved and verified. Do not infer that 11.40 is saved from the existence of 11.41 or 11.42.
 - Continuation point: next section 11.43, while separately tracking recovery of section 11.40.
+
+
+## Section 11.43 — Procurement, Vendor, Asset, Inventory & Resource Lifecycle Management System
+- Status: Approved in principle under the general design-approval rule; open to review and refinement during the comprehensive architectural review (no implementation, purchase, payment, contract, renewal, asset-disposal or other operational authorization implied).
+- Source file: `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md`
+- Source commit: 1ac116e774bfbd1a97c040b219c1d538760f0766
+- Source verification: fetched from GitHub on `main`; exact character count preserved (26,236 characters); opening, closing and final subsection 11.43.37 verified.
+- Decision record: `docs/decisions/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_APPROVED_IN_PRINCIPLE.md`
+- Decision commit: 8df45163090ca94e945caf50e3b84e3ff01f3685
+- Decision verification: fetched from GitHub on `main`; approval status and explicit absence of operational/financial authorization verified.
+- Scope: centralized resource and asset registry; physical and digital assets; procurement requests and needs analysis; prevention of duplicate/unnecessary purchases; supplier discovery, due diligence, risk assessment and approval; procurement lifecycle and separation of request, approval, receipt, invoice review and payment; supplier performance and concentration risk; inventory and consumable digital quotas; subscriptions and licenses; maintenance, capacity and total cost of ownership; free/open-source-first resource policy; secure retirement and supplier exit; vendor/asset security; agent purchasing autonomy boundaries; mandatory tests, KPIs, integrations and extensibility.
+- Continuity note: Section 11.40 remains an outstanding repository gap and must be recovered and saved/verified separately. Sections 11.41 and 11.42 remain recorded as saved and verified. Do not infer that 11.40 is saved.
+- Continuation point: next section 11.44; separately track recovery of section 11.40.
