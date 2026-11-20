@@ -208,3 +208,12 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - Verification: fetched from GitHub on `main`; saved file contains 14,418 characters and begins/ends with the submitted section text.
 - Scope: centralized observability; telemetry, metrics, events and distributed tracing; component health and dependency mapping; early warnings and root-cause analysis; alert severity and noise reduction; controlled response; SLI/SLO and error budgets; independent monitoring; privacy and telemetry integrity; dashboards, forecasting, incident management; integrations, mandatory tests and future extensibility.
 - Continuation point: next section 11.28.
+
+
+## Section 11.28 — Autonomous Diagnosis, Self-Healing & Intelligent System Recovery
+- Status: Proposed for preliminary approval (as supplied; not recorded as approved).
+- Source file: `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md`
+- Commit: d1339b1fa0ef38220c91051f18e96550a6d5a4ee
+- Verification: fetched from GitHub on `main`; saved file content length matches the submitted text exactly (17,576 characters).
+- Scope: end-to-end self-healing lifecycle and autonomy levels; diagnosis engine and approved repair playbooks; operational, software, database, agent, model-provider, infrastructure and security recovery; coordinated multi-component recovery; risk-based authorization; safeguards, rollback and verification; incident memory and learning; independent recovery path; resource budgets, audit records, integrations, mandatory tests and effectiveness metrics.
+- Continuation point: next section 11.29.
