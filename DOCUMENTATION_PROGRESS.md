@@ -467,3 +467,38 @@ The user indicated that section 45 is next. Receive the next batch, save the ful
 - حدود الاعتماد: اعتماد تصميمي مبدئي فقط؛ لا تسجيل حقوق أو دفع رسوم أو نقل ملكية أو منح تراخيص فعلية أو نشر أسرار أو اتخاذ إجراءات قانونية دون التفويض والموافقة الصريحة.
 - ملاحظة الاستمرارية: تبقى فجوة القسم 11.40 قائمة وتحتاج إلى استعادة نصه الكامل وحفظه؛ لا تُعد هذه الفجوة مغلقة بهذا الإدخال.
 - نقطة الاستمرار التالية: القسم 11.53.
+
+
+## Final repository cleanup and verification — 2026-11-29
+
+This entry supersedes earlier cleanup/branch-state notes where they conflict with the verified state below.
+
+### Preserved authoritative documentation
+- Audit branch: `audit/architecture-review-2026-11-25`
+- Audit HEAD: `d54192057729deadef1186645698a13fefcff590`
+- Preserved tree: `b2d6e4f87b37c930a23eaaae58648a9170caa076`
+- `docs/audit/`: 83 files (79 audit records plus 4 preserved unique notes).
+- `docs/decisions/`: 19 decision records.
+- `DOCUMENTATION_PROGRESS.md`: retained as the progress and verification register.
+- Total current files: 103; no other files remain in the current branch tree.
+
+### Unique notes preserved and verified
+The following source notes were copied into `docs/audit/notes/` before cleanup, and their content and SHA values were verified as exact matches:
+- `recovery/PROGRESS.md` → `docs/audit/notes/recovery-progress-2026-11-22.md`
+- `recovery/README.md` → `docs/audit/notes/recovery-readme-2026-11-22.md`
+- `recovery/RECONCILIATION_STATUS.md` → `docs/audit/notes/reconciliation-status-2026-11-22.md`
+- `references/aurora/README.md` → `docs/audit/notes/aurora-reference-preservation.md`
+
+### Branch cleanup result
+The current tree of both former source and recovery branches was aligned to the verified audit tree, so each now contains exactly the same 103 preserved files:
+- `document/verbatim-collection-2026-11-22` HEAD: `1b577a85dedb8b4f0306520efdefe39e347d46d2`
+- `recovery/archive-import-2026-11-22` HEAD: `1e9295cd6c462b5144533e77779d93d40c904ca0`
+- Both branches resolve to tree `b2d6e4f87b37c930a23eaaae58648a9170caa076`.
+
+### Protected main branch
+- `main` remains at `f746712019437af07a7e69f8e1fd6e5c6b29897b`; it was not modified.
+
+### Verification
+All three working branches (audit, document, recovery) were read back from GitHub. Each has 103 files: 83 audit/notes, 19 decisions, and this progress register; zero unrelated files. Their tree SHAs match exactly.
+
+Important limitation: this cleanup changes the current snapshots of the branches; it does not erase the old files from Git's historical commits. No history rewrite or permanent history purge was performed.
