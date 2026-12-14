@@ -264,3 +264,42 @@
 - **مبدأ الاستفادة:** استلهام طريقة تصميم الأدوار، لا استيراد مئات الأدوار تلقائياً. لا يُتخذ قرار دمج قبل تدقيق الموجود في النواة والملفات التأسيسية.
 
 **قرار المالك:** اعتماد الإدراج البحثي المؤجل فقط؛ لا يعني اعتماد التنفيذ أو الاستنساخ أو التثبيت أو الإنفاق.
+
+
+
+## 15. النص الحادي عشر — منظومة Claude Code: 25 مستودعاً وأداة هندسية
+
+**الحالة:** وافق المالك على تسجيل القائمة كاملة للدراسة والتخطيط المؤجل فقط. لا استنساخ أو تثبيت أو تشغيل أو نسخ مكونات أو ربط أو اشتراك أو إنفاق. لا اعتماد تلقائي لأي إطار أو أداة.
+
+**القائمة الأصلية والروابط (25):**
+1. anthropics/claude-code — https://github.com/anthropics/claude-code — مرجع لدراسة وكيل البرمجة وسير عمله. لم يظهر ترخيص محدد في بيانات GitHub التي فُحصت؛ لا يوصف بأنه مفتوح المصدر بالكامل أو مرخص MIT. استخدام نموذج Claude ليس مجانياً تلقائياً.
+2. anthropics/skills — https://github.com/anthropics/skills — **مسجل سابقاً**؛ يُحتفظ بالإشارة هنا لسلامة القائمة الأصلية، دون تكرار دراسة العنصر.
+3. anthropics/claude-plugins-official — https://github.com/anthropics/claude-plugins-official — دليل/سوق إضافات رسمي؛ Apache-2.0 بحسب بيانات الفحص. مرجع لدراسة بنية الإضافات والفهارس.
+4. anthropics/claude-code-action — https://github.com/anthropics/claude-code-action — MIT؛ أتمتة مهام GitHub مثل PRs وIssues. يحتاج مصادقة بمفتاح API أو OAuth أو مزود سحابي، وقد تترتب كلفة على النموذج أو موارد GitHub Actions.
+5. anthropics/claude-cookbooks — https://github.com/anthropics/claude-cookbooks — **مسجل سابقاً**؛ لا تكرر تفاصيله.
+6. obra/superpowers — https://github.com/obra/superpowers — MIT؛ مرجع لمنهجيات المهارات وسير عمل التطوير والاختبار الموجه بالوكيل.
+7. SuperClaude-Org/SuperClaude_Framework — https://github.com/SuperClaude-Org/SuperClaude_Framework — MIT بحسب الفحص؛ أوامر وشخصيات ومنهجيات تطوير، مع احتمال تداخل مع PSES؛ يلزم فحص النشاط والتوافق قبل أي استفادة.
+8. github/spec-kit — https://github.com/github/spec-kit — MIT؛ مرجع للتطوير القائم على المواصفات، وتحويل المتطلبات إلى تخطيط ومهام وتنفيذ وتقييم.
+9. davila7/claude-code-templates — https://github.com/davila7/claude-code-templates — MIT بحسب الفحص؛ فهرس/أداة لمكونات مثل agents وskills وcommands وhooks وMCP والإعدادات. الأعداد المنشورة متغيرة وليست مقياس جودة؛ لا تشغيل لأوامر npx ولا تثبيت.
+10. hesreallyhim/awesome-claude-code — https://github.com/hesreallyhim/awesome-claude-code — **مسجل سابقاً**؛ لا تكرر تفاصيله.
+11. wshobson/agents — https://github.com/wshobson/agents — MIT بحسب الفحص؛ مجموعة plugins وagents وskills وcommands، مرجع لمقارنة تصميم الأدوار والمهارات مع PSES وagency-agents، لا للاستيراد الجماعي.
+12. VoltAgent/awesome-claude-code-subagents — https://github.com/VoltAgent/awesome-claude-code-subagents — **مسجل سابقاً**؛ لا تكرر تفاصيله.
+13. ruvnet/ruflo — https://github.com/ruvnet/ruflo — MIT بحسب الفحص؛ إطار orchestration وswarm وmemory وMCP. يتطلب Node.js 20+ وnpm 9+، وقد تتطلب الاستخدامات مزوداً ومفتاح API؛ ثقيل وغير مناسب افتراضياً لهاتف Android محدود الموارد. تُراجع ادعاءاته واختباراته مقابل MAOS وPUMS.
+14. smtg-ai/claude-squad — https://github.com/smtg-ai/claude-squad — AGPL-3.0؛ إدارة وكلاء متوازية عبر الطرفية، وتعتمد على أدوات مثل tmux وgh؛ ليست أولوية للهاتف. تُدرس شروط AGPL ومخاطر أوضاع الموافقة التلقائية قبل أي استخدام.
+15. thedotmack/claude-mem — https://github.com/thedotmack/claude-mem — نواة المشروع Apache-2.0 بحسب الفحص؛ ذاكرة مستمرة وتسجيل سياق الجلسات واسترجاعه، مع SQLite وChroma ومتطلبات تشغيل منها Bun وuv وNode.js. يقارن مع PUMS، مع تدقيق الخصوصية ومكان تخزين البيانات وحدود ما يُسجل.
+16. microsoft/playwright-mcp — https://github.com/microsoft/playwright-mcp — Apache-2.0؛ تحكم بالمتصفح عبر MCP، مرجع محتمل لـPEWE وKRIS. صلاحيات المتصفح عالية؛ يلزم sandbox وallowlist وحماية الأسرار قبل أي تشغيل.
+17. upstash/context7 — https://github.com/upstash/context7 — MIT بحسب الفحص؛ جلب وثائق حديثة للمكتبات إلى سياق الوكلاء، مرجع محتمل لـKRIS؛ تُراجع حدود الخدمة ومعدلات الطلبات والخصوصية.
+18. oraios/serena — https://github.com/oraios/serena — وثائق المشروع تفيد بأن التطبيق الأساسي وأدوات MCP تحت GPL-3.0-or-later، بينما SolidLSP وحده MIT؛ يوفر استرجاعاً وتحريراً وإعادة هيكلة وفهماً دلالياً للكود. يجب عدم تعميم ترخيص الجزء MIT على المشروع كله.
+19. modelcontextprotocol/servers — https://github.com/modelcontextprotocol/servers — **مسجل سابقاً**؛ لا تكرر تفاصيله.
+20. nizos/tdd-guard — https://github.com/nizos/tdd-guard — MIT بحسب الفحص؛ فرض ممارسات TDD عبر hooks، ويتطلب Node.js 22+؛ README يشير إلى تطوره باتجاه Probity ويوصي بمراجعة المشروع الأحدث للمشاريع الجديدة.
+21. ccusage/ccusage — https://github.com/ccusage/ccusage — MIT؛ تحليل سجلات محلية لتقدير استهلاك tokens والتكلفة. لا يمثل فاتورة رسمية ولا يحسب بالضرورة كل رسوم الاشتراكات؛ مرجع محتمل لقياس التكلفة ضمن QTCI/UIE.
+22. musistudio/claude-code-router — https://github.com/musistudio/claude-code-router — MIT بحسب الفحص؛ توجيه الطلبات بين مزودات ونقاط API. يتطلب إعداد endpoints ومفاتيح بحسب المزود، ويتداخل مفاهيمياً مع UIE/Provider Manager؛ للمقارنة فقط لا كبديل معتمد.
+23. winfunc/opcode — https://github.com/winfunc/opcode — AGPL-3.0 بحسب الفحص؛ واجهة رسومية لإدارة Claude Code، موجهة لبيئات سطح المكتب وليست أولوية للهاتف.
+24. siteboon/claudecodeui — https://github.com/siteboon/claudecodeui — AGPL-3.0 بحسب الفحص؛ واجهة ذاتية الاستضافة عبر المتصفح وتتطلب جهازاً مضيفاً واتصالاً مستمراً، كما يعتمد تشغيل الذكاء الاصطناعي على اشتراك/مزود المستخدم. استضافة الواجهة لا تعني أن الحل الكامل مجاني؛ ذُكرت خدمة Cloud مدفوعة تبدأ من €7 شهرياً في معلومات الفحص، ويجب التحقق من السعر الحالي قبل أي قرار.
+25. sirmalloc/ccstatusline — https://github.com/sirmalloc/ccstatusline — MIT بحسب الفحص؛ تخصيص شريط الحالة في Claude Code الطرفي؛ فائدة مرجعية محدودة حالياً، مع الاحتفاظ به ضمن القائمة.
+
+**المحاور البحثية المستخلصة:** هندسة وكيل البرمجة؛ تصميم المهارات والإضافات؛ التطوير القائم على المواصفات؛ تنظيم الوكلاء؛ الذاكرة واسترجاع السياق؛ فهم الشيفرة؛ أتمتة المتصفح؛ فرض الاختبارات؛ قياس الاستهلاك؛ وتوجيه المزودات.
+
+**قيود وتدقيق:** عبارة «كلها مجانية ومفتوحة المصدر» لا تصح كتعميم. بعض المشاريع لا يظهر لها ترخيص محدد في بيانات الفحص، وبعضها AGPL أو GPL بشروطها، كما أن إتاحة الكود لا تجعل تشغيل النماذج والخدمات مجانياً. لا يُفترض توافق أدوات الطرفية أو Node الحديثة مع هاتف Huawei Android 9 وذاكرة 4GB أو Genesis Code. تُراجع التراخيص والتبعيات والنشاط والأمن والخصوصية ومتطلبات الجهاز والأسعار والحصص وقت الدراسة. لا استيراد ولا تنفيذ قبل مراجعة النواة والملفات العربية التأسيسية الـ78 ومقارنة الموجود لتجنب التكرار.
+
+**قرار المالك:** تسجيل القائمة الـ25 كاملة، مع وسم العناصر الخمسة المكررة «مسجل سابقاً»، للدراسة المؤجلة فقط؛ لا اعتماد تنفيذ أو شراء أو تثبيت.
