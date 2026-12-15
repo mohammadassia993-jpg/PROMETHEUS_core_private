@@ -1151,3 +1151,31 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 49.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 50. Work log — correction of section mapping and IP/licensing source checks (2026-12-15)
+
+### 50.1 Mandatory mapping correction
+- Confirmed: archive file 43 = **11.52 — Intellectual Property, Creative Assets, Innovations, Licensing & Usage Rights**.
+- Archive file 52 = **11.61 — ESG, Sustainability, Corporate Responsibility & Institutional Impact**.
+- Earlier references in sections 32 and 49 that treated file 52 as the IP system were mapping errors. Disregard those file-number references; the correct IP source is file 43. File 52 remains the ESG/sustainability system as recorded correctly in section 47.
+- The previous exact-text test of file 62 against file 52 tested content publishing vs ESG, not content vs IP. The correct comparison 62/43 was run separately and returned zero exact normalized paragraph matches (55-character minimum).
+
+### 50.2 IP source comparisons
+- File 43 (11.52 IP/licensing) was compared with files 39 (11.48 product), 42 (11.51 contracts), 32 (11.41 legal/compliance), 34 (11.43 procurement), 41 (11.50 payments), 36 (11.45 institutional knowledge), and 62 (11.69 content/publishing).
+- Exact normalized shared paragraphs: zero substantive matches. Files 43/39, 43/42, 43/41 and 43/36 each share only the generic approval-status boilerplate; 43/32, 43/34 and 43/62 have zero shared paragraphs.
+
+### 50.3 Functional boundary
+- **11.52 / file 43:** owns IP asset identity, ownership/provenance, creator/contributor rights, AI-generated IP, licenses/usage rights, open-source license compliance, third-party rights, infringement, protection, valuation and commercial licensing.
+- **11.48 / file 39:** owns the product/service lifecycle; it references IP assets and usage permissions but does not replace the IP registry.
+- **11.51 / file 42:** owns contract/agreements and obligations; an IP license may be a contract or contractual term, but the IP asset/right and the contract are separate linked records.
+- **11.41 / file 32:** owns legal interpretation/compliance; it sets legal requirements but does not own every IP asset.
+- **11.43 / file 34:** owns procurement and vendor/resource acquisition; purchased IP/licenses must link to the asset/right and contract.
+- **11.50 / file 41:** owns payment/royalty/settlement transactions, not the underlying IP ownership or license grant.
+- **11.45 / file 36:** owns approved institutional knowledge/lessons; knowledge reuse is not the same as legal ownership or license rights.
+- **11.69 / file 62:** owns content creation and publishing lifecycle; it records rights metadata and applies publishing restrictions while referencing the authoritative IP/license record.
+- Classification: complementary IP, product, contract, legal, procurement, payment, knowledge and content systems. Link ip_asset_id, license_id, contract_id, product_id, content_id, contributor_id and payment/royalty transaction IDs; do not duplicate IP ownership or license masters.
+
+### 50.4 Status
+- Mapping correction is now explicit; use section 11.x labels as the primary identifiers in all further comparisons, not archive file numbers alone.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
