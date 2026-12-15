@@ -656,3 +656,24 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - 40 detailed source-section files and 19 decision records retrieved; exact cross-directory SHA join found four archive/source-section duplicate pairs.
 - Audit register full 9,000-line content retrieved and indexed; continuity ledger full content retrieved and compared.
 - No original source/review/register/ledger file was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 29. Work log — legal, cybersecurity, enterprise risk, quality and agent-governance boundaries (2026-12-15)
+
+### 29.1 Exact paragraph results
+- Files 32/46, 44/46, 47/8, 47/9, 47/10, 47/11, 8/9, 9/10, and 10/11: zero exact normalized paragraph matches (minimum 55 characters).
+- Files 46/47 share one exact paragraph only: an approval-status boilerplate line. No substantive paragraph is duplicated.
+
+### 29.2 Functional boundaries
+- **32 — Legal/regulatory compliance:** determines applicable laws, regulations, contractual obligations, legal gates, rights, and compliance requirements for activities/markets.
+- **46 — Enterprise risk/compliance/internal audit:** owns the enterprise risk register, risk appetite, controls, exceptions, non-compliance cases, risk-based audit planning, independent audit, findings, and corrective follow-up. It consumes legal obligations from 32 but should not become a second legal interpretation system.
+- **44 — Cybersecurity operations/defense:** owns security operations, threat detection/intelligence, security alerts/incidents, containment, forensic investigation, vulnerability coordination, and defensive monitoring. It provides incident evidence and risk signals to 46; it does not replace enterprise risk governance or independent audit.
+- **47 — Quality management:** owns quality policy, QA/QC, defects/nonconformities, root-cause analysis, corrective/preventive actions, quality gates, and continuous improvement. It shares root-cause/CAPA vocabulary with 46, but quality nonconformity and enterprise risk/control failure are distinct records linked by IDs.
+- **8 / 9 / 10 / 11 — Agent lifecycle systems:** respectively cover agent version/change lifecycle, operational health/incidents, permissions/delegation, and central agent registry/catalog. File 47 evaluates their quality and evidence; it must not duplicate or take ownership of their version, health, permission-grant, or agent-identity master records.
+
+### 29.3 Classification
+- 32/46: complementary legal-obligation vs enterprise-risk/control/audit systems; shared compliance mapping should link, not duplicate.
+- 44/46: complementary cybersecurity operations vs enterprise risk and independent audit; share incident_id, asset_id, control_id and finding references.
+- 46/47: complementary risk/control assurance vs quality assurance; link risk_id, nonconformity_id, CAPA_id and audit_finding_id, avoiding two competing generic corrective-action registries.
+- 47 with 8–11: quality/verification is a cross-cutting evaluator; agent identity, version, health and permissions remain owned by their specialized systems.
+- These groups show functional overlap but not substantive verbatim duplication. No source was changed; only this owner-approved progress register was updated. Audit remains IN PROGRESS.
