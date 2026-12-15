@@ -1061,3 +1061,24 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 45.4 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 46. Work log — competitive intelligence vs decisions, sources, evidence, R&D, sales and expansion (2026-12-15)
+
+### 46.1 Section mapping and exact text
+- File 54 = 11.63 Competitive Excellence, Market Intelligence & Competitive Strategy.
+- Compared with file 70 (11.77 decision intelligence), 22 (11.31 source governance), 15 (11.24 evidence governance), 48 (11.57 innovation/R&D), 40 (11.49 marketing/sales) and 50 (11.59 international expansion).
+- Exact normalized shared paragraphs: zero in all six comparisons (55-character minimum).
+
+### 46.2 Functional boundary
+- **11.63 / file 54:** owns external competitive landscape intelligence: competitor profiles, positioning, products/pricing, strengths/weaknesses, market dynamics, competitive threats, strategic scenarios and competitive advantage recommendations.
+- **11.77 / file 70:** owns formal institutional decisions and approval/rationale/alternatives/outcome records. Competitive intelligence is an input to a decision, not the decision record.
+- **11.31 / file 22:** owns source credibility/freshness/reliability. Competitive intelligence consumes sources but does not replace source evaluation.
+- **11.24 / file 15:** owns evidence/claim verification and provenance. Intelligence findings link to evidence items; the intelligence report is not itself proof of every claim.
+- **11.57 / file 48:** owns innovation/R&D and technology exploration/experiments. Competitive intelligence studies the external competitive market; R&D creates/tests new capabilities. They exchange research leads and validated findings.
+- **11.49 / file 40:** owns marketing/sales execution, campaigns, leads, pipeline and customer acquisition. Competitive intelligence supplies market/competitor insights, not campaign execution records.
+- **11.59 / file 50:** owns international market entry and localization. Competitive intelligence supplies country/competitor information; the expansion system owns market-entry readiness and staged entry decisions.
+- Classification: complementary intelligence→evidence→decision→execution chain, not duplicates. Maintain separate competitor_profile_id, source_id, evidence_id, intelligence_report_id, decision_id, campaign_id and market_entry_id, with provenance links.
+
+### 46.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
