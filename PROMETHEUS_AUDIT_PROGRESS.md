@@ -840,3 +840,31 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 36.4 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 37. Work log — supply chain/logistics and procurement, payments, partnerships, contracts and operations (2026-12-15)
+
+### 37.1 Section mapping
+- File 51 = 11.60 Supply Chain, Logistics, Distribution & Global Fulfillment.
+- File 34 = 11.43 Procurement, Vendor, Asset, Inventory & Resource Lifecycle.
+- File 41 = 11.50 Revenue, Payments, Collections, Subscriptions, Refunds & Reconciliation.
+- File 49 = 11.58 Strategic Partnerships, Alliances & Institutional Relations.
+- File 42 = 11.51 Contracts, Commercial Agreements & Institutional Obligations.
+- File 37 = 11.46 Enterprise Operations, SOP & Workflow Management (the section number is inferred from sequence/content because the source title itself is unnumbered; preserve that distinction).
+
+### 37.2 Exact paragraph checks
+- Exact normalized shared paragraphs (55-character minimum): zero for 51/34, 51/41, 51/42, 51/37, 34/41, 34/49, 34/42, and 49/42.
+- Files 51/49 share one approval-status boilerplate line; 41/42 share two approval-status lines; 42/37 share two status/template lines. No substantive exact duplicate passage was found in these tested pairs.
+
+### 37.3 Functional boundary
+- **11.60 / file 51:** owns movement/fulfillment of products and materials across the supply chain: demand/supply planning, inventory in transit, warehouses, order preparation, carriers, shipping, customs/border movement, tracking, returns, loss/damage and logistics costs.
+- **11.43 / file 34:** owns sourcing/procurement, supplier qualification, purchasing, resource/asset acquisition, inventory ownership, renewals and procurement approvals.
+- **11.50 / file 41:** owns the financial payment transaction lifecycle: invoices/payment requests, collection, settlement, refunds, subscriptions and chargebacks.
+- **11.58 / file 49:** owns strategic partner/alliances relationship and collaboration portfolio.
+- **11.51 / file 42:** owns contract documents, terms, negotiation, approvals, signatures and obligations.
+- **11.46 / file 37:** owns internal operating processes/SOPs/workflows that coordinate how functions execute; it should orchestrate references to supply-chain/payment/contract records rather than recreate them.
+- A carrier can be a vendor and a strategic partner, but the counterparty legal entity should have one master identity with role relationships. A purchase order, sales order, shipment, warehouse movement, invoice, payment transaction, contract and workflow instance are different records.
+- Classification: complementary systems with shared counterparties, cost/contract references and fulfillment workflows. Use linked IDs and one counterparty master; do not merge supply-chain execution into procurement or payments, or create duplicate partner/vendor registries.
+
+### 37.4 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
