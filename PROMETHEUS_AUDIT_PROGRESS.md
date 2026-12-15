@@ -379,3 +379,24 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - Still outstanding: global cross-corpus exact paragraph index; full audit-register and 78-review retrieval/reconciliation; full semantic clusters across the entire corpus; remaining relevant root/recovery documents; comprehensive source-to-decision reconciliation.
 - Next: compare the continuity ledger against archive/source/decision batches, then ingest audit register and review files in large sections, retaining line ranges and provenance. Continue from this checkpoint without redoing completed retrievals.
 - No original source, decision, ledger, or review file was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 18. Work log — exact paragraph comparison of archive files 1–82 against the main continuity ledger (2026-12-15)
+
+### 18.1 Batch comparison method and coverage
+- Re-fetched the main continuity ledger and compared its normalized paragraphs against every numbered archive file 1–82 in nine batches, using the exact verified path form for files 79–82 (double spaces).
+- Normalization: remove CR characters, split on blank lines, collapse all whitespace runs to one space, trim, and compare exact normalized paragraphs with a minimum length of 55 characters.
+- The ledger contained 215 paragraphs meeting that length threshold under this specific comparison method.
+- Result: **zero exact normalized paragraph matches** between the main continuity ledger and each of archive files 1–82 under this method.
+
+### 18.2 Interpretation boundary
+- This result means the ledger does not reproduce complete paragraphs verbatim from the 82 archive texts at the tested threshold.
+- It does NOT mean the ledger contains no information about the same topics: paraphrases, summaries, decisions, historical notes, and semantically related material remain possible and require semantic comparison.
+- The result also does not test short fragments below 55 characters, nor does it test archive-to-archive global paragraph duplication.
+- Do not classify the ledger and archive as non-overlapping or independent based on this exact-text test alone.
+
+### 18.3 Next action
+- Continue with cross-corpus exact paragraph matching between archive files and the 40 source-section documents / 19 decision records, beyond the already confirmed exact-SHA matches.
+- Then compare the 78 review files and the architecture audit register as analytical/historical material against the unified source corpus, preserving review findings and unique evidence.
+- Begin semantic candidate clustering for known high-overlap groups (for example 48/55, 49/56, 38/63, 31/45, 22/72, and the other groups listed in section 4), but classify only after source-level comparison.
+- No original file changed; only this progress register was updated. Audit remains IN PROGRESS.
