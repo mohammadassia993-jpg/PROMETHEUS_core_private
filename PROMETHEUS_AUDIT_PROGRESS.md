@@ -1366,3 +1366,21 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 59.3 Interpretation
 - The detailed configuration and observability systems have extensive interfaces with the other systems but do not reproduce their substantive paragraphs. Their own source-of-truth records and operational responsibilities should remain distinct and linked.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 60. Work log — all 19 decision records reconciled against their numbered archive sources (2026-12-15)
+
+### 60.1 Pairwise source checks
+- Compared the 18 section-specific decision records 11.33–11.47 and 11.49–11.52 against their matching numbered archive source files 24–43.
+- Exact normalized paragraph matches (45-character minimum): zero in every decision/archive pair.
+- AF-001 is the exception and was separately verified in section 40.1: its substantive decision requirements are repeated in archive file 2, while the formal decision record adds classification, explicit approval state, architectural consequence and governance boundary.
+- AF-002–AF-011 are separately verified in section 40.2: archive file 3 and source section 12 share 11 of 12 eligible paragraphs; the remaining difference is formatting of the same approval-state sentence.
+
+### 60.2 Classification
+- The 18 section-specific decision records are not verbatim duplicates of their corresponding detailed archive sources. They are concise approval/provenance records with separate authority/status value; preserve each as its own decision record and link it to the relevant detailed source section.
+- Do not merge away the decision metadata, approval date/state, decision scope or source link even when the subject/title matches a detailed system specification.
+- The substantive duplicate cases currently confirmed are AF-001 (file 2 + formal decision record) and AF-002–AF-011 (file 3 + section 12). The four exact full-file archive/source matches remain recorded in section 21.1.
+
+### 60.3 Status
+- All 19 decision records have now been compared with their corresponding numbered archive source: 18 zero-exact-paragraph pairs plus AF-001's confirmed substantive overlap.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
