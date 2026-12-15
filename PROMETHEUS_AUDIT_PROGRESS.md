@@ -891,3 +891,27 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 38.4 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 39. Work log — AI governance, product AI features, provider lifecycle, agent versions and secrets (2026-12-15)
+
+### 39.1 Section mapping
+- File 39 = 11.48 product/service lifecycle.
+- File 60 = 11.67 responsible AI governance/model risk/transparency/human oversight.
+- File 67 = 11.74 external services/provider dependencies and operational change.
+- File 8 = 11.17 agent versioning, updates, compatibility and rollback.
+- File 29 = 11.38 secrets, credentials and cryptographic key management.
+
+### 39.2 Exact paragraph checks
+- Pairwise exact normalized paragraph matches (minimum 55 characters) were zero across all tested pairs among files 39, 60, 67, 8 and 29.
+
+### 39.3 Functional boundary
+- **11.48 / file 39:** owns the product/service offering and its business lifecycle, including product features, roadmap, pricing, launch and retirement.
+- **11.67 / file 60:** owns AI use-case risk classification, model assessment, hallucination/accuracy governance, transparency, explainability, bias/fairness, human oversight, AI incidents and responsible commercial AI use. AI-enabled product features must comply with this system, but product management remains the product owner.
+- **11.74 / file 67:** owns external service/provider eligibility, terms, service versions, pricing, limits, availability, provider incidents, alternatives, portability and exit. It does not own AI risk policy or product functionality.
+- **11.17 / file 8:** owns agent software/configuration release identity and compatibility. Model version and agent version are separate versioned entities.
+- **11.38 / file 29:** owns secret values, keys, credentials and certificates. Product/provider/agent systems reference secret identifiers; they must not store secret values.
+- Classification: complementary governance and lifecycle systems with integration points, not duplicate requirements. Maintain separate ai_use_case_id, model_id/model_version_id, agent_version_id, provider_service_id, product_id and secret_id, with policy/evidence links.
+
+### 39.4 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
