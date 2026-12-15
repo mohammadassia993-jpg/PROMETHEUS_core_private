@@ -450,3 +450,29 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - Read the register's decision/status and resumption-protocol sections in focused ranges, then compare its 81 topics against the 82 numbered source files and the continuity ledger. Do not adopt its recommendations as changes.
 - Build the unified duplication register with separate classifications for exact text, partial repeated requirements, derivative analysis, functional overlap, complementary responsibilities, historical changes, and contradictions.
 - No original file changed; only this owner-approved progress register was updated. Overall audit remains IN PROGRESS.
+
+
+## 21. Work log — global SHA join and decision-to-source exact-text checks (2026-12-15)
+
+### 21.1 Complete SHA join across main archive/source/decision directories
+- Re-listed the complete 82 archive files, 40 source-section files, and 19 decision records and joined them by Git blob SHA.
+- Result: exactly four full-file duplicate groups across `PROMETHEUS_ARCHIVE/` and `docs/source/`:
+  1. Archive file 9 = source section 11.18 (SHA `88cd6bdce685469173efd53ec04575467801a816`).
+  2. Archive file 10 = source section 11.19 (SHA `30db2269a44c8de7d23822e04a7957050e3e2e8e`).
+  3. Archive file 36 = source section 11.45 (SHA `23162b1e63369c38b252142247111b014058b41a`).
+  4. Archive file 37 = source section 11.46 (SHA `53b10bfc0f84af1a27da75a73dd5ce261fd09f11`).
+- No other duplicate SHA group appeared among the combined 82 + 40 + 19 files. Thus the four listed pairs are the only exact full-file matches across these three main-branch directories.
+- All four groups must retain both path references and be processed once per unique blob. No file is to be deleted or moved.
+
+### 21.2 Decision records compared with their matching source sections
+- All 19 decision records were fetched and compared against their corresponding source-section document (AF-001 is a separate earlier decision record).
+- For the 18 section-specific decision/source pairs tested (11.33–11.47, 11.49–11.52), exact normalized paragraph matches were zero in every pair using the 45-character minimum.
+- This indicates the decision files are concise decision-state/approval records with distinct wording, not verbatim copies of the detailed source sections. Preserve them as separate decision/provenance records; do not drop them as duplicate content. Their decision scope, approval boundary, and any constraints still require semantic comparison.
+
+### 21.3 Exact paragraph comparison between continuity ledger and archive
+- Section 18 records zero exact normalized paragraph matches (minimum 55 characters) between the main continuity ledger and each of archive files 1–82. This remains an exact-text-only result; semantic and short-fragment overlap is still open.
+
+### 21.4 Next action
+- Complete global exact-paragraph comparisons between archive and source-section files, and between decision records and continuity-ledger entries; then build semantic overlap clusters from the architecture audit register's 81 topics.
+- Continue verifying review/register claims against source text and retain unique analytical additions, source dates, status labels, and provenance.
+- No original archive/source/decision/ledger/review file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
