@@ -122,3 +122,49 @@ The audit/recovery notes refer to branch `recovery/archive-import-2026-11-22` an
 - Audit branch: the audit register and the first three individual review files plus all four listed notes have now been fetched successfully. A complete branch tree/path/SHA inventory is still outstanding.
 - No semantic duplicate has been declared from this batch. The review files and notes are treated as sources of audit evidence and historical provenance, not as proof that the underlying claims are correct.
 - Next: verify the two additional referenced branches, obtain complete path/SHA inventories, then continue review-file/source-file matching. Preserve any missing-recovery-report references as unresolved evidence gaps.
+
+
+## 10. Work log — verified cross-branch inventory and first source/review comparisons
+
+### 10.1 Additional branches verified
+GitHub branch search confirms these branch names exist:
+- `recovery/archive-import-2026-11-22`
+- `recovery/restore-original-78-files`
+- `document/verbatim-collection-2026-11-22`
+
+The first and third branches were inspected through their GitHub directory listings:
+- Their `docs/audit/` directory tree SHA is identical: `92a5399408c9f4f98a9074fa9d5690cbee5e7348`.
+- Therefore the 78 review files and audit register in that directory are the same Git tree in both branches; do not count them as separate content copies, but retain both branch locations as provenance.
+- The directory contains 78 individual review files (`3.83-file-1-review.md` through `4.60-file-78-review.md`), one architecture audit register, and a `notes/` directory containing four notes.
+- The four notes' tree was verified; their SHAs are listed in section 9.2.
+- A direct attempt to fetch `docs/الملف  1` from `document/verbatim-collection-2026-11-22` returned 404. The review files' header says their source branch was that branch and gives source SHAs, but the stated source path does not match the currently verified source path on `main` (`PROMETHEUS_ARCHIVE/الملف N`). Treat this as a provenance/path discrepancy to resolve, not as evidence that the source is missing.
+- The branch `recovery/archive-import-2026-11-22` root listing shows `DOCUMENTATION_PROGRESS.md` and `docs/`; the expected `recovery/README.md` path was not found. The historical notes therefore need reconciliation with the actual current tree.
+- The branch `recovery/restore-original-78-files` is confirmed to exist by branch search but its tree/content has not yet been inspected.
+
+### 10.2 Additional main-branch inventories
+- `docs/source/`: 40 files verified by directory listing, including the foundational blueprint, section files 11.13–11.39, 11.41–11.47, 11.49–11.52, and section 12. These are potentially substantive source material and must be included in the unified corpus.
+- `docs/decisions/`: 19 decision/approval-in-principle records verified. These must be compared against their full source sections and the continuity ledger, not treated as duplicates merely because titles overlap.
+- `PROMETHEUS_ARCHIVE/`: all 82 entries verified in the directory listing, numbered 1–82.
+
+### 10.3 Direct comparison: source file 1 vs review 3.83
+- Source: `main:PROMETHEUS_ARCHIVE/الملف 1`, SHA `7fa9041fde415aeda01fe9f752eb57185beaa3a1`, 6,744 characters returned.
+- Review: `audit/architecture-review-2026-11-25:docs/audit/3.83-file-1-review.md`, SHA `64f6d68bdfc82d542cb19561e78632227ce8b188`, 3,996 characters returned.
+- The source SHA exactly matches the source SHA recorded in the review header.
+- No exact normalized paragraph matches were found between the source and review. The review is a derivative summary/analysis with extracted principles and findings, not a verbatim duplicate of source file 1.
+- The review header path `docs/الملف  1` differs from the verified current source path `PROMETHEUS_ARCHIVE/الملف 1`; preserve this discrepancy for provenance reconciliation.
+- Status: both texts read; exact paragraph comparison performed; semantic validation of all review claims remains pending.
+
+### 10.4 Direct comparison: source file 2 vs review 3.84
+- Source: `main:PROMETHEUS_ARCHIVE/الملف 2`, SHA `92835dbcea9b44491408a1e08e8a96c52fa12c8a`, 564 characters returned.
+- Review: `audit/architecture-review-2026-11-25:docs/audit/3.84-file-2-review.md`, SHA `9c246bdfa01115b98af07bfcb53858a35aa86ad4`, 2,967 characters returned.
+- The source SHA exactly matches the source SHA recorded in the review header.
+- No exact normalized paragraph matches were found. The review paraphrases AF-001 and adds cross-references, interpretation, and implementation gaps; these additions are unique review material, not duplicate source text.
+- The source itself explicitly marks AF-001 as `معتمد مبدئياً`; preserve that exact state.
+- Status: both texts read; exact paragraph comparison performed; semantic validation against the referenced earlier audit materials remains pending.
+
+### 10.5 Current verified counts and next action
+- `main`: 146 blobs in the recursive tree; 82 archive files; 40 source-section files; 19 decision records; continuity ledger and other potentially relevant root/docs files.
+- Audit/document branches: shared `docs/audit/` tree with 78 review files + one register + four notes.
+- Recovery branch: exists; additional recovery-restore branch exists; full inventories still outstanding.
+- The corpus is larger than the original 82 numbered files and must include the substantive `docs/source/`, `docs/decisions/`, continuity ledger, backlog/progress/blueprint files, audit register/reviews/notes, and any relevant recovery-branch material.
+- Next: inspect the full content and provenance of source files 3 onward against their corresponding review records, while separately inventorying the full `recovery/restore-original-78-files` branch and all remaining candidate main files. No semantic duplicate is declared solely from this inventory.
