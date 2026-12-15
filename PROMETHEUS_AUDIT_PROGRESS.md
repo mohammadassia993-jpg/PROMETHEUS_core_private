@@ -939,3 +939,18 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - These are the first confirmed substantive text-level duplicates beyond status boilerplate and exact full-file SHA copies.
 - The decision metadata and original source context are unique information and must not be discarded during deduplication.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 41. Work log — newest capability files compared with existing systems (2026-12-15)
+
+### 41.1 File 81 (16-specialty taxonomy)
+- Compared file 81 against files 13, 14, 15, 16 and 20 (resource economics, team allocation, evidence governance, communication, and agent registry). Exact normalized paragraph matches: zero in all five pairs (55-character minimum).
+- Classification remains a high-level organizational taxonomy, not a duplicate detailed system specification. Its specialty/department/track/role hierarchy should be mapped to the existing system owners and agent registry/skills rather than duplicated as a second agent or skill registry.
+
+### 41.2 File 82 (investment, web/social intelligence and application/device access)
+- Compared file 82 against files 54, 50, 40, 41, 44 and 22 (competitive intelligence, international expansion, marketing/sales, payments, cybersecurity, and source reliability). Exact normalized paragraph matches: zero in all six pairs.
+- Classification: a cross-domain capability proposal with partial functional overlap in company/market/investment/opportunity research and unique web/link, social-platform, and application/device access functions. Keep it as a distinct source; map each capability to the existing evidence, data-source, market-intelligence, marketing, security, permission and integration owners. Do not duplicate those owners' master records or access controls.
+
+### 41.3 Status
+- No substantive verbatim duplication was found in the tested pairs. Semantic overlap remains and is classified by capability/record ownership, not by shared domain words.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
