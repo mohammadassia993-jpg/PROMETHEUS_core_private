@@ -94,3 +94,31 @@ No consolidation, deletion, relocation, or replacement of source material is aut
 
 ---
 This register is a continuity checkpoint, not a claim that the audit is complete and not a replacement for any original source.
+
+
+## 9. Work log — 2026-12-15 (continuation)
+
+### 9.1 Verified review records read in full
+The following audit-branch files were fetched successfully; their complete returned contents were available to the audit process:
+- `docs/audit/3.83-file-1-review.md` — SHA `64f6d68bdfc82d542cb19561e78632227ce8b188`, 3,996 characters. It identifies source file 1 and records its audit scope/findings; it is a derivative review, not a substitute for source file 1.
+- `docs/audit/3.84-file-2-review.md` — SHA `9c246bdfa01115b98af07bfcb53858a35aa86ad4`, 2,967 characters. It identifies source file 2 and AF-001; it records links to earlier audit findings and must be compared with the source decision and other records.
+- `docs/audit/3.85-file-3-review.md` — SHA `ba0fe7620bd8c84aaccac404d4aeab9be0b31961`, 5,841 characters. It identifies source file 3 and AF-002 through AF-011; it contains cross-references to other audit records.
+
+These three review records have been read, but their findings have NOT yet been reconciled against every original source or against one another. Status: CONTENT READ; COMPARISON PENDING.
+
+### 9.2 Four audit/recovery notes fetched in full
+- `docs/audit/notes/aurora-reference-preservation.md` — SHA `fc8794ce8a8a56c7a4c366ac55d82344c5daa21a`, 1,052 characters. It is a preservation instruction and says the original Aurora audit-log files had not yet been committed in that directory. Preserve as context; do not treat it as the original Aurora logs.
+- `docs/audit/notes/reconciliation-status-2026-11-22.md` — SHA `019e181f481ccb63bdb08bb5c24351dd6cecc73b`, 3,420 characters. It records recovery reconciliation facts, including a reported local recovery report of about 1.89 million extracted characters not committed to GitHub at that time, and identifies missing standalone section texts. These are historical claims that must be checked against current repository state and available recovery materials.
+- `docs/audit/notes/recovery-progress-2026-11-22.md` — SHA `368b3326cf3b08e4667f0bcbd2489e404e6a0e13`, 1,360 characters. It records recovery status as of 2026-11-22 and says the report import and section reconciliation were pending then.
+- `docs/audit/notes/recovery-readme-2026-11-22.md` — SHA `60dc32115590225bb969ffdffadfbb4985c7cfeb`, 2,256 characters. It describes a recovery staging branch and a DOCX/Markdown report available in that work session, while stating they were not committed by the manifest-only step.
+
+The notes are read, but their statements are time-bound historical records, not automatically current truth. The local recovery report and the named recovery branch require separate verification.
+
+### 9.3 Important newly confirmed scope issue
+The audit/recovery notes refer to branch `recovery/archive-import-2026-11-22` and to source branch `document/verbatim-collection-2026-11-22`. Therefore the unified corpus may extend beyond the two branches initially prioritized (`main` and `audit/architecture-review-2026-11-25`). Both named branches must be inventoried and included if accessible and relevant. Do not silently omit them.
+
+### 9.4 Updated checkpoint
+- Main tree inventory and the three initial main documents remain as recorded above.
+- Audit branch: the audit register and the first three individual review files plus all four listed notes have now been fetched successfully. A complete branch tree/path/SHA inventory is still outstanding.
+- No semantic duplicate has been declared from this batch. The review files and notes are treated as sources of audit evidence and historical provenance, not as proof that the underlying claims are correct.
+- Next: verify the two additional referenced branches, obtain complete path/SHA inventories, then continue review-file/source-file matching. Preserve any missing-recovery-report references as unresolved evidence gaps.
