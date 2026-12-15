@@ -1474,3 +1474,19 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - Files 76–78 define strategic capability directions and architecture; files 79 and 82 define proposed business/digital-intelligence capabilities. The backlog may refer to similar technologies or research areas, but its purpose is tracking work to study/verify rather than specifying the same system requirements.
 - Preserve the backlog as a separate planning record; link a backlog item to the resulting capability/specification when research is completed. Do not copy every backlog reference into the master architecture or treat an unverified candidate as an approved capability.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 66. Work log — foundational source file 1 vs master architecture blueprint (2026-12-15)
+
+### 66.1 Exact paragraph comparison
+- Compared archive file 1 (SHA `7fa9041fde415aeda01fe9f752eb57185beaa3a1`) with `MASTER_ARCHITECTURE_BLUEPRINT.md` (SHA `0e9a4264751a6fcd217e749cb415b3411ae6cde8`).
+- Exact normalized shared paragraphs: zero (35-character minimum).
+
+### 66.2 Classification
+- Archive file 1 contains the original foundational architecture discussion: project purpose, initial system layers, central brain, agent factory, model layer, project factory, execution engine, memory/knowledge, quality, security/governance, operations/resources, business factory, workflow, and early constraints/decisions.
+- The master blueprint is a later working-draft governance/index document that defines the intended canonical architecture document, document integrity rules, preservation of full source sections, and the explicit fact that the 82 source sections had not yet been imported into that blueprint at its creation.
+- The blueprint does not replace file 1 or contain its full requirements. It adds document-level governance and transfer status; file 1 preserves original architecture context and constraints.
+- Classification: complementary historical source and master-document framework, not a duplicate. Preserve both and link the original foundational discussion to the blueprint's relevant architecture sections without losing its historical wording.
+
+### 66.3 Status
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
