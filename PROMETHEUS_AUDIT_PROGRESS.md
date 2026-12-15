@@ -278,3 +278,33 @@ The audit will use corpus-level batch processing as the primary method: build a 
 
 ### 14.5 Next batch
 Continue building/refeshing the complete cross-branch manifest and batch comparison set. Do not treat source/review pairs as isolated units or declare the corpus complete from this sample.
+
+
+## 15. Work log — refreshed batch inventory across audit and recovery branches (2026-12-15)
+
+### 15.1 Verified branch-root and directory identities
+- Refreshed GitHub directory listings for `audit/architecture-review-2026-11-25`, `recovery/archive-import-2026-11-22`, and `document/verbatim-collection-2026-11-22`.
+- All three branch roots expose the same `DOCUMENTATION_PROGRESS.md` blob SHA `78d57ff01a4eb0a042af7e6b97c8163d76a30204` (54,936 bytes) and the same `docs` tree SHA `17f25de26f1e155d459c648a79dbd852b0dc0a79`.
+- Their `docs` trees contain `audit` (tree SHA `92a5399408c9f4f98a9074fa9d5690cbee5e7348`) and `decisions` (tree SHA `a7b0b6b4827f10695769f44a64773bfd9b12c50f`). This confirms these three refs share the same listed docs subtree and progress file; preserve all branch provenance, but process identical blobs/tree content once.
+
+### 15.2 Refreshed audit directory inventory
+- `audit/architecture-review-2026-11-25:docs/audit/` listing returned 80 entries: 78 individual review files (file 1 through file 78), the architecture audit register, and the `notes` directory.
+- The audit register remains SHA `059018d72786f10b1249396122cd4ae67913e81f` (1,532,711 bytes in the directory listing).
+- `docs/audit/notes/` returned exactly four files, with SHAs matching the four previously recorded in section 9.2.
+- The `docs/audit` tree SHA is identical across audit, recovery-import, and document refs; these are repeated branch locations of the same audit content, not independent text copies.
+
+### 15.3 Refreshed recovery-restore inventory
+- `recovery/restore-original-78-files` root contains `DOCUMENTATION_PROGRESS.md`, `MASTER_ARCHITECTURE_BLUEPRINT.md`, its own `PROMETHEUS_CONTINUITY_LEDGER.md`, and `docs/`.
+- Its `docs/` listing returned 14 entries: `source/`, `decisions/`, `الأرشيف الأصلي/`, and standalone files `الملف 1` through `الملف 11`.
+- The standalone files 1–5 and 7–11 have substantive blob SHAs; standalone file 6 is the previously identified one-byte newline-only artifact (SHA `8b137891791fe96927ad78e64b0aad7bded08bdc`). Do not confuse it with archive source file 6.
+- The restore branch `docs/source/` listing returned 40 files and `docs/decisions/` returned 19 files. Earlier complete path/SHA comparisons against main recorded both directories as 40/40 and 19/19 exact matches; the refreshed listings confirm their present entry counts. No source file was changed.
+
+### 15.4 Inventory limitations and next action
+- GitHub's tree API rejected branch refs containing slashes through the connector URL parser; directory listings were successfully refreshed through GitHub branch tree URLs instead. Therefore this batch verifies the listed directory scopes, but does not yet provide a single recursive tree/SHA manifest for every branch.
+- The attempt to list `docs/الأرشيف الأصلي/` through a URL containing Arabic path characters was rejected by the connector; its 78-file count and 78/78 SHA equality remain supported by the earlier successful comparison recorded in section 11.1, but were not re-run in this batch.
+- Next: collect the remaining candidate directory listings in batches (including audit-branch `docs/decisions/`, restore branch remaining directories/root documents, and the recovery-import branch's complete relevant content); then create a deduplicated path/SHA manifest and begin corpus-wide passage matching. Do not restart completed source/review checks or process exact blob copies repeatedly.
+
+### 15.5 Safety and status
+- Read-only inventory only. No original source, ledger, or archive file was modified.
+- This register remains the only permitted audit write target under the owner's prior approval.
+- Overall audit remains IN PROGRESS; no corpus-wide duplication conclusion or completion claim is made by this inventory batch.
