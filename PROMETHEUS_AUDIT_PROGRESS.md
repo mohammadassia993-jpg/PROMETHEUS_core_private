@@ -251,3 +251,30 @@ The review headers cite source branch `document/verbatim-collection-2026-11-22` 
 - Exact normalized paragraph overlap found: zero for each pair.
 - The review documents add analysis and implementation gaps rather than copying source paragraphs verbatim. This is not a claim that their concepts never recur elsewhere in the full corpus.
 - Next: continue with source file 5 and review 3.87, while separately completing recovery standalone file matching and branch-wide inventory.
+
+
+## 14. Work log — batch comparison method applied to source file 5 and review 3.87 (2026-12-15)
+
+### 14.1 Retrieved source pair and integrity
+- Source: `main:PROMETHEUS_ARCHIVE/الملف 5`, SHA `c2086d8bf9987a8150794a5e3b6b5ee323054e50`, 4,670 characters, 129 lines.
+- Review: `audit/architecture-review-2026-11-25:docs/audit/3.87-file-5-review.md`, SHA `e0cc1d270e33e8e770ffe90e5c0edae85ca0e89c`, 7,155 characters, 75 lines.
+- The review header's source SHA exactly matches the retrieved source SHA. Both complete texts were retrieved.
+
+### 14.2 Automated comparison
+- Split both texts into paragraphs after whitespace normalization; 28 source paragraphs and 10 review paragraphs were compared.
+- Exact normalized paragraph matches: zero.
+- Lexical candidate matching surfaced the shared section heading and a short scope-description overlap; these are identification/scope references, not proof of duplicated substantive content.
+- This result is limited to this source/review pair; it does not claim that the underlying ideas are unique across the full corpus.
+
+### 14.3 Semantic reconciliation of the review
+- The review connects 11.14 to AF-004 (dynamic team formation), agent identity/registry records, the skills/capabilities material in file 4, central orchestration, execution management, continuity/recovery, and monitoring/versioning.
+- These are primarily functional integrations and complementary responsibilities, not established duplicate passages.
+- Distinctive detailed content in 11.14 includes resource fairness, concurrency and duplicate-execution controls, leadership/delegation boundaries, team lifecycle, task recovery/reassignment, and team-performance measures.
+- The review records 13 execution gaps, including assignment weighting, atomic resource reservation, idempotency, quota policy, delegation enforcement, checkpoint integrity, recovery side effects, metric definitions, and human appeal/review.
+- Classification: derivative analytical review with unique implementation analysis; no exact textual duplication with its source. Its cross-references remain candidates for corpus-wide semantic comparison, not duplicate findings.
+
+### 14.4 Method adjustment for efficient audit
+The audit will use corpus-level batch processing as the primary method: build a branch/path/SHA manifest; collapse exact blob copies for content processing while retaining all provenance; normalize and compare paragraphs/passages across the complete corpus; generate lexical/semantic candidate clusters; then manually verify only candidate clusters and high-risk decisions/contradictions. Opening files one by one is not the primary comparison method. Source material remains read-only; only this owner-approved progress register may be updated.
+
+### 14.5 Next batch
+Continue building/refeshing the complete cross-branch manifest and batch comparison set. Do not treat source/review pairs as isolated units or declare the corpus complete from this sample.
