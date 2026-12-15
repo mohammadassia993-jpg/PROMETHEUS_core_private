@@ -1384,3 +1384,18 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 60.3 Status
 - All 19 decision records have now been compared with their corresponding numbered archive source: 18 zero-exact-paragraph pairs plus AF-001's confirmed substantive overlap.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 61. Work log — decision records vs main continuity ledger (2026-12-15)
+
+### 61.1 Exact paragraph comparison
+- All 19 decision records were compared against the main continuity ledger in two batches, using normalized paragraphs with a 45-character minimum.
+- Result: zero exact normalized paragraph matches for all 19 decision records, including AF-001 and all 18 section-specific decisions.
+
+### 61.2 Classification
+- The decision records are not verbatim copies of the continuity ledger. The ledger records broader project continuity, timeline and approved design outputs in its own wording; the decision records preserve their specific decision identity, scope, status and provenance.
+- This is a complementary relationship, not exact textual duplication. Any semantic overlap should be handled by linking the formal decision ID from the relevant continuity entry, not by deleting the decision record or rewriting the ledger.
+- The substantive AF-001 and AF-002–AF-011 duplication cases remain the archive/decision and archive/source-section pairs documented in section 40, not duplicates of the continuity ledger.
+
+### 61.3 Status
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
