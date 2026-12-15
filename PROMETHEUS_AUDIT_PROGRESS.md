@@ -723,3 +723,25 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 31.4 Classification
 - These are distinct institutional record types with high integration density, not duplicate systems. The only exact repeat found was a generic status sentence in files 68/70.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 32. Work log — product, finance, payments, contracts and intellectual property boundaries (2026-12-15)
+
+### 32.1 Exact paragraph comparison
+- Compared file 39 with files 33, 41, 42, and 52, and cross-compared 33/41, 41/42, and 42/52.
+- Files 39/33, 39/52, 33/41, and 42/52 had zero exact normalized shared paragraphs (55-character minimum).
+- Files 39/41 and 39/42 each shared only the generic approval-status sentence.
+- Files 41/42 shared only the same generic approval-status sentence (appearing twice in the payment file's paragraph segmentation). No substantive shared paragraph was found.
+
+### 32.2 Functional ownership and deduplication boundaries
+- **39 — Product/service lifecycle:** owns the product/service definition, catalog identity, value proposition, requirements, product roadmap, pricing/package definition, product release readiness, distribution and lifecycle status.
+- **33 — Financial governance/accounting:** owns the accounting record, financial position, revenues/expenses/liabilities, cash flow, budgets, financial controls and reconciliation.
+- **41 — Commercial payments:** owns invoices/payment requests, payment providers, payment transactions, collection, subscriptions, refunds, chargebacks, settlement and transaction verification.
+- **42 — Contracts/agreements:** owns contract identity, parties, terms, negotiation, approvals, signatures, obligations, amendments, renewal, termination and contract evidence.
+- **52 — Intellectual property/licensing:** owns IP assets, ownership/rights, licenses, permitted use, restrictions, infringement and IP lifecycle.
+- Product pricing is not a payment transaction; a payment is not an accounting entry; a license right is not the whole contract; a contract may contain a license. Keep these records separate and linked.
+- Suggested relationships: product_id/offer_id → invoice_id/payment_transaction_id → financial_entry_id; contract_id/contract_version_id; ip_asset_id/license_id; all linked through the relevant order/customer/project references. These are conceptual relationship keys, not a finalized schema.
+
+### 32.3 Classification
+- These systems are complementary with integration overlap, not duplicates. The product system should not become a second accounting, payment, contract, or IP registry.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
