@@ -1179,3 +1179,23 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 50.4 Status
 - Mapping correction is now explicit; use section 11.x labels as the primary identifiers in all further comparisons, not archive file numbers alone.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 51. Work log — operations/workflow orchestration vs service, SRE, observability, context, projects, isolation and task contracts (2026-12-15)
+
+### 51.1 Exact paragraph results
+- File 37 (operations/workflows) vs files 38, 74, 18, 23, 35, 26 and 14: zero exact normalized shared paragraphs except file 37/38 and 37/26, each of which shares only the generic approval-status sentence (55-character minimum).
+
+### 51.2 Functional boundary
+- **File 37 / section 11.46:** owns internal process registry, SOPs, workflow design/orchestration, process state transitions, task dependencies, process execution monitoring and workflow improvement.
+- **File 38 / service requests:** owns the customer-facing request/service case and its delivery/support outcome. Operations workflows may orchestrate ticket handling but should not create a second customer/request registry.
+- **File 74 / 11.81 SRE:** owns production service reliability and technical operations; workflows may trigger operational procedures but do not replace SLO/incident records.
+- **File 18 / 11.27 observability:** owns system telemetry and monitoring signals; workflows consume alerts and events.
+- **File 23 / 11.32 context:** owns task/agent context; workflow state is not a context store.
+- **File 35 / 11.44 project management:** owns project/program/portfolio execution; workflows coordinate processes that may run inside projects.
+- **File 26 / 11.35 runtime isolation:** owns sandbox/execution containment; workflow orchestration may request isolated execution but does not own isolation boundaries.
+- **File 14 / 11.23 task contracts:** owns task scope, commitment, deliverables, acceptance criteria, evidence and delegated responsibility; workflow engine manages the process that moves the task through states.
+- Classification: workflow orchestration is a cross-system execution layer, while service cases, project records, task contracts, telemetry, runtime environments and service reliability remain distinct authoritative records.
+
+### 51.3 Status
+- Only status boilerplate was repeated in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
