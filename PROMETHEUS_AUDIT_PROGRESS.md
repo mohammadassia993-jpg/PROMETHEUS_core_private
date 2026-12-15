@@ -1006,3 +1006,28 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 43.4 Status
 - No substantive verbatim duplication was found in the tested pairs. Their similar vocabulary reflects a data lifecycle chain, not duplicate ownership.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 44. Work log — agent instructions, policy, context, versions, testing, permissions and runtime security (2026-12-15)
+
+### 44.1 Exact paragraph results
+- Files 25 (11.34 core instructions/configuration), 16 (11.25 policy governance), 23 (11.32 context engineering), 8 (11.17 agent versioning), 20 (11.29 adversarial testing), and 10 (11.19 permissions): zero exact normalized paragraph matches across all tested pairs (55-character minimum).
+- Files 26 (11.35 runtime isolation), 10 (11.19 permissions), 21 (11.30 tool governance), 28 (11.37 API integration security), 29 (11.38 secrets), and 30 (11.39 data protection): zero exact normalized paragraph matches for all pairs except 28/29, 28/30 and 29/30, which share only the same generic approval-status boilerplate.
+
+### 44.2 Functional boundary
+- **11.34 / file 25 — Core agent instructions/configuration:** owns each agent's base instructions, behavioral constraints, configuration integrity and approved configuration lifecycle.
+- **11.25 / file 16 — Policy governance:** owns institution-wide policy authority, instruction hierarchy, conflict resolution and policy exceptions.
+- **11.32 / file 23 — Context engineering:** assembles task/project-specific information, instructions, evidence and temporary working state while isolating contexts.
+- **11.17 / file 8 — Agent versioning:** owns agent release identity, component/configuration version, compatibility, upgrade and rollback.
+- **11.29 / file 20 — Adversarial testing:** owns attack/resilience/stress test scenarios and evidence of robustness.
+- **11.19 / file 10 — Permissions/delegation:** owns authorization grants, least privilege, scope, duration and delegation limits.
+- **11.35 / file 26 — Runtime isolation:** owns sandbox/container boundaries, execution containment, filesystem/network/resource isolation and environment separation.
+- **11.30 / file 21 — Tool governance:** owns tool catalog, approval, lifecycle, allowed use, risk and tool-specific constraints.
+- **11.37 / file 28 — API/integration security:** owns secure interfaces, authentication, authorization enforcement at boundaries, rate limits and integration threat controls.
+- **11.38 / file 29 — Secrets:** owns actual secret/key/credential material, secure storage, issuance, rotation and revocation.
+- **11.39 / file 30 — Data protection:** owns data classification, DLP, permitted processing, retention and data security controls.
+
+### 44.3 Classification
+- These systems form a connected security/governance chain but have different authoritative objects: policy_id, agent_instruction_version_id, context_id, agent_version_id, test_case/result_id, permission_grant_id, runtime_environment_id, tool_id, api_client/interface_id, secret_id and data_asset_id.
+- Do not collapse policy into agent prompts, context into memory, permissions into sandbox configuration, tool approval into API security, or secret custody into data classification. Cross-system enforcement should be linked and auditable.
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
