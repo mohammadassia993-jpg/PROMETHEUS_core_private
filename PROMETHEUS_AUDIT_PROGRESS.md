@@ -534,3 +534,34 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - These are verified source-level comparisons of selected major overlap groups, not a complete semantic audit of all 82 files.
 - Preserve all source paths and unique requirements. Any unified wording or ownership model remains a proposal until the owner approves it.
 - No original file changed; only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 24. Work log — source-level verification of additional cross-system groups (2026-12-15)
+
+### 24.1 Exact paragraph tests
+Using blank-line paragraph segmentation, whitespace normalization, and a 55-character minimum, exact shared paragraph counts were zero for:
+- files 13/33, 13/41, and 33/41;
+- files 34/67;
+- files 32/42;
+- files 15/68;
+- files 15/22;
+- files 23/36;
+- files 35/70;
+- files 47/59.
+These results rule out verbatim paragraph repetition at the tested threshold in these pairs; they do not rule out shared record ownership, paraphrased requirements, or functional overlap.
+
+### 24.2 Semantic classification
+- **13 / 33 / 41:** file 13 governs AI/compute/storage/network/tool/resource consumption, allocation limits, budgets and stopping/continuity controls; file 33 governs the financial accounting picture, revenues, expenses, liabilities, cash flow, budgets and financial controls; file 41 governs commercial payment collection, payment providers, invoices, subscriptions, refunds, chargebacks and settlement. Classification: connected financial/resource lifecycle with distinct records. Avoid duplicating usage metering, accounting entries, and payment transactions; link resource_usage_id, financial_entry_id, invoice_id, and payment_transaction_id rather than treating them as one record.
+- **34 / 67:** file 34 governs procurement, purchasing, suppliers, assets, stock, ownership and acquisition; file 67 governs the operational lifecycle of external services/providers, service terms, versions, availability, pricing, provider incidents, substitutes and exit. Classification: complementary procurement/vendor and external-service management, with shared provider identity/cost/risk/contract references. Preserve separate acquisition/asset and live-service records.
+- **32 / 42:** file 32 governs legal/regulatory applicability, compliance obligations and legal gates; file 42 governs contract/agreements registry and lifecycle. Classification: separate legal governance and contract management, but the contract registry/lifecycle has direct record-level overlap. Establish one authoritative contract record with legal obligations linked to it; do not maintain two competing contract registries. This is partial record duplication, not a reason to merge the full systems.
+- **15 / 68:** file 15 governs evidence, claims, verification, sufficiency, reliability and evidentiary relationships; file 68 governs official documents/records, versions, authenticity, retention, archive, custody and destruction. Classification: separate evidence governance and document/record custody, with overlap in evidence storage/custody. Link evidence_id to document_id/version and preserve the original document in its document repository; do not create duplicate binary stores.
+- **15 / 22:** file 22 evaluates information sources and data reliability/quality; file 15 evaluates a specific evidence item and its relationship to a claim. Classification: complementary source-vs-evidence responsibilities; preserve distinct source_id and evidence_id and link them.
+- **23 / 36:** file 23 governs memory/context, provenance, isolation, retrieval and task continuity; file 36 governs institutional knowledge, lessons, verified knowledge lifecycle and organizational learning. Classification: distinct temporary/task context versus governed institutional knowledge. Context can retrieve approved knowledge; it must not become a second knowledge repository.
+- **35 / 70:** file 35 governs project portfolio, project lifecycle, resources, phases, tasks and deliverables; file 70 governs institutional decision authority, alternatives, evidence, approval, decision rationale and outcomes. Classification: complementary project execution and decision governance. A project may link to institutional decisions, but its task/status record is not a duplicate decision record.
+- **47 / 59:** file 47 governs quality policy, QA/QC, defects, CAPA and continuous improvement; file 59 governs strategic objectives, KPI/OKR, institutional performance, value and executive reporting. Classification: complementary quality management and enterprise performance. Quality metrics should feed the performance system by reference; avoid double calculation or treating all KPI deviations as quality defects.
+
+### 24.3 Current verified distinction
+- Repeated paragraph counts are not a proxy for semantic duplication. Several of these groups contain important record-level overlaps despite zero verbatim matches.
+- The strongest record-level duplicate candidate in this batch is the contract registry/lifecycle in 32/42; the evidence/document custody overlap in 15/68 is a storage/traceability boundary, not identical evidence semantics.
+- All classifications remain audit findings/proposals. No source was consolidated, rewritten, moved, or deleted.
+- Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
