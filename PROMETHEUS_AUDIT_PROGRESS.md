@@ -308,3 +308,44 @@ Continue building/refeshing the complete cross-branch manifest and batch compari
 - Read-only inventory only. No original source, ledger, or archive file was modified.
 - This register remains the only permitted audit write target under the owner's prior approval.
 - Overall audit remains IN PROGRESS; no corpus-wide duplication conclusion or completion claim is made by this inventory batch.
+
+
+## 16. Work log — batch audit of numbered archive files 1–82 (2026-12-15)
+
+### 16.1 Archive path correction and full retrieval coverage
+- Refreshed `main:PROMETHEUS_ARCHIVE/` listing: exactly 82 entries.
+- Files 1–78 use the single-space path form `PROMETHEUS_ARCHIVE/الملف N`.
+- Files 79–82 use a double-space path form `PROMETHEUS_ARCHIVE/الملف  N`. The first retrieval attempt using a single space returned 404 for 79–82; the directory listing exposed the exact path form, and all four were then fetched successfully. This was a path spelling issue, not missing files.
+- Files 1–78 were fetched in seven batches (1–10, 11–20, 21–30, 31–40, 41–50, 51–60, 61–70, 71–78); all 78 returned successfully. Files 79–82 were then fetched using their verified double-space paths. Thus all 82 numbered archive texts have now been retrieved in this pass.
+
+### 16.2 Automated exact-paragraph scan — preliminary within-batch results
+Paragraphs were split on blank lines, whitespace-normalized, and exact-matched within each retrieval batch. A minimum length of 55 characters was used to avoid counting trivial fragments.
+- Files 1–10: 0 repeated paragraphs within batch.
+- Files 11–20: 0.
+- Files 21–30: 2 repeated boilerplate/status paragraphs: one approval-status line shared by files 24–26; one longer approval-status line shared by files 27–30.
+- Files 31–40: 2 repeated boilerplate/status paragraphs: longer approval-status line shared by files 31–35; shorter approval-status line shared by files 36–40.
+- Files 41–50: 2 repeated boilerplate/status paragraphs: shorter approval-status line shared by files 41–44; a distinct approval/review-status line shared by files 45–50.
+- Files 51–60: 2 repeated boilerplate/status paragraphs: approval-status line shared by files 52–55; non-execution disclaimer shared by files 57–60.
+- Files 61–70: 1 repeated boilerplate/status paragraph shared by files 61–70.
+- Files 71–78: 1 repeated boilerplate/status paragraph shared by files 71–74.
+- No substantive repeated paragraph was identified by these within-batch exact matches. These repeated status/disclaimer lines are metadata/boilerplate, not substantive duplicate PROMETHEUS capabilities or decisions.
+- Important limitation: these scans were run within each batch, not as one global comparison across all 82 texts. Cross-batch exact matches and semantic repetition still require the unified corpus comparison; do not mark the archive duplication audit complete.
+
+### 16.3 Newly retrieved content of files 79–82
+- File 79 SHA `efd0e55027b3f084a807f9f430d31e5d0d58f2a7`, 17,025 characters: corporate intelligence, commercial research, strategic analysis, and opportunity discovery. Its internal status says `مقترح — غير معتمد`; preserve this item-level status verbatim, without changing the owner's overall statement about the collected corpus.
+- File 80 SHA `808d9875fbd20f700c5a90e6f6a70dfccc241f80`, 3,401 characters: dated PROMETHEUS CORE progress/continuity snapshot (9 December 2026), including local server, Gemini, memory, chat UI, and workspace state. Treat as a historical snapshot; reconcile its facts with the main continuity ledger and later progress records.
+- File 81 SHA `295891ff756bbb2677ba12a318d77145c7f04892`, 24,947 characters: agent specializations, departments, and operational tracks. Its internal heading says foundational draft / not finally approved; preserve this item-level label and compare its agent-role taxonomy against earlier agent/team/skills records for overlap and unique additions.
+- File 82 SHA `ba7a02e6c52917909e5833ba9ee48c4564cb16ee`, 32,395 characters: digital intelligence, universal access, external web/social intelligence, and application/device control. Its internal label says foundational draft; preserve the label and compare capabilities against the agent, tools, integration, security, and external-access sections.
+
+### 16.4 Initial exact-SHA cross-location observations
+- Archive file 9 SHA `88cd6bdce685469173efd53ec04575467801a816` exactly matches `docs/source/SECTION_11_18_AGENT_HEALTH_RELIABILITY_INCIDENT_ISOLATION.md`.
+- Archive file 10 SHA `30db2269a44c8de7d23822e04a7957050e3e2e8e` exactly matches `docs/source/SECTION_11_19_AGENT_PERMISSIONS_DELEGATION_ACCESS_CONTROL.md`.
+- Archive file 36 SHA `23162b1e63369c38b252142247111b014058b41a` exactly matches `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md`.
+- Archive file 37 SHA `53b10bfc0f84af1a27da75a73dd5ce261fd09f11` exactly matches `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`.
+- These are exact full-file duplicates at distinct paths within the same branch. Retain all path/source provenance and process each identical blob once. This list is a confirmed subset, not yet a complete cross-directory SHA join.
+
+### 16.5 Next batch and audit status
+- Next: build the full SHA join between all 82 archive files, 40 source-section files, 19 decision files, both continuity ledgers, the audit register, and the 78 reviews; then run a corpus-wide normalized paragraph index (including cross-batch comparisons).
+- After exact duplicates are collapsed for processing, generate lexical/semantic candidate clusters and verify each against full source context, preserving all unique details and historical states.
+- No original archive/source/ledger/review file was modified. Only this owner-approved progress register is updated.
+- Overall audit remains IN PROGRESS; no final deduplication or corpus-wide completion claim is made.
