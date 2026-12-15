@@ -349,3 +349,33 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - After exact duplicates are collapsed for processing, generate lexical/semantic candidate clusters and verify each against full source context, preserving all unique details and historical states.
 - No original archive/source/ledger/review file was modified. Only this owner-approved progress register is updated.
 - Overall audit remains IN PROGRESS; no final deduplication or corpus-wide completion claim is made.
+
+
+## 17. Work log — batch retrieval of all source sections and decision records; ledger reconciliation (2026-12-15)
+
+### 17.1 All 40 source-section documents retrieved
+- Retrieved all 40 files under `main:docs/source/` in four batches (9 + 9 + 9 + 9 + 4; the last batch contains four files; total 40). All returned successfully.
+- The 40 source-section documents are substantive PROMETHEUS material and remain part of the unified corpus.
+- Exact normalized paragraph comparisons within each batch found only repeated approval-status boilerplate, not substantive duplicate passages. This is preliminary within-batch evidence; cross-batch and archive/ledger/review comparisons remain pending.
+- Four confirmed exact full-file SHA matches between numbered archive files and source-section files are now recorded: archive file 9 = section 11.18; file 10 = section 11.19; file 36 = section 11.45; file 37 = section 11.46. Their paths and SHAs are listed in section 16.4. Keep every path/provenance reference while processing each exact blob once.
+
+### 17.2 All 19 decision records retrieved
+- Retrieved all 19 files under `main:docs/decisions/` in two batches (9 + 10); all returned successfully.
+- These are concise decision/approval records and must be reconciled with their corresponding source sections, archive material, and continuity ledger. Do not discard them as duplicates based on title similarity.
+- The decision records are not exact full-file SHA matches to their corresponding long source-section files. Their role is likely decision-state/provenance confirmation; compare content to retain any decision constraints or approval metadata not present in the source section.
+
+### 17.3 Recomputed continuity-ledger comparison (main vs recovery)
+- Re-fetched both complete ledgers in this pass.
+- Main: SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters, 329 paragraphs under the current blank-line/whitespace normalization method.
+- Recovery: SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`, 152,906 characters, 305 paragraphs under the same method.
+- Exact normalized paragraph comparison: all 305 recovery paragraphs occur in main; 0 recovery-only paragraphs; 21 main-only paragraphs.
+- The 21 main-only paragraphs are the three dated additions already identified in section 12.3: approval of text output 1 (agent/team design and UI references), output 2 (PSES skills/extensions), and output 3 (agent engineering, memory, improvement, and context efficiency). Their unique approval boundaries and deferred-work status must be retained.
+- This confirms a partial-duplicate/subset relationship at paragraph level, not full-file identity. Preserve both ledger versions and provenance.
+- Note: the current paragraph count (305/329) differs from an earlier count produced using a different segmentation procedure. The exact inclusion result was recomputed using one consistent method in this pass; use the present method/count for this entry and do not silently mix counts from different segmentation methods.
+
+### 17.4 Status and next batch
+- Retrieved: all 82 numbered archive texts; all 40 source-section texts; all 19 decision-record texts; both complete continuity ledgers.
+- Exact full-file duplication: 4 confirmed archive/source-section matches in the current cross-location join; earlier verified 78 archive/recovery copies and 40 source/19 decision directory copies remain recorded in sections 11–12.
+- Still outstanding: global cross-corpus exact paragraph index; full audit-register and 78-review retrieval/reconciliation; full semantic clusters across the entire corpus; remaining relevant root/recovery documents; comprehensive source-to-decision reconciliation.
+- Next: compare the continuity ledger against archive/source/decision batches, then ingest audit register and review files in large sections, retaining line ranges and provenance. Continue from this checkpoint without redoing completed retrievals.
+- No original source, decision, ledger, or review file was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
