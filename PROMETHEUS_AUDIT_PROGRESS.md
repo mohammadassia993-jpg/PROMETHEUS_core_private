@@ -816,3 +816,27 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 35.4 Status
 - The only exact repeat found was boilerplate. No substantive duplicate requirement was established by these tests.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 36. Work log — digital assets, procurement, permissions, secrets and identity (2026-12-15)
+
+### 36.1 Section-number and source mapping
+- File 65 = 11.72 Digital Assets, Accounts, Platforms & Corporate Digital Identity.
+- File 34 = 11.43 Procurement, Vendor, Asset, Inventory & Resource Lifecycle.
+- File 10 = 11.19 Agent Permissions, Delegation & Access Control.
+- File 29 = 11.38 Secrets, Credentials & Cryptographic Key Management.
+- File 24 = 11.33 Agent Identity Assurance and Anti-Impersonation.
+
+### 36.2 Exact paragraph checks
+- File 65 vs each of files 34, 10, 29 and 24: zero exact normalized shared paragraphs at the 55-character threshold.
+
+### 36.3 Functional boundary
+- **11.72 / file 65:** owns the institutional digital asset/account/platform registry, domain names, websites, repositories, cloud accounts, ownership/control evidence, asset access/transfer/renewal, subscriptions, asset health, and loss-of-access prevention.
+- **11.43 / file 34:** owns procurement/acquisition, supplier/vendor, inventory, resource purchase, physical/digital asset acquisition and lifecycle from the resource/procurement side.
+- **11.19 / file 10:** owns what an agent is authorized to do with an asset/resource; it does not own the asset or account itself.
+- **11.38 / file 29:** owns secret values, cryptographic keys, credentials, certificates, secure storage, rotation, issuance and revocation; the asset registry should reference secret IDs without storing secret values.
+- **11.33 / file 24:** owns authenticated identity of PROMETHEUS agents; corporate digital account/platform identity and ownership are not the same as an agent's cryptographic identity.
+- Classification: complementary asset ownership, procurement, access authorization, secret custody and agent identity. Keep distinct asset_id, vendor_id, permission_grant_id, secret_id/key_id and agent_identity_id; link them through access and ownership records. Do not duplicate secret values or create a second permissions authority.
+
+### 36.4 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
