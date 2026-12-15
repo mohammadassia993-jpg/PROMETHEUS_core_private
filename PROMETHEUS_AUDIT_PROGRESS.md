@@ -193,3 +193,42 @@ The review headers cite source branch `document/verbatim-collection-2026-11-22` 
 - Files 79–82 are unique to the main archive among those two archive locations.
 - Source/review semantic comparisons have only been completed preliminarily for files 1 and 2; no broader semantic conclusions are made.
 - Next: compare recovery branch standalone files 1–11 and its source/decision directories against main; inspect the distinct recovery-branch continuity ledger and compare it to the main continuity ledger; inventory remaining root files and other branches.
+
+
+## 12. Work log — recovery copies, continuity-ledger comparison, and source/review file 3
+
+### 12.1 Recovery branch copies of source documents
+- In `recovery/restore-original-78-files`, the standalone path `docs/الملف  1` was fetched and has SHA `7fa9041fde415aeda01fe9f752eb57185beaa3a1`, exactly matching `main:PROMETHEUS_ARCHIVE/الملف 1` and the archived 78-file copy.
+- `docs/الملف  2` has SHA `92835dbcea9b44491408a1e08e8a96c52fa12c8a`, exactly matching `main:PROMETHEUS_ARCHIVE/الملف 2`.
+- `docs/الملف  11` has SHA `f82f6c674e8935955fd7b8935c5f109c129ecbab`, matching the corresponding main archive file.
+- `docs/الملف  6` is a one-byte newline-only file (SHA `8b137891791fe96927ad78e64b0aad7bded08bdc`). It is NOT the substantive numbered source file 6, which is a separate file in `docs/الأرشيف الأصلي/` and in `main:PROMETHEUS_ARCHIVE/`. Keep the empty path as a distinct historical artifact; do not merge it with source file 6.
+- The standalone recovery docs directory contains files 1–11, but this pass has not yet SHA-compared every one of those 11 against the 78-file folder. Only files 1, 2, and 11 are confirmed in this entry.
+
+### 12.2 Source and decision directories across main and recovery
+- `main:docs/source/` and `recovery/restore-original-78-files:docs/source/` each contain 40 files, and the complete path/SHA listings match exactly (40/40 identical).
+- `main:docs/decisions/` and `recovery/restore-original-78-files:docs/decisions/` each contain 19 files, and the complete path/SHA listings match exactly (19/19 identical).
+- These are exact duplicate directory contents across branches, not separate independent content. Retain both provenance locations in the duplication record; do not delete either.
+- The 40 source files and 19 decision files are substantive PROMETHEUS corpus material and must be included in the unified cross-branch corpus.
+
+### 12.3 Continuity ledger comparison: main vs recovery
+- Main ledger: SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters.
+- Recovery ledger: SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`, 152,906 characters.
+- Both have the same opening archive identity and sections 1–16, and the 257 normalized paragraphs in the recovery ledger are all present verbatim after whitespace normalization in the main ledger.
+- The main ledger has 21 additional unique normalized paragraphs, all in three later additions: “اعتماد مخرجات النص الأول — توزيع الذكاء وتصميم الفريق ومراجع الواجهة”, “اعتماد مخرجات النص الثاني — نظام المهارات والإضافات PSES”, and “اعتماد مخرجات النص الثالث — هندسة الوكلاء والذاكرة والتحسين وكفاءة السياق”.
+- The 21 added paragraphs record design approvals dated 13 December 2026, their boundaries (design approval does not mean implementation), and research/backlog references. These are additions, not duplicates; the main ledger is a later expanded version of the recovery ledger.
+- Classification: **partial duplication with later unique additions**. Preserve the recovery version's provenance and the main ledger's 21 additional paragraphs; do not replace either with the other.
+
+### 12.4 Source file 3 vs review 3.85
+- Source: `main:PROMETHEUS_ARCHIVE/الملف 3`, SHA `00d4b3c6aec2881daa62bc440db86a0872a3c368`, 1,556 characters, containing section 12 and decisions AF-002 through AF-011 plus the strategic scalability principle.
+- Review: `audit/architecture-review-2026-11-25:docs/audit/3.85-file-3-review.md`, SHA `ba0fe7620bd8c84aaccac404d4aeab9be0b31961`, 5,841 characters.
+- The review header's source SHA exactly matches the source file SHA.
+- No exact normalized paragraph matches were found. The review paraphrases the ten decisions, provides cross-references to earlier audit findings, extracts ten principles, and identifies implementation gaps. These are review-derived explanatory additions, not duplicate source wording.
+- The review itself describes the source's status as “معتمدة مبدئياً بموافقة المستخدم بتاريخ 15 نوفمبر 2026”; preserve that status exactly as the source says.
+- Status: both files fully returned and read; exact paragraph comparison performed; cross-reference validation against all cited prior review files remains pending.
+
+### 12.5 Updated work position
+- Verified exact duplicate groups so far: numbered source files 1–78 between main archive and recovery archive; 40 source-section files across main/recovery; 19 decision records across main/recovery. Also confirmed individual matching recovery copies for source files 1, 2, and 11.
+- Verified partial ledger duplication: recovery ledger is a subset of main ledger, with 21 additional paragraphs in main.
+- Source/review pairs 1–3 have been read and compared at the exact-paragraph level; semantic validation of review cross-references is still pending.
+- No source has been deleted, moved, or rewritten. This progress register is the only file modified during the audit.
+- Next: complete SHA comparison of all 11 standalone recovery docs against the 78-file archive; inspect the full recovery branch inventory and other named branches; continue paired source/review comparisons from file 4 onward; then compare all source sections, decisions, audit register, and ledger at passage and semantic levels.
