@@ -168,3 +168,28 @@ The first and third branches were inspected through their GitHub directory listi
 - Recovery branch: exists; additional recovery-restore branch exists; full inventories still outstanding.
 - The corpus is larger than the original 82 numbered files and must include the substantive `docs/source/`, `docs/decisions/`, continuity ledger, backlog/progress/blueprint files, audit register/reviews/notes, and any relevant recovery-branch material.
 - Next: inspect the full content and provenance of source files 3 onward against their corresponding review records, while separately inventorying the full `recovery/restore-original-78-files` branch and all remaining candidate main files. No semantic duplicate is declared solely from this inventory.
+
+
+## 11. Work log — original 78-file recovery branch verification
+
+### 11.1 Exact 78-file recovery comparison
+The branch `recovery/restore-original-78-files` was inspected:
+- Root entries include `DOCUMENTATION_PROGRESS.md`, `MASTER_ARCHITECTURE_BLUEPRINT.md`, a distinct `PROMETHEUS_CONTINUITY_LEDGER.md`, and `docs/`.
+- `docs/` contains a directory `الأرشيف الأصلي/` with exactly 78 files named `الملف 1` through `الملف 78`.
+- An automated SHA comparison was performed between all 78 entries in `main:PROMETHEUS_ARCHIVE/` and all 78 entries in `recovery/restore-original-78-files:docs/الأرشيف الأصلي/`.
+- Result: **78 of 78 files have identical Git blob SHAs; zero mismatches.**
+- The four files 79–82 exist in `main:PROMETHEUS_ARCHIVE/` and are not present in the 78-file recovery folder.
+- This is verified exact full-file duplication across two repository locations/branches, not evidence that any source should be deleted. Both provenance locations must be preserved in the duplication register; no deletion or move is authorized.
+
+### 11.2 Additional files in the recovery branch
+The same `docs/` directory also contains standalone `الملف 1` through `الملف 11` paths. Their relationship to the 78-file archive must be checked by SHA and content. In particular, `docs/الملف  6` has a 1-byte blob and must not be conflated with the substantive archive file 6.
+The branch also contains `docs/source/` and `docs/decisions/`; these directories require their own tree inventory and comparison against `main`.
+
+### 11.3 Provenance clarification
+The review headers cite source branch `document/verbatim-collection-2026-11-22` and paths `docs/الملف  N`. The current verified `document/verbatim-collection-2026-11-22` docs directory lists only `audit/` and `decisions/`, whereas the matching 78 original files are currently verified in `recovery/restore-original-78-files:docs/الأرشيف الأصلي/`. The source SHA values in review headers match the corresponding archive file SHAs. Record the branch/path label discrepancy as historical provenance requiring explanation; do not treat it as a content mismatch.
+
+### 11.4 Status update
+- Exact full-file duplication established for files 1–78 across the two paths listed above.
+- Files 79–82 are unique to the main archive among those two archive locations.
+- Source/review semantic comparisons have only been completed preliminarily for files 1 and 2; no broader semantic conclusions are made.
+- Next: compare recovery branch standalone files 1–11 and its source/decision directories against main; inspect the distinct recovery-branch continuity ledger and compare it to the main continuity ledger; inventory remaining root files and other branches.
