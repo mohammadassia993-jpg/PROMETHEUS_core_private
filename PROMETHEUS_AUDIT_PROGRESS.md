@@ -476,3 +476,29 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - Complete global exact-paragraph comparisons between archive and source-section files, and between decision records and continuity-ledger entries; then build semantic overlap clusters from the architecture audit register's 81 topics.
 - Continue verifying review/register claims against source text and retain unique analytical additions, source dates, status labels, and provenance.
 - No original archive/source/decision/ledger/review file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 22. Work log — internal exact-duplicate scan of the audit register and ledger (2026-12-15)
+
+### 22.1 Continuity ledger internal scan
+- Main continuity ledger SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters, 3,450 lines.
+- Under the same normalization used for the ledger exact-text tests (blank-line paragraph split, whitespace collapse, minimum 55 characters), 215 paragraphs were eligible and **zero repeated paragraph groups** were found inside the ledger itself.
+- The ledger is therefore free of exact repeated paragraphs at this threshold. This does not rule out repeated ideas phrased differently.
+
+### 22.2 Architecture audit register internal scan
+- Full content fetched in one pass: SHA `059018d72786f10b1249396122cd4ae67913e81f`, 894,968 characters, 9,001 lines.
+- The register contains 1,655 paragraphs at the 55-character threshold, 674 headings, and 81 major cross-system topics (3.1–3.81).
+- Internal exact-paragraph scan found one repeated boilerplate paragraph repeated 25 times: `هذه المعرفات مقترحات للفصل بين مصادر الحقيقة وليست اعتماداً لمخطط قاعدة بيانات نهائي.` This is a repeated methodological disclaimer, not repeated system requirements.
+- Exact normalized paragraph comparison between the main continuity ledger and the complete audit register found zero shared paragraphs at the 55-character threshold. They are complementary records with different purposes and wording, not exact textual duplicates.
+
+### 22.3 New semantic classification leads for files 79–82
+- File 79 (corporate intelligence / commercial research / opportunity discovery) overlaps by domain with competitive intelligence, R&D, marketing/sales, and business/opportunity systems. Its unique scope appears to be a dedicated company/market/opportunity intelligence capability; classify as potential functional overlap/complement, not a duplicate until the detailed requirements are compared.
+- File 80 is a dated operational progress snapshot. It must remain as historical evidence and be reconciled against the continuity timeline; do not overwrite it with later state or discard it merely because some facts may have been superseded.
+- File 81 is a 16-specialty / department / track taxonomy. It spans leadership, reasoning, research, engineering, models, memory, quality, governance, execution, projects, business, marketing, communication, design, professional knowledge, and training. It is a high-level organizational taxonomy, while many earlier numbered files are detailed system specifications; overlap in domain is not itself duplication. Compare role/skill definitions against existing agent/team/skills documents and retain any unique role boundaries.
+- File 82 combines investment/opportunity analysis, web access, social intelligence, and application/device interaction. These are multiple capability domains that intersect with existing research, security, integrations, finance, and external-provider systems. Preserve the document as a distinct capability proposal until element-level comparison proves which requirements repeat and which are new.
+- Internal status labels in files 79, 81, and 82 remain exactly as written. They are item-level labels and are not grounds for downgrading the owner's overall corpus approval.
+
+### 22.4 Next action
+- Continue element-level semantic reconciliation for the candidate overlap groups in the audit register, starting with the highest-risk cases where two files claim ownership of the same record or lifecycle (e.g., 48/55, 49/56, 38/63, 31/45, 32/42, 15/68, 15/22, 23/36, 35/70, 46/47, 39/73/74/75).
+- Keep recommendations from the audit register separate from owner-approved decisions; no structural change is authorized by this scan.
+- No original archive/source/decision/ledger/review/register file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
