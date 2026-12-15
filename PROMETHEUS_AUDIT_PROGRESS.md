@@ -424,3 +424,29 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - The repeated review passages found so far are primarily shared section-reference headings and audit-template language. They do not establish that the reviewed source requirements themselves are duplicates.
 - Next: retrieve and inspect the architecture audit register in bounded line ranges; compare review claims and cross-references with the original 82 sources and the 40 detailed source-section files; then build the global duplicate/overlap/contradiction registers.
 - No source, review, ledger, or archive file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 20. Work log — full-range retrieval and structural indexing of the architecture audit register (2026-12-15)
+
+### 20.1 Complete range coverage
+- Retrieved the architecture audit register `audit/architecture-review-2026-11-25:docs/audit/architecture-audit-register-2026-11-25.md` across bounded ranges 1–9000 (90 consecutive ranges of 100 lines; all 9 batches of 900 lines returned 100 lines per range).
+- A follow-up request for lines 9001–9100 returned an empty range, confirming the file ends at line 9000 under the connector's line numbering.
+- Blob SHA remains `059018d72786f10b1249396122cd4ae67913e81f`.
+- This is full line-range retrieval coverage. The audit process extracted the heading structure and topic map from the ranges; detailed claim-by-claim verification against every source is still pending.
+
+### 20.2 Structure and coverage observed
+- The register contains 81 detailed cross-system audit topics numbered 3.1–3.81, with extensive sub-sections on ownership boundaries, duplicate-record prevention, identifiers, integrations, process flows, gaps, and unresolved questions.
+- It also contains: reading rules; a summary matrix; detailed recommendations; responsibility/interface maps; integration-reference checks; review of missing/uncertain foundational sections 11.01–11.12; finance, procurement, contracts, documents/evidence, knowledge/memory, quality, customers, product, UX, IP, crisis continuity, digital assets, logistics, human capital, market expansion, workflow, agent lifecycle, permissions/security, data governance, model governance, and change management.
+- Sections 3.66–3.67 specifically record numbering/reference integrity and completeness issues in the source files 1–75. These findings are audit leads and must be checked against the actual 82 files; they are not permission to renumber or alter sources.
+- Structural ordering anomaly: sections 3.7 and 3.8 appear after sections 4–6 and the resumption protocol, rather than in numerical order alongside 3.1–3.6. Preserve this as a register-structure issue and verify whether those later sections expand earlier findings or duplicate them.
+- The register explicitly states its recommendations are not approved implementation decisions and that no merge, deletion, renumbering, or modification is authorized without explicit owner approval. Preserve this limitation as the register's own status; it does not change the owner's approval of the corpus data itself.
+
+### 20.3 High-priority audit leads already embedded in the register
+- It repeatedly distinguishes shared responsibility areas from duplicate records, and proposes one reference owner per entity/record with shared IDs and links rather than copied records.
+- It identifies a possible central execution-engine ownership gap (section 3.70), a missing/unclear standalone 11.12 reference (sections 3.23 and 3.73), and foundational readiness gaps (3.79). These require reconciliation against the source files and continuity ledger.
+- It distinguishes product, project, experiment, service, customer, contract, document, evidence, decision, source, model, provider, agent, skill, tool, configuration, deployment, incident, and KPI records. Treat these as separate entities unless source-level evidence proves a repeated requirement, not merely a shared identifier or integration.
+
+### 20.4 Next action
+- Read the register's decision/status and resumption-protocol sections in focused ranges, then compare its 81 topics against the 82 numbered source files and the continuity ledger. Do not adopt its recommendations as changes.
+- Build the unified duplication register with separate classifications for exact text, partial repeated requirements, derivative analysis, functional overlap, complementary responsibilities, historical changes, and contradictions.
+- No original file changed; only this owner-approved progress register was updated. Overall audit remains IN PROGRESS.
