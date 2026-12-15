@@ -1318,3 +1318,36 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 57.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 58. Work log — foundational orchestration gaps and final audit-register boundaries (2026-12-15)
+
+### 58.1 Central execution engine — identified gap, not duplication (audit register 3.70)
+- The foundational blueprint names a central Execution Engine as a distinct layer, but the reviewed detailed systems do not establish a single authoritative owner/specification for the general-purpose execution engine.
+- 11.23 task contracts define commitments/acceptance; 11.46 operations defines SOP/workflow transitions; 11.19 permissions authorizes actions; 11.35 enforces runtime isolation; 11.27 observes; 11.28 performs specialized diagnosis/repair; 11.81 operates production services. None is the general execution engine.
+- Classification: missing standalone system specification/ownership boundary, not duplicate data. The execution engine should consume contracts, workflows, permissions, approved tools, isolated environments and model/provider services; execute actions; prevent duplicate external effects; emit evidence/events; and return results without taking ownership of those systems' master records.
+
+### 58.2 Central brain vs decision/policy/team/project/workflow authority (audit register 3.71)
+- The central brain in the foundational blueprint is the strategic orchestrator: understands institutional state, plans, prioritizes, coordinates, monitors results and replans.
+- 11.77 owns formal institutional decision records and approvals; 11.25 owns policy hierarchy and constraints; 11.14 owns agent/team formation and allocation; 11.15 owns team leadership; 11.44 owns project scope/resources/deliverables; 11.46 owns SOP/workflow steps; the execution engine owns actual execution.
+- Classification: distinct authorities with overlapping planning language, not duplicate systems. Central brain must not become a second decision registry, policy authority, project manager, team leader, workflow engine or execution engine. It proposes/orchestrates within the authority boundaries and records formal decisions through 11.77.
+
+### 58.3 Dynamic agent factory and missing evaluation/approval system (audit register 3.72–3.73)
+- AF-001 authorizes the design principle of dynamic agent creation with role definition, least privilege, isolated testing, performance/security evaluation and no production work before tests and permission approval.
+- The capabilities are distributed across 11.13 skills, 11.14 teams/allocation, 11.17 versions, 11.19 permissions, 11.20 registry, 11.29 adversarial testing, 11.33 identity, 11.34 instructions, 11.35 isolation and related systems.
+- The audit register identifies the standalone reference/system 11.12 (agent evaluation and approval) as missing or unresolved in the accessible source corpus. This is a genuine specification/reference gap, not evidence that the evaluation function is already fully owned by one existing system.
+- Classification: preserve AF-001 as an approved preliminary architectural decision; separately record the missing 11.12 specification/ownership as an open architectural gap. Do not invent or silently assign the missing system.
+
+### 58.4 Observability vs audit, documents, evidence and specialized incidents (audit register 3.80)
+- 11.27 owns telemetry, logs, metrics, traces and alerts; 11.75 owns official documents/records, authenticity, retention and custody; 11.24 owns claim-level evidence and verification; 11.55 owns risk/control/independent audit findings; 11.18 owns agent-health incidents; 11.53 owns security incidents; 11.26 owns technical-change records; 11.20 owns the agent master registry.
+- One underlying event may generate telemetry, an audit event, evidence and a specialized incident reference, but those records have different purposes, integrity requirements, retention and authorities.
+- Classification: linked event/evidence/record representations, not duplicate master records. Use event_id/audit_event_id/evidence_id/incident_id/trace_id and preserve the original source record. A telemetry log is not automatically an official record or sufficient evidence; an audit event does not itself prove a claim or replace independent audit.
+
+### 58.5 Configuration management vs instructions, versions, change, code, architecture, isolation and secrets (audit register 3.81)
+- 11.82 (file 75) owns configuration items, baselines, dependency maps, environment configuration, drift detection and configuration rollback.
+- 11.34 (file 25) owns the content of agent instructions/behavior configuration; 11.17 (file 8) owns agent release bundles; 11.26 (file 17) owns technical change approval/release; 11.80 (file 73) owns source code/build artifacts; 11.65 owns enterprise architecture; 11.35 (file 26) enforces runtime isolation; 11.38 (file 29) owns secret values; 11.43 owns assets/vendors; 11.79 owns data architecture; 11.74 owns provider/service records.
+- Classification: configuration management records and verifies the approved/actual configuration state but does not become the owner of the content, code, architecture, secret, asset, data or provider record. Link configuration_item_id, baseline_id, agent_version_id, instruction_version_id, change_request_id, software_artifact_id, runtime_environment_id, secret_id, asset_id and provider_service_id.
+
+### 58.6 Final register boundary
+- The audit register's recommendations are audit findings, not owner-approved implementation changes. It explicitly requires owner approval before modifying, merging, deleting or renumbering original sources.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
