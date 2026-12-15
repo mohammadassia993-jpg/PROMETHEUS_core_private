@@ -868,3 +868,26 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 37.4 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 38. Work log — international expansion and regional market-entry boundaries (2026-12-15)
+
+### 38.1 Section mapping
+- File 50 = 11.59 Global Expansion, International Market Entry, Localization & Regional Adaptation.
+- Compared with file 32 (11.41 legal/compliance), file 39 (11.48 product lifecycle), file 40 (11.49 marketing/sales), file 49 (11.58 partnerships), and file 37 (11.46 operations/workflows; section number inferred from sequence/content).
+
+### 38.2 Exact paragraph results
+- Exact normalized shared paragraphs (55-character minimum): zero for 50/32, 50/39, 50/40, 50/37, 32/39, 40/49, and 49/37.
+- Files 50/49 and 39/40 each share only generic approval-status boilerplate. No substantive exact duplicate passage was found.
+
+### 38.3 Functional boundary
+- **11.59 / file 50:** owns international expansion strategy and market-entry lifecycle: country/market registry, market attractiveness, entry readiness, regional adaptation/localization, language/cultural context, regional pricing/currency/payment readiness, tax/accounting adaptation, data residency/cross-border transfer readiness, regional infrastructure/provider availability and phased expansion decisions.
+- **11.41 / file 32:** owns legal interpretation and compliance obligations applicable to each jurisdiction/activity.
+- **11.48 / file 39:** owns the product/service itself and product roadmap; it adapts product configuration based on approved regional requirements.
+- **11.49 / file 40:** owns customer acquisition, marketing and sales channels in the market.
+- **11.58 / file 49:** owns local partners/alliances and institutional relationships.
+- **11.46 / file 37:** owns internal workflows for executing the market-entry process.
+- Classification: cross-functional orchestration with distinct domain masters, not duplicate systems. A market-entry program should reference legal_requirements, product_configuration, campaign, partner, localization and operational workflow records rather than copy them into a parallel regional database.
+
+### 38.4 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
