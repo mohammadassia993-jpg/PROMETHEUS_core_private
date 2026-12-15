@@ -954,3 +954,30 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 41.3 Status
 - No substantive verbatim duplication was found in the tested pairs. Semantic overlap remains and is classified by capability/record ownership, not by shared domain words.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 42. Work log — data classification, privacy governance, personal-data protection, secrets and records (2026-12-15)
+
+### 42.1 Section mapping
+- File 30 = 11.39 Data Classification, Protection, DLP & Data Lifecycle.
+- File 31 = 11.40 Privacy Governance, Consent & Data Subject Rights.
+- File 45 = 11.54 Privacy Management, Personal Data Protection & Information Compliance.
+- File 29 = 11.38 Secrets, Credentials & Cryptographic Key Management.
+- File 68 = 11.75 Documents/Records, Retention, Archive & Controlled Disposition.
+
+### 42.2 Exact paragraph checks
+- Exact normalized paragraph matches (55-character minimum): zero for 30/45, 30/68, 31/45, 31/68, 45/29, 45/68, 29/68.
+- Files 30/31, 30/29, and 31/29 share only the same generic approval-status boilerplate. No substantive exact repeated paragraph was found.
+
+### 42.3 Functional boundary and partial overlap
+- **11.39 / file 30:** classifies and protects all institutional data across its lifecycle, including confidentiality/integrity/availability, sensitivity, access, data loss prevention, sharing, retention and deletion.
+- **11.40 / file 31:** owns privacy governance, purposes/legal basis, consent, data-subject rights, controller/processor roles, privacy notices, privacy impact and decisions affecting people.
+- **11.54 / file 45:** owns operational/technical implementation of personal-data protection: minimization, pseudonymization, rights-request workflows, retention/deletion execution, breach handling, AI-data processing safeguards and technical compliance controls.
+- **11.38 / file 29:** owns secret values, keys, credentials and certificates; classification/privacy systems may label or restrict secrets but must not store secret values or become a competing secret vault.
+- **11.75 / file 68:** owns official document/record custody, authenticity, retention, legal hold, archive and controlled destruction. Privacy deletion requests must be reconciled with record-retention/legal-hold obligations, not handled by uncoordinated deletion.
+- 11.39 and 11.40 overlap on classifying personal data and setting handling restrictions; 11.40 and 11.54 overlap on privacy controls/rights. Classification: one is broad data protection policy, one is privacy governance/legal decision, and one is technical execution. This is partial functional overlap requiring one authoritative processing-activity/consent/rights-request record with linked technical controls, not three competing privacy databases.
+- Keep distinct data_asset_id, processing_activity_id, consent_record_id, data_subject_request_id, secret_id, document_id and retention_rule_id; link them without duplicating content or secrets.
+
+### 42.4 Status
+- No substantive verbatim duplication was found in the tested pairs; privacy governance vs technical protection remains a partial functional overlap requiring clear record ownership.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
