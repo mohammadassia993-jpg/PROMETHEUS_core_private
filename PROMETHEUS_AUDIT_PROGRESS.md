@@ -502,3 +502,35 @@ Paragraphs were split on blank lines, whitespace-normalized, and exact-matched w
 - Continue element-level semantic reconciliation for the candidate overlap groups in the audit register, starting with the highest-risk cases where two files claim ownership of the same record or lifecycle (e.g., 48/55, 49/56, 38/63, 31/45, 32/42, 15/68, 15/22, 23/36, 35/70, 46/47, 39/73/74/75).
 - Keep recommendations from the audit register separate from owner-approved decisions; no structural change is authorized by this scan.
 - No original archive/source/decision/ledger/review/register file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 23. Work log — source-level verification of major overlap groups (2026-12-15)
+
+### 23.1 Files 48 and 55 — same 11.57 system, partial functional overlap with unique additions
+- Source SHAs: file 48 `abf754b18edc92eb629d44c424a4ff4e1445a083`; file 55 `a8f32874fc112cf3a2986def9e70c293b02c2fd8`.
+- Both have the same section identity 11.57 and 35–36 top-level sections covering the innovation/R&D lifecycle. Exact normalized paragraph matches: zero.
+- Shared scope includes innovation objectives, idea intake, research planning, hypotheses, labs/experiments, prototypes, validation, feasibility, resource/prioritization, IP, knowledge, metrics, agent autonomy, integrations, and lifecycle governance.
+- Distinctive content to preserve from file 48 includes explicit TRL/maturity levels, research ethics, repeatability, research alternatives/technical independence, a capability incubator, post-approval monitoring, and a fuller mandatory test set.
+- Distinctive content to preserve from file 55 includes a central innovation register, clearer business-feasibility separation, explicit anti-duplication of research, anti-manipulation controls, and a more explicit classification/status lifecycle for research results.
+- Classification: **partial duplication of system scope and lifecycle, with material unique additions in both sources**. The audit register's recommendation of file 48 as a structural candidate and file 55 as an additions source remains a non-approved recommendation, not an instruction to merge.
+
+### 23.2 Files 49 and 56 — same 11.58 partnership system, partial functional overlap
+- Source SHAs: file 49 `0ea1138d07febfdd8ab2bd326e967c215953f5b8`; file 56 `2a39164ae1051ae36e8c8b0cb88790f55291255a`.
+- Both identify the same strategic partnerships/alliances system and have 36 sections. Exact normalized paragraph matches: zero.
+- Shared areas include partner registry/discovery, strategic fit and risk, portfolio/planning, agreements, shared projects, technical collaboration, IP, performance/value, disputes, termination, agent governance, autonomy, tests, KPIs, and integration.
+- File 49 has more detail on partner classifications, institutional relations, open-source communities, data exchange, partnership security, shared knowledge/IP, confidentiality/conflicts, continuity, and safe exit.
+- File 56 adds explicit due diligence, negotiation, approval gates, partner intelligence, strategic-partner management, and a dedicated evidence/documentation register.
+- Classification: **partial functional overlap with distinct complementary requirements**. Keep both source records and their additions; no consolidation is authorized.
+
+### 23.3 Files 38/63, 31/45, 22/72, and 58/73/74/75
+- Exact normalized paragraph matches (minimum 71 characters): zero for 38 vs 63; zero for 31 vs 45; zero for 22 vs 72; and zero across the 58/73/74/75 comparisons except one repeated item-level status line shared by files 73 and 74.
+- 38/63: service request/customer support versus customer relationship/CRM. Shared customer identifiers and complaint/feedback events require common IDs and defined data ownership; the service case and the customer relationship are different records.
+- 31/45: source reliability/data-quality governance versus personal-data privacy/protection. Both touch data handling, but one evaluates source/data reliability and evidence; the other governs privacy rights and technical protection. Preserve separate responsibilities and connect records.
+- 22/72: resource economics/usage versus institutional data governance. Similar data/measurement vocabulary does not prove duplicate scope; compare the source's actual record ownership and metrics before any classification beyond functional adjacency.
+- 58/73/74/75: enterprise architecture, software engineering, service reliability/operations, and configuration management. They form a connected change/release/operations lifecycle but have different source-of-truth entities. Classification: complementary systems with integration overlap, not duplicates.
+- The repeated status line in files 73/74 is boilerplate only and not substantive duplication.
+
+### 23.4 Status
+- These are verified source-level comparisons of selected major overlap groups, not a complete semantic audit of all 82 files.
+- Preserve all source paths and unique requirements. Any unified wording or ownership model remains a proposal until the owner approves it.
+- No original file changed; only this owner-approved progress register was updated. Audit remains IN PROGRESS.
