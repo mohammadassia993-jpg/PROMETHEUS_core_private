@@ -587,3 +587,25 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 25.3 Status
 - These groups are classified as linked lifecycle systems with one direct customer-master-record overlap (38/63), not wholesale duplicates.
 - No source file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 26. Work log — root project records and recovery standalone copies (2026-12-15)
+
+### 26.1 Additional root records retrieved and internally checked
+- `main:DOCUMENTATION_PROGRESS.md`: SHA `cd9e4ebc3f4b0ea3bea0e48a59ba9f1e547ac1a3`, 43,104 characters, 470 lines. It is a historical documentation-transfer and verification register with per-section save records and commit provenance. It contains a dated initial transfer position that is superseded by later entries in the same file; preserve the chronology rather than treating the opening transfer position as current state.
+- `main:MASTER_ARCHITECTURE_BLUEPRINT.md`: SHA `0e9a4264751a6fcd217e749cb415b3411ae6cde8`, 1,412 characters, 28 lines. It is a compact architecture/source-integrity index.
+- `main:PROMETHEUS_STUDY_AND_PLANNING_BACKLOG.md`: SHA `96e2b1a8878a71dd9fe9dc4b5f8a160616d1d52c`, 32,356 characters, 325 lines. It records deferred study items, candidate tools/references, owner-approved research entries, and unresolved questions; it is a separate deferred-work record, not a duplicate of the continuity ledger.
+- All three were compared against the main continuity ledger for exact normalized paragraphs (minimum 55 characters): zero matches in each.
+- Internal exact-paragraph scan (same threshold): zero repeated paragraph groups within DOCUMENTATION_PROGRESS, the planning backlog, and the architecture blueprint.
+- Classification: these records carry distinct provenance/progress/planning/index functions. Preserve all; reconcile their timelines and decisions with the continuity ledger rather than replacing them.
+
+### 26.2 Recovery branch standalone files 1–11
+- Re-listed `recovery/restore-original-78-files:docs/` and joined the 11 standalone numbered file entries against `main:PROMETHEUS_ARCHIVE/` by Git blob SHA.
+- Exact matches: standalone files 1–5 and 7–11 (10 files) each match the corresponding main archive file exactly.
+- Standalone `docs/الملف  6` is a one-byte newline-only artifact (SHA `8b137891791fe96927ad78e64b0aad7bded08bdc`) and has no match in the main 82-file archive. It is not the substantive source file 6. Preserve it as a separate historical artifact; do not merge it with source file 6.
+- The 78-file recovery archive remains an exact 78/78 SHA copy of main archive files 1–78, as recorded in section 11.1. Together these results establish that the recovery branch contains multiple exact provenance copies of some numbered files, not additional independent content.
+
+### 26.3 Corpus inventory position
+- Main branch relevant inventory now includes: 82 numbered archive files; 40 source-section files; 19 decision records; main continuity ledger; architecture audit progress register; documentation progress register; master architecture blueprint; planning backlog; and the audit register/reviews/notes represented on the audit branch.
+- The recovery and document/audit branches repeat several identical trees and source files. Keep branch/path/SHA provenance, but do not process identical blobs as independent content.
+- No original source, recovery file, ledger, or register was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
