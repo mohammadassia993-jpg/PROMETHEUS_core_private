@@ -1461,3 +1461,16 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 64.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 65. Work log — planning backlog vs newer strategic files (2026-12-15)
+
+### 65.1 Exact paragraph comparison
+- Compared `PROMETHEUS_STUDY_AND_PLANNING_BACKLOG.md` against archive files 76, 77, 78, 79 and 82.
+- Exact normalized paragraph matches (55-character minimum): zero in all five pairs.
+
+### 65.2 Classification
+- The planning backlog is a deferred study/research queue with external references, candidate tools, open questions and future investigation tasks.
+- Files 76–78 define strategic capability directions and architecture; files 79 and 82 define proposed business/digital-intelligence capabilities. The backlog may refer to similar technologies or research areas, but its purpose is tracking work to study/verify rather than specifying the same system requirements.
+- Preserve the backlog as a separate planning record; link a backlog item to the resulting capability/specification when research is completed. Do not copy every backlog reference into the master architecture or treat an unverified candidate as an approved capability.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
