@@ -1443,3 +1443,21 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 63.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 64. Work log — agent/team resource allocation vs economics, procurement, projects, performance and SRE (2026-12-15)
+
+### 64.1 Exact paragraph results
+- File 5 (11.14 agent/team allocation) compared with files 13 (11.22 resource economics), 34 (11.43 procurement/assets), 35 (11.44 projects), 59 (11.66 performance), and 74 (11.81 SRE): zero exact normalized shared paragraphs in all five pairs (55-character minimum).
+
+### 64.2 Functional boundary
+- **11.14 / file 5:** allocates agents/teams and workload to tasks based on skills, availability, capacity and priority.
+- **11.22 / file 13:** measures and governs resource consumption/cost/budgets, ceilings, efficiency and stop conditions.
+- **11.43 / file 34:** procures/acquires resources and maintains supplier/asset/inventory lifecycle.
+- **11.44 / file 35:** allocates project budgets/resources and manages project portfolio priorities/dependencies.
+- **11.66 / file 59:** measures strategic performance and value against KPIs/OKRs.
+- **11.81 / file 74:** manages technical service capacity and reliability in production.
+- Classification: resource allocation, resource economics, procurement, project resource planning, enterprise performance and technical capacity are different control layers. Allocation chooses who/what performs work; economics measures cost/consumption; procurement obtains resources; projects prioritize and budget; SRE ensures production capacity; performance measures outcomes. Link resource_allocation_id, usage_event_id, procurement_order_id, project_id, capacity_metric_id and KPI_id without duplicate ledgers.
+
+### 64.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
