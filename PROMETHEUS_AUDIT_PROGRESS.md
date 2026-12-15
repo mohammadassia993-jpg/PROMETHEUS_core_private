@@ -1199,3 +1199,20 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 51.3 Status
 - Only status boilerplate was repeated in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 52. Work log — projects, knowledge, operations and technical change management (2026-12-15)
+
+### 52.1 Exact paragraph results
+- Compared file 35 (11.44 projects), 36 (11.45 knowledge), 37 (11.46 operations) and 17 (11.26 system change management).
+- Exact normalized shared paragraphs: zero for 35/36, 35/37, 35/17, 36/17 and 37/17; file 36/37 share one generic approval-status sentence only (55-character minimum).
+
+### 52.2 Functional boundary
+- **11.44 / file 35:** owns project/program/portfolio records, objectives, scope, phases, schedules, tasks, dependencies, budgets, resources, risks, deliverables and project outcomes.
+- **11.45 / file 36:** owns validated institutional knowledge and lessons extracted from projects, operations, experiments and decisions; it is not the project record itself.
+- **11.46 / file 37:** owns repeatable operating processes, SOPs and workflow orchestration across projects and business/technical functions.
+- **11.26 / file 17:** owns controlled system changes, change requests, impact/risk assessment, approvals, release/deployment coordination and rollback governance.
+- Classification: project execution, knowledge reuse, process orchestration and technical change are complementary. A project may initiate a change and produce lessons; workflows may execute project tasks; change management controls changes to systems/configurations. Keep project_id, workflow_instance_id, change_request_id, knowledge_item_id and deliverable_id distinct and linked.
+
+### 52.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
