@@ -636,3 +636,23 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 27.5 File 79–82 status labels
 - Preserve file 79's `مقترح — غير معتمد`, file 81's draft/not-final status, and file 82's foundational-draft status verbatim as item-level labels. Do not infer from these labels that the entire corpus is unapproved; do not erase them either.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 28. Work log — source SHA provenance verified for all 78 audit reviews (2026-12-15)
+
+### 28.1 Verification performed
+- For each review file 1–78, extracted its recorded source SHA from the review header and compared it with the Git blob SHA of the corresponding numbered source file in `main:PROMETHEUS_ARCHIVE/`.
+- Files 1–5 had previously been checked in earlier work; this pass re-verified files 6–78 in eight batches and confirmed the expected source SHA for every file.
+- Result: **78/78 review headers reference the exact SHA of the corresponding main archive source file; zero mismatches and zero missing source SHA values.**
+
+### 28.2 Provenance conclusion
+- The review files are demonstrably derived from the same original content as archive files 1–78, regardless of the older source branch/path label written in their headers.
+- The historical header path/branch discrepancy is therefore resolved at the content-integrity level: the underlying source blobs match exactly. Preserve the original historical path labels as provenance metadata, but use the verified main archive path/SHA as the current accessible source reference.
+- Review files remain derivative audit analyses, not duplicate copies of source files. Their unique findings and additions must be preserved; source wording remains authoritative for original requirements.
+
+### 28.3 Current verified audit chain
+- 82 original archive files retrieved and SHA-indexed.
+- 78 corresponding review files retrieved; all 78 source SHAs verified against original archive files 1–78.
+- 40 detailed source-section files and 19 decision records retrieved; exact cross-directory SHA join found four archive/source-section duplicate pairs.
+- Audit register full 9,000-line content retrieved and indexed; continuity ledger full content retrieved and compared.
+- No original source/review/register/ledger file was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
