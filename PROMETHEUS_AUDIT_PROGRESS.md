@@ -609,3 +609,30 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - Main branch relevant inventory now includes: 82 numbered archive files; 40 source-section files; 19 decision records; main continuity ledger; architecture audit progress register; documentation progress register; master architecture blueprint; planning backlog; and the audit register/reviews/notes represented on the audit branch.
 - The recovery and document/audit branches repeat several identical trees and source files. Keep branch/path/SHA provenance, but do not process identical blobs as independent content.
 - No original source, recovery file, ledger, or register was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 27. Work log — semantic reconciliation of the four newest archive files (79–82) (2026-12-15)
+
+### 27.1 Exact paragraph comparison
+- Compared files 79, 80, 81, and 82 pairwise using normalized paragraphs with a 55-character minimum.
+- Exact shared paragraphs: zero for every pair (79/82, 79/81, 82/81, 79/80, 82/80, 81/80).
+- This confirms no verbatim paragraph duplication among these four documents at the tested threshold; functional overlap remains.
+
+### 27.2 File 79 vs file 82 — business intelligence and investment/opportunity research
+- File 79 covers corporate research/intelligence, market intelligence, business models, product-market fit, customer acquisition/growth, competitive advantage, success/failure research, financial/economic intelligence, strategic transformation, opportunity discovery, and strategic knowledge integration.
+- File 82's investment/opportunity portion covers financial markets, companies, digital assets/Web3, commercial/digital projects, underserved markets, income sources, competition, trends, and opportunity evaluation. This is a material functional overlap in market/company/financial/opportunity intelligence.
+- File 82 also contains separate capability domains not subsumed by file 79: universal web search/link access, social-platform intelligence, and controlled interaction with applications/devices.
+- Classification: partial functional overlap in the investment/market/opportunity component, plus substantial unique external-access and application-control scope in file 82. Do not merge the two whole documents or discard either. Map the overlapping research functions to a single research/evidence workflow while retaining their distinct agent/capability responsibilities.
+
+### 27.3 File 81 — 16-specialty taxonomy vs detailed system specifications
+- File 81 defines a high-level organizational taxonomy of 16 specialties, each broken into departments/tracks/roles/skills/tools/workflows: leadership, reasoning, research/intelligence, software engineering, models/providers, memory/context, testing/quality, security/governance, execution/operations, projects/products, business/finance, marketing/growth, communication/relations, design/UX, scientific/professional knowledge, and education/training.
+- These domains map across many existing source systems (11.13–11.82) but the document's abstraction is organizational taxonomy, not the detailed specification of each subsystem. Shared domain labels do not establish duplicate records or requirements.
+- Classification: complementary cross-cutting agent/team taxonomy. Its unique value is the hierarchy of specialties, departments, tracks, roles, and skill/tool/workflow relationships. It must be reconciled with existing agent/skills/permissions/quality/governance systems to prevent creating duplicate agents or duplicating the same capability in multiple departments.
+
+### 27.4 File 80 — dated operational checkpoint
+- File 80 is a 9 December 2026 operational snapshot. Its unique value is the historical state and evidence at that date. Some facts may be repeated or superseded by later continuity entries, but no exact paragraphs matched the other three newest files or the continuity ledger in the tested comparison.
+- Classification: historical timeline evidence, not a current-state authority where later verified records supersede it. Preserve the snapshot and its date.
+
+### 27.5 File 79–82 status labels
+- Preserve file 79's `مقترح — غير معتمد`, file 81's draft/not-final status, and file 82's foundational-draft status verbatim as item-level labels. Do not infer from these labels that the entire corpus is unapproved; do not erase them either.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
