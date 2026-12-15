@@ -1133,3 +1133,21 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 48.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 49. Work log — published content vs knowledge, records, evidence, IP and source governance (2026-12-15)
+
+### 49.1 Exact paragraph results
+- File 62 (11.69 content/publishing) vs files 36 (11.45 institutional knowledge), 68 (11.75 documents/records), 15 (11.24 evidence), 52 (11.61 IP/ESG), and 22 (11.31 sources): zero exact normalized paragraph matches except 62/68, which share one generic approval-status sentence only (55-character minimum).
+
+### 49.2 Functional boundary
+- **11.69 / file 62:** owns content assets intended for internal or external use and their editorial/publishing lifecycle: planning, authoring, review, claims checks, approvals, channels, scheduling, localization, media, corrections, withdrawal and publishing performance.
+- **11.45 / file 36:** owns validated institutional knowledge and lessons for organizational reuse; a published article is not automatically an approved knowledge item.
+- **11.75 / file 68:** owns official records, versions, authenticity, retention, archive, legal hold and controlled disposition. A published asset may be preserved as a record, but the record lifecycle is distinct.
+- **11.24 / file 15:** owns claim-level evidence and provenance; content claims reference evidence items rather than making the content file itself proof.
+- **11.61 / file 52:** owns intellectual-property/usage-rights and sustainability/impact governance; content system records rights metadata and applies publishing restrictions, while the IP system remains rights authority.
+- **11.31 / file 22:** owns source trust and provenance for information used to create content.
+- Classification: separate content, knowledge, document, evidence, IP and source entities. Link content_id/version_id, knowledge_item_id, document_id, evidence_id, ip_asset_id/license_id and source_id; do not copy source documents or evidence into a competing content repository.
+
+### 49.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
