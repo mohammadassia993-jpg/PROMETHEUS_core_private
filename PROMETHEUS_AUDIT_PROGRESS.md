@@ -1261,3 +1261,25 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 54.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 55. Work log — skills library vs agent allocation, versioning, permissions, registry, testing, tools and runtime systems (2026-12-15)
+
+### 55.1 Exact paragraph checks
+- File 4 (11.13 specialization/skills system) compared with files 5 (11.14 allocation), 8 (11.17 versioning), 10 (11.19 permissions), 11 (11.20 registry), 20 (11.29 adversarial testing), 21 (11.30 tools), 25 (11.34 core instructions), 26 (11.35 runtime isolation) and 27 (11.36 software supply-chain/dependency integrity): zero exact normalized shared paragraphs in all nine pairs (55-character minimum).
+
+### 55.2 Functional boundary
+- **11.13 / file 4:** owns reusable skill/capability definitions, skill composition, acquisition, testing/qualification, distribution and evolution.
+- **11.14 / file 5:** owns which agents/teams receive work and resource allocation.
+- **11.17 / file 8:** owns agent release/version identity and compatibility.
+- **11.19 / file 10:** owns authorization grants and delegation.
+- **11.20 / file 11:** owns agent identity/catalog/discovery.
+- **11.29 / file 20:** owns adversarial/resilience/stress testing.
+- **11.30 / file 21:** owns tool catalog, approval and lifecycle.
+- **11.34 / file 25:** owns core agent instructions and behavior configuration.
+- **11.35 / file 26:** owns runtime sandbox/isolation.
+- **11.36 / file 27:** owns software/dependency/component supply-chain integrity.
+- Classification: a skill is a reusable capability definition; an agent is an actor that uses skills; a tool is an executable interface; an instruction/configuration defines behavior; a version defines a release; a permission authorizes action; a test verifies quality; a runtime environment contains execution; and supply-chain governance verifies components. These must remain separate linked entities, not duplicate registries.
+
+### 55.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
