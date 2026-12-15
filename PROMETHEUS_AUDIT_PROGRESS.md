@@ -1426,3 +1426,20 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - File 76 focuses on external tool intelligence and building owned internal capabilities; file 77 focuses on prompt/request lifecycle and routing; file 78 defines the broader advanced intelligence ecosystem and controlled autonomous evolution.
 - Preserve each file's unique purpose and internal approval state. Do not treat shared words such as skills, tools, models, agents, routing, testing or governance as duplicate content.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 63. Work log — file 79 corporate research/intelligence vs existing business systems (2026-12-15)
+
+### 63.1 Exact paragraph checks
+- Compared file 79 with file 54 (competitive intelligence), 48 (innovation/R&D), 40 (marketing/sales), 50 (international expansion), 59 (enterprise performance), and 41 (payments/revenue).
+- Exact normalized shared paragraphs: zero in all six pairs (55-character minimum).
+
+### 63.2 Functional overlap and unique scope
+- File 79 proposes a corporate research/intelligence capability covering company histories, success/failure analysis, business models, product-market fit, customer acquisition/growth, competitive advantage, financial/economic intelligence, strategic transformation, opportunity discovery, and conversion of validated knowledge into business/product/project hypotheses.
+- It overlaps with 11.63 competitive intelligence (external competitor analysis), 11.57 innovation/R&D (research and experimentation), 11.49 marketing/sales (customer acquisition), 11.59 expansion (market entry), 11.66 performance (outcome metrics) and 11.50 payments/financial flows.
+- Unique scope includes comparative company success/failure research (including survivorship-bias controls), business-model teardown, transferable-pattern analysis, unit-economics analysis, and a traceable path from evidence-backed research to opportunity hypotheses and experiments.
+- Classification: a proposed umbrella business-research capability with partial functional overlap and distinct research methods. It should not create duplicate source, evidence, competitor, campaign, project, product, payment or KPI registries. It should consume those records by reference and provide a dedicated research/opportunity analysis layer.
+- Status must remain `PROPOSED — NOT APPROVED` exactly as written. This item-level status is not a downgrade of the owner's general approval of the corpus data.
+
+### 63.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
