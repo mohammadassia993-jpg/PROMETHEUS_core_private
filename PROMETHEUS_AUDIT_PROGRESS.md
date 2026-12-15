@@ -1216,3 +1216,20 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 52.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 53. Work log — agent task contracts vs evidence, projects, operations and context (2026-12-15)
+
+### 53.1 Exact paragraph results
+- File 14 (11.23 Agent Task Contracts, Deliverables & Commitments) compared with files 15 (11.24 evidence), 35 (11.44 projects), 37 (11.46 operations/workflows) and 23 (11.32 context): zero exact normalized shared paragraphs in all four pairs (55-character minimum).
+
+### 53.2 Functional boundary
+- **11.23 / file 14:** owns the formal task commitment/contract: assigner, assignee, scope, inputs, outputs, acceptance criteria, required evidence, permitted tools/permissions, resource limits, deadline, dependencies, change history, escalation and acceptance/rejection.
+- **11.24 / file 15:** owns evidence validity/provenance and whether evidence supports a completion claim; a task contract specifies what evidence is required, while evidence governance evaluates the evidence itself.
+- **11.44 / file 35:** owns project portfolio and project-level task/dependency planning; a project task may be governed by a task contract but is not the same record as the contract.
+- **11.46 / file 37:** owns process/workflow execution and state transitions; it orchestrates the task lifecycle without becoming the task commitment authority.
+- **11.32 / file 23:** assembles the agent's working context for execution; it does not own the task contract or evidence.
+- Classification: complementary task commitment, project planning, workflow execution, context assembly and evidence verification. Maintain task_id, task_contract_id, project_id, workflow_instance_id, context_id and evidence_id as distinct linked records.
+
+### 53.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
