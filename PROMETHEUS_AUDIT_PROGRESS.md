@@ -677,3 +677,24 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - 46/47: complementary risk/control assurance vs quality assurance; link risk_id, nonconformity_id, CAPA_id and audit_finding_id, avoiding two competing generic corrective-action registries.
 - 47 with 8–11: quality/verification is a cross-cutting evaluator; agent identity, version, health and permissions remain owned by their specialized systems.
 - These groups show functional overlap but not substantive verbatim duplication. No source was changed; only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 30. Work log — product lifecycle vs engineering, operations and configuration (2026-12-15)
+
+### 30.1 Exact paragraph comparison
+- Compared file 39 with files 73, 74, and 75: zero exact normalized paragraph matches in all three pairs (55-character minimum).
+- Files 73/74 share one exact paragraph only, the common item-level approval-status boilerplate. Files 73/75 and 74/75 have zero exact paragraph matches.
+- Prior section 23.3 recorded zero exact paragraph matches for file 58 against files 73/74/75.
+
+### 30.2 Functional boundary
+- File 39 owns the product/service business lifecycle: product identity, portfolio, requirements, design, market validation, pricing, packaging, profitability, launch, distribution, updates, maintenance, compatibility and retirement.
+- File 58 is the architecture/engineering design authority at system level.
+- File 73 owns software engineering execution: source code, requirements, architecture implementation, development, review, build and software lifecycle.
+- File 74 owns operational reliability/service operation: availability, monitoring, incidents, recovery and service-level reliability.
+- File 75 owns configuration and baseline management: approved configuration states, configuration items, versioned baselines, drift/change tracking and environment consistency.
+- Classification: **five connected but distinct lifecycle owners**. A product release can create engineering changes, deployments, configuration baselines and operational reliability obligations. Preserve product_id, software_component_id, release_id, deployment_id, configuration_baseline_id and service_id as separate linked records; do not merge product management with engineering or operations.
+- The repeated status line in files 73/74 is boilerplate only.
+
+### 30.3 Status
+- No substantive duplicate requirement established in this group by exact paragraph matching; semantic overlap is integration-oriented.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
