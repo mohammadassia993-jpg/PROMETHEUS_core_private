@@ -1082,3 +1082,33 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 46.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 47. Work log — sustainability, strategic resilience, supply chain, resources, finance and performance (2026-12-15)
+
+### 47.1 Section mapping and exact text
+- File 52 = 11.61 ESG/Sustainability/Corporate Responsibility/Institutional Impact.
+- File 53 = 11.62 Institutional Value Continuity/Strategic Resilience.
+- File 51 = 11.60 Supply Chain/Logistics.
+- File 59 = 11.66 Enterprise Performance/KPI/OKR/Value Realization.
+- File 13 = 11.22 Agent Resource Economics/Budget Governance.
+- File 33 = 11.42 Financial Governance/Accounting.
+- File 41 = 11.50 Revenue/Payments/Collections.
+- File 74 = 11.81 Site Reliability/Platform Operations.
+- File 46 = 11.55 Enterprise Risk/Compliance/Audit.
+- Exact normalized paragraph matches: file 52 vs 51, 59, 13, 46 and 32 were zero; file 52 vs 53 had one generic status line only. File 59 vs 13, 33, 41, 52, 53 and 74 had zero exact matches (55-character minimum).
+
+### 47.2 Functional boundary
+- **11.61 / file 52:** owns ESG policy, environmental footprint, energy/water/resource impact, circular economy, social responsibility, workforce/customer/community impact, responsible governance, sustainability in supply chain/products/AI, impact measurement and ESG reporting.
+- **11.62 / file 53:** owns long-term strategic resilience and preservation of institutional value/capability under major transformation and disruption.
+- **11.60 / file 51:** owns supply-chain flow, logistics, distribution and fulfillment execution; 11.61 evaluates the sustainability impact of those activities.
+- **11.66 / file 59:** owns strategic objectives, KPI/OKR definitions, baselines, targets, enterprise performance, value realization and executive reporting. It consumes validated measures from specialized systems rather than duplicating their operational records.
+- **11.22 / file 13:** owns resource consumption/cost budgets and allocation.
+- **11.42 / file 33:** owns accounting/financial records and financial controls.
+- **11.50 / file 41:** owns payment and commercial settlement transactions.
+- **11.81 / file 74:** owns service reliability/availability/performance operations.
+- **11.55 / file 46:** owns risk appetite, risk register, compliance and internal controls.
+- Classification: sustainability, resilience, performance, resources, accounting, payments, supply chain, service reliability and risk are distinct domains. They share measures/indicators but not the same master records. KPI values should reference source metrics and preserve their calculation definitions, periods, units and provenance; do not copy source transactions into the KPI registry.
+
+### 47.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
