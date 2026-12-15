@@ -766,3 +766,24 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - File 68 owns official documents/records, retention and legal custody. A published content asset may also be retained as an official record, but content lifecycle and records-retention lifecycle are separate roles linked by content_id/document_id/version_id.
 - Classification: complementary systems with integration overlap; no substantive duplicate requirement established in these pairwise exact checks.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 34. Work log — human capital, succession and institutional knowledge (2026-12-15)
+
+### 34.1 Section-number verification
+- Archive file 57 is section **11.64 — Human Capital, Workforce Management, Organizational Structure & Development**.
+- Archive file 69 is section **11.76 — Knowledge Transfer, Succession Planning & Institutional Responsibility Continuity**.
+- Archive file 36 is section **11.45 — Enterprise Knowledge, Lessons Learned, Project & Decision Intelligence**.
+- This confirms again that archive file numbers must be mapped to the explicit section title before comparing systems.
+
+### 34.2 Exact paragraph checks
+- Compared files 57/69, 57/36, and 69/36. Exact normalized paragraph matches: zero in all three pairs (55-character minimum).
+
+### 34.3 Functional boundary
+- **11.64 / file 57:** owns the human workforce lifecycle: staffing needs, recruitment, workforce registry, roles, skills, training, performance, compensation, professional relations, employee privacy/rights and human-resource analytics.
+- **11.76 / file 69:** owns continuity of critical responsibilities: key-person dependency mapping, knowledge transfer, handover, succession/backup owners, readiness, absence/emergency continuity, transfer between agents/teams, revocation/transfer of permissions, and proof that responsibility transfer is complete.
+- **11.45 / file 36:** owns the institutional knowledge repository and approved organizational lessons/knowledge lifecycle, reliability, retrieval and reuse.
+- Classification: complementary human-capital management, responsibility/succession continuity, and institutional knowledge. They overlap on skills, training, knowledge maps and continuity but do not own the same primary record. Link role_id/person_id/agent_id/responsibility_id/knowledge_item_id and training/qualification evidence; do not create duplicate HR, knowledge or succession registries.
+
+### 34.4 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
