@@ -915,3 +915,27 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 39.4 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 40. Work log — AF-001 and AF-002–AF-011 decision/source duplication (2026-12-15)
+
+### 40.1 AF-001: archive file 2 vs formal decision record
+- Compared `main:PROMETHEUS_ARCHIVE/الملف 2` (SHA `92835dbcea9b44491408a1e08e8a96c52fa12c8a`) with `main:docs/decisions/AF-001_DYNAMIC_AGENT_CREATION.md` (SHA `5a52c0f166afac8cd285efd8ed984a4bc27e6781`).
+- The substantive AF-001 decision is repeated across both: dynamic creation of a new agent when the central brain identifies a need; role/scope definition; least privilege; isolated testing; performance/security evaluation; no production tasks before passing tests and authorization; and future scalability without a fixed agent count.
+- Paragraph matching found one long exact paragraph; line-level normalized comparison confirmed five exact shared lines, with the remaining short bullet items also identical in substance (they were below the 25-character line filter).
+- Unique value in the formal decision record: explicit title, decision classification, recorded preliminary approval state, formal architectural consequence, and governance boundary that approval does not grant actual production permissions or authorize operational changes.
+- Unique value in archive file 2: original conversational acceptance/context and source provenance.
+- Classification: **substantive decision duplication with unique provenance and governance metadata**. The unified record should represent AF-001 once while preserving both source references and the original approval context; neither source should be deleted.
+
+### 40.2 AF-002–AF-011: archive file 3 vs section 12 source file
+- Compared `main:PROMETHEUS_ARCHIVE/الملف 3` (SHA `00d4b3c6aec2881daa62bc440db86a0872a3c368`) with `main:docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md` (SHA `045633052cec7c2df09b3a305ba5ab1c48765d76`).
+- 11 of 12 eligible normalized paragraphs matched exactly; the remaining paragraph is the same approval-status sentence with Markdown bold formatting in the section file.
+- AF-002 through AF-011 body requirements and the strategic governing principle are substantively the same. Heading formatting differs; the clean source-section file uses explicit Markdown headings for AF-010 and AF-011.
+- Unique value in archive file 3: original source formatting/context and the direct owner approval wording/date.
+- Unique value in docs/source section 12: normalized formal section structure and explicit headings.
+- Classification: **near-complete duplicate of the same approved design content, with formatting/provenance differences**. Preserve both origins and record one canonical set of AF-002–AF-011 requirements in the future unified master record.
+
+### 40.3 Status
+- These are the first confirmed substantive text-level duplicates beyond status boilerplate and exact full-file SHA copies.
+- The decision metadata and original source context are unique information and must not be discarded during deduplication.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
