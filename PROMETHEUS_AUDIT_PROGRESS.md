@@ -981,3 +981,28 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 42.4 Status
 - No substantive verbatim duplication was found in the tested pairs; privacy governance vs technical protection remains a partial functional overlap requiring clear record ownership.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 43. Work log — enterprise data governance, sources, evidence, data protection and agent context (2026-12-15)
+
+### 43.1 Section mapping
+- File 72 = 11.79 Enterprise Data Governance, Data Architecture, Engineering & Lifecycle.
+- File 22 = 11.31 Data Sources Governance, Quality & Reliability.
+- File 30 = 11.39 Data Classification, Protection, DLP & Lifecycle.
+- File 23 = 11.32 Agent Context Engineering, Management & Isolation.
+- File 15 = 11.24 Evidence Governance, Provenance, Integrity & Verification.
+
+### 43.2 Exact paragraph checks
+- Exact normalized paragraph matches (55-character minimum): zero across all tested pairs among files 72, 22, 30, 23 and 15.
+
+### 43.3 Functional boundary
+- **11.79 / file 72:** owns enterprise data architecture and governance: data domains, data ownership, master/reference data, data catalog/dictionary, metadata, schemas, data contracts, lineage, flows, integration, databases/warehouses, quality coordination and data lifecycle.
+- **11.31 / file 22:** owns the identity and trustworthiness of information sources: source provenance, publisher, freshness, methodology, reliability, independent cross-checks, contradictions and confidence in source outputs.
+- **11.24 / file 15:** owns claim-level evidence and verification: evidence item, what claim it supports, authenticity/integrity, sufficiency, independent verification and chain of custody.
+- **11.39 / file 30:** owns data classification/sensitivity, permitted handling, DLP, access restrictions, retention and protection across all data types.
+- **11.32 / file 23:** owns task/agent/project context assembly and isolation: which information, instructions, evidence and temporary working state are supplied to a particular agent for a particular task.
+- Classification: five distinct layers. A source may provide a dataset (22); that dataset is an enterprise data asset (72); an extracted item may be evidence for a claim (15); its sensitivity is governed by 30; selected approved information is assembled into a task context (23). Keep source_id, data_asset_id, evidence_id, data_classification_id and context_id distinct and linked.
+
+### 43.4 Status
+- No substantive verbatim duplication was found in the tested pairs. Their similar vocabulary reflects a data lifecycle chain, not duplicate ownership.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
