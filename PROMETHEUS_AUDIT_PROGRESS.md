@@ -565,3 +565,25 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - The strongest record-level duplicate candidate in this batch is the contract registry/lifecycle in 32/42; the evidence/document custody overlap in 15/68 is a storage/traceability boundary, not identical evidence semantics.
 - All classifications remain audit findings/proposals. No source was consolidated, rewritten, moved, or deleted.
 - Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 25. Work log — customer, product, project, experiment, quality and change lifecycle groups (2026-12-15)
+
+### 25.1 Exact paragraph results
+- Files 38/40: one exact shared paragraph; it is only the common approval-status boilerplate.
+- Files 38/63: zero exact shared paragraphs.
+- Files 40/63: zero exact shared paragraphs.
+- Files 38/39: one exact shared paragraph; it is only the common approval-status boilerplate.
+- Files 39/66, 39/8, 39/17, 66/8, and 8/17: zero exact shared paragraphs.
+- Therefore no substantive repeated paragraph was found in these groups at the 55-character threshold.
+
+### 25.2 Semantic classification
+- **38 / 40 / 63:** file 40 owns marketing, audience, lead acquisition, opportunities, sales pipeline and commercial offers; file 63 owns the master customer relationship, accounts, contacts, interactions, preferences, retention and relationship value; file 38 owns service requests, delivery, support tickets and operational complaints. The customer identity/master record is a record-level overlap between 38 and 63 and should have one authoritative customer_id/master record. Lead, opportunity, customer, service_request, ticket, and interaction are different lifecycle entities and should remain distinct and linked.
+- **38 / 39 / 40:** file 39 owns the continuing product/service offering, product identity, roadmap, pricing, versions, launch, maintenance and retirement; file 40 owns marketing/sales and commercial acquisition; file 38 owns the customer's operational service request and delivery. Shared catalogue/offer/pricing/launch/support references require IDs and version links, not three copies of the same product record.
+- **35 / 39 / 66:** file 35 owns temporary project/portfolio execution; file 39 owns the ongoing product lifecycle; file 66 owns the experiment protocol, trial record, variables, evidence and result. A project may develop a product and generate experiments; one product may have many projects and experiments. Preserve project_id, product_id and experiment_id as separate entities.
+- **39 / 47 / 8 / 17:** file 39 owns product lifecycle and product release readiness; file 47 owns quality policy, defects, CAPA and quality verification; file 8 owns agent versions/components and compatibility; file 17 owns technical change risk, approvals, environments, tests, release and rollback. Shared test/release/version terminology does not make these records duplicates. Separate product_version_id, agent_version_id, technical_change_id, quality_finding_id and deployment_id; link gates and evidence.
+- The 38/40 and 38/39 exact-match paragraphs are status metadata only, not substantive duplicate requirements.
+
+### 25.3 Status
+- These groups are classified as linked lifecycle systems with one direct customer-master-record overlap (38/63), not wholesale duplicates.
+- No source file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
