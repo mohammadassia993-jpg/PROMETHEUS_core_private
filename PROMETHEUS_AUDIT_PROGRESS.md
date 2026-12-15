@@ -1301,3 +1301,20 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 56.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 57. Work log — responsible AI/model risk vs tools, interfaces, resources and providers (2026-12-15)
+
+### 57.1 Exact paragraph results
+- File 60 (11.67 responsible AI/model risk) compared with files 21 (11.30 tool governance), 28 (11.37 API/integration security), 13 (11.22 resource economics), and 67 (11.74 external providers): zero exact normalized shared paragraphs in all four pairs (55-character minimum). Prior section 39 recorded zero exact paragraph matches with product 39, agent versioning 8 and secrets 29.
+
+### 57.2 Functional boundary
+- **11.67 / file 60:** owns AI use-case and model risk, model evaluation, transparency, explainability, bias/fairness, human oversight, responsible use, AI incident governance and model lifecycle oversight.
+- **11.30 / file 21:** owns tool approval, catalog, lifecycle and tool-specific usage controls.
+- **11.37 / file 28:** owns API/integration security at communication boundaries.
+- **11.22 / file 13:** owns resource consumption, budget allocation, provider/model cost and usage ceilings.
+- **11.74 / file 67:** owns external service/provider contracts, terms, pricing, availability, changes, alternatives, portability and exit.
+- Classification: responsible AI policy and risk assurance is distinct from tool governance, API security, resource economics and provider lifecycle. A model/provider can be approved for technical use but still be restricted for a particular AI use case; usage cost is a separate resource record. Keep model_id, use_case_id, tool_id, api_interface_id, provider_service_id and resource_usage_id separate and linked to the applicable AI risk assessment.
+
+### 57.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
