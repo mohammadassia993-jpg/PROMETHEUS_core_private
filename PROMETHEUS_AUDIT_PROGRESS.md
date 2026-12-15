@@ -1112,3 +1112,24 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 47.3 Status
 - No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 48. Work log — UX/accessibility vs content, product, service, quality, privacy and AI governance (2026-12-15)
+
+### 48.1 Section mapping and exact text
+- File 61 = 11.68 User Experience, Accessibility & Inclusive Design.
+- Compared with file 62 (11.69 content/publishing), 39 (11.48 product), 38 (customer service/requests), 47 (11.56 quality), 45 (11.54 privacy), and 60 (11.67 responsible AI).
+- Exact normalized shared paragraphs: zero in all tested pairs except 61/62, which share one generic approval-status line only (55-character minimum).
+
+### 48.2 Functional boundary
+- **11.68 / file 61:** owns user research, personas, journeys, information architecture, interaction/visual design, design system, accessibility, inclusive design, responsive behavior and usability/accessibility testing.
+- **11.69 / file 62:** owns content assets and editorial/publishing lifecycle.
+- **11.48 / file 39:** owns product identity, roadmap, feature/value requirements and product lifecycle.
+- **Customer service / file 38:** owns requests, service delivery, support tickets and customer case outcomes.
+- **11.56 / file 47:** owns institutional quality criteria, QA/QC, nonconformities and corrective actions.
+- **11.54 / file 45:** owns privacy/data-subject rights and personal-data protection.
+- **11.67 / file 60:** owns AI model/use-case risk, fairness, transparency and human oversight.
+- Classification: UX is a cross-cutting design/evaluation discipline, not the owner of product, content, customer-service, quality, privacy or AI-governance master records. UX tests and accessibility evidence should feed product and quality gates; privacy/AI controls constrain design decisions.
+
+### 48.3 Status
+- No substantive verbatim duplication was found in the tested pairs. No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
