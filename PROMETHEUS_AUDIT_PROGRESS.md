@@ -698,3 +698,28 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 ### 30.3 Status
 - No substantive duplicate requirement established in this group by exact paragraph matching; semantic overlap is integration-oriented.
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 31. Work log — evidence, projects, institutional knowledge, documents and decisions (2026-12-15)
+
+### 31.1 Exact paragraph results
+- Pairwise exact normalized paragraph matches (minimum 55 characters) among files 15, 35, 36, 68, and 70: zero for every pair except files 68/70, which share one generic status sentence only.
+- No substantive repeated paragraph was found in this five-system group.
+
+### 31.2 Record ownership classification
+- **15 — Evidence governance:** owns evidence items, claim/evidence links, provenance, authenticity, integrity, relevance, sufficiency, independent verification, conflicts and evidentiary confidence.
+- **35 — Project/portfolio management:** owns portfolios, programs, projects, phases, work packages, tasks, dependencies, schedules, project budgets, deliverables and project outcome tracking.
+- **36 — Institutional knowledge:** owns approved organizational knowledge, lessons, post-implementation reviews, knowledge reliability, knowledge lifecycle, institutional learning and reuse.
+- **68 — Documents and records:** owns official documents/records, versions, authenticity and signatures, retention, archive, custody, legal hold and controlled destruction.
+- **70 — Institutional decisions:** owns decision authority, problem definition, alternatives, evidence review, risk/cost analysis, approval gates, rationale, implementation monitoring and decision memory.
+
+### 31.3 Required links; no duplicate master records
+- A decision (70) may rely on one or more evidence items (15), official documents (68), project records/deliverables (35), and approved knowledge entries (36). Each retains its own ID and source-of-truth owner.
+- A project deliverable may be an official document (68) and may be evidence (15), but those are separate roles and links, not a reason to copy the same content into competing repositories.
+- A lesson learned is not the raw project record or source document; it is a reviewed/approved knowledge object (36) linked to the project and evidence that support it.
+- The decision record must preserve the authority, rationale, alternatives and approval, while pointing to evidence and source documents instead of duplicating them.
+- Suggested links: project_id, decision_id, evidence_id, document_id/version_id, knowledge_item_id, claim_id and approval_id. These are proposed relationship keys, not a finalized database schema.
+
+### 31.4 Classification
+- These are distinct institutional record types with high integration density, not duplicate systems. The only exact repeat found was a generic status sentence in files 68/70.
+- No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
