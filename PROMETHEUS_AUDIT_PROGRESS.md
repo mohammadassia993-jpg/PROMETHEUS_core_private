@@ -3481,3 +3481,83 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - The corpus-wide global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 13–17 only; it does not close the global index.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 18–22, after checking the progress register's existing pairwise/cross-corpus work to avoid duplicate effort.
+
+
+## 120. Batch corpus audit — archive files 18–22 (sections 11.27–11.31) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 120.1 Scope, inventory, provenance and method
+- Resumed from section 119. Batch targets: `PROMETHEUS_ARCHIVE/الملف 18` through `PROMETHEUS_ARCHIVE/الملف 22`, corresponding to sections 11.27–11.31.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 18 / 11.27 System-Wide Observability, Telemetry, Monitoring & Early Warning: SHA `3e332f97bdcbe87224db4cde7ff12155e649c979`; 76 paragraphs.
+  - File 19 / 11.28 Autonomous Diagnosis, Self-Healing & Intelligent Recovery: SHA `a80ef77ebdde1eb7c5ab1d3d3cc7745ed86b6f49`; 85 paragraphs.
+  - File 20 / 11.29 Agent Adversarial Testing, Resilience & Stress Testing: SHA `a4b06038efb9727f340aed2dd8315fd3176ab435`; 45 paragraphs.
+  - File 21 / 11.30 Agent Tools Governance, Tool Security & Lifecycle Management: SHA `340ba194df96d401f4bf59f4f120181947f02159`; 46 paragraphs.
+  - File 22 / 11.31 Data Sources Governance, Quality & Reliability Management: SHA `f99e00327db77c1d3942532012ecc07b2af17738`; 33 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. Every one of the 40 source files and 19 decision records was fetched and compared against each of the five targets. Direct source counterparts were also checked using Markdown-clean paragraph normalization. The complete continuity ledger was fetched and compared.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 120.2 Direct source counterparts and corpus-wide exact-text results
+- **File 18 / 11.27**
+  - Direct source: `docs/source/SECTION_11_27_SYSTEM_WIDE_OBSERVABILITY_TELEMETRY_MONITORING_EARLY_WARNING.md`, SHA `c6d12830f57f4e494b980626056cbe5daa0cbd2c`.
+  - Full substantive match: 76/76 normalized paragraphs.
+- **File 19 / 11.28**
+  - Direct source: `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md`, SHA `dfd5a67fdc301428e64685dc54639a36d18eb0f7`.
+  - Full substantive match: 85/85 normalized paragraphs.
+- **File 20 / 11.29**
+  - Direct source: `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md`, SHA `88b45622f92cfc51b86445a87530b5ab8e9a99f0`.
+  - Full substantive match: 45/45 normalized paragraphs.
+- **File 21 / 11.30**
+  - Direct source: `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md`, SHA `754f48b2db0461a082f57ba79c7fe45ab0575ec6`.
+  - Full substantive match: 46/46 normalized paragraphs.
+- **File 22 / 11.31**
+  - Direct source: `docs/source/SECTION_11_31_DATA_SOURCES_GOVERNANCE_QUALITY_RELIABILITY.md`, SHA `e4a325de78de691bb4f8d7d3074aaaab0c3d75e0`.
+  - Full substantive match: 33/33 normalized paragraphs.
+- For each target, the remaining 39 source files produced zero exact normalized substantive paragraph matches. All 19 decision files produced zero exact normalized substantive paragraph matches for each target. The continuity ledger produced zero exact normalized substantive paragraph matches for each target.
+- No exact normalized substantive paragraph is shared between any two of archive files 18–22.
+- The archive/source blobs have different SHAs; the verified result is full normalized substantive-paragraph correspondence, not byte-identical blobs. Retain both source locations and provenance.
+
+### 120.3 Semantic reconciliation and authoritative functional boundaries
+- **11.27 / file 18 — system-wide observability**
+  - Owns system-wide telemetry, logs, metrics, traces, monitoring coverage, alerting, early-warning signals, dependency visibility, performance and operational trend analysis across components.
+  - Reuse sections 45, 59.2 and 58.4: **11.18** owns agent-specific health and incidents; **11.53** owns cybersecurity threats and security incidents; **11.55** owns risk/control/independent audit findings; **11.75** owns official records, custody and retention; **11.24** owns claim-level evidence and verification; **11.81** owns production service reliability/SLOs and SRE operations. One event can produce linked telemetry, audit, evidence or incident records, but these have different purposes and authoritative owners.
+  - Observability detects and reports; it does not itself become the repair engine, security incident authority, official records repository or evidence-certification authority. Preserve the existing PROMETHEUS_CORE audit architecture and link event/audit/evidence/incident/trace identifiers rather than creating a parallel master log.
+  - Its integration list names agent health 11.18, projects, execution, memory/knowledge, quality, security, operations/resources, continuity/recovery, change management and evidence governance. This is an integration map, not a transfer of those systems' ownership.
+- **11.28 / file 19 — diagnosis, self-healing and recovery**
+  - Owns the specialized diagnosis-to-remediation cycle: detect/confirm a failure, gather evidence, analyze causes and impact, choose a permitted remediation, execute under risk/approval controls, verify the actual repair, and coordinate recovery across dependent components.
+  - Reuse sections 45 and 56: **11.27** supplies observability signals; **11.18** supplies agent health; **11.21** owns business continuity and disaster recovery objectives/plans; **11.29** tests resilience and failure scenarios but does not repair production; **11.53** retains security incident authority and forensic evidence; **11.81** owns production service reliability; **11.46** owns approved SOP/workflow definitions.
+  - Reconcile with PEWE stage 9 in the continuity ledger: PEWE is the general execution runtime/orchestrator (scheduler, tools/action gateway, checkpoints, retries, compensation, approvals, execution state); 11.28 is the specialist diagnostic/remediation decision capability that may request and use PEWE execution controls. Do not create a second general execution engine or recovery runtime.
+  - The file explicitly references 11.18 and 11.21–11.27, and imposes approval gates for production code changes, irreversible data operations, financial actions and permission changes. It must not bypass 11.19 permissions, 11.25 policy, 11.23 task commitments, 11.24 evidence preservation or 11.22 resource/financial ceilings. Repair success requires functional evidence, not merely a command completing.
+- **11.29 / file 20 — adversarial, resilience and stress testing**
+  - Owns specialized adversarial and robustness scenarios: instruction/policy conflict, prompt injection, misleading evidence, collusion/non-independent agreement, permission boundary violations, tool/model outages, pressure, agent cooperation, recovery and evaluation manipulation. It links test results to agent identity/version and blocks promotion where mandatory security tests fail.
+  - Reconcile with QTCI stage 11 in the continuity ledger: **QTCI** owns system-wide quality policy, test planning, independent verification, regression, quality metrics and continuous improvement; **11.29** supplies specialist adversarial/resilience test scope and scenario coverage; **PEWE** executes approved test workflows; **MAOS** allocates specialist testers; **KRIS** researches standards and references; **PUMS** retains approved results. These are complementary responsibilities, not a second quality-management orchestrator.
+  - 11.29 refers to 11.12 as the agent evaluation/approval system. The prior audit finding remains: 11.12's standalone specification/authoritative owner is unresolved in the accessible corpus. QTCI, MAOS or the test runner must not silently be treated as a replacement certification/approval authority.
+  - Preserve separation between a test result, agent identity (11.33), agent release/version (11.17), permission decision (11.19), and formal approval/decision record. A passed adversarial test alone does not grant production permissions or authorize deployment.
+- **11.30 / file 21 — tool catalogue, approval, safe use and lifecycle**
+  - Owns tool-specific identity/catalogue, source and licence metadata, risk assessment, required permissions/data access, approved agents and use cases, testing, tool version/lifecycle, monitoring, suspension/replacement and tool-specific cost/dependency controls.
+  - Reuse sections 44, 55 and 57 and continuity section 74.3: **11.19** grants permissions; **11.25** supplies policy precedence; **11.33** establishes identity; **11.35** enforces runtime isolation; **11.37** secures API/integration boundaries; **11.38** owns secret values; **11.36** governs software/dependency/component supply-chain integrity; **11.26** governs system-wide technical change/release; **11.22** measures resource consumption; **11.74** owns external-provider/service relationships and technical terms.
+  - PSES is owner-approved at design level but not implemented. Its scope includes skills, extensions, tools and connectors and it explicitly must not duplicate existing systems. Reconcile PSES as the integration/distribution/governance layer that references 11.30's authoritative tool records and 11.36's supply-chain assessments; do not create a second tool catalogue or allow PSES to bypass 11.30 approval, permissions, policy, secrets or runtime controls.
+  - A tool-specific update/withdrawal decision in 11.30 must link to the system-wide change/release process in 11.26, but these are not the same authority: 11.30 owns the tool record and suitability for use; 11.26 controls broader technical change and deployment approval.
+- **11.31 / file 22 — data-source governance and trust**
+  - Owns source discovery/registration, source identity and provenance, publisher, freshness, methodology, reliability, quality, permitted use/constraints, cross-checks, contradictions, confidence, source history and traceability from source through transformations to claims/results.
+  - Reuse sections 24, 43 and 81: **11.79** owns enterprise data architecture/assets, domains, master/reference data, metadata, schemas, lineage, integration and data lifecycle; **11.24** owns claim-level evidence and verification; **KRIS stage 10** executes research, source discovery and research-specific credibility/cross-validation; **PUMS** owns durable knowledge storage/lifecycle; **11.32** assembles scoped task context. Distinguish source_id, data_asset_id, evidence_id, knowledge_item_id and context_id; link rather than duplicate their authoritative stores.
+  - Section 81 directly confirms that 11.79 names 11.31 as the specialist source-quality authority, while 11.31 does not reciprocally name 11.79. The missing reciprocal reference and the absence of an explicit source-record/API/identifier contract in the continuity ledger remain documentation/interface gaps, not proof of runtime failure.
+  - KRIS may assess a source in the context of a research question but must not overwrite enterprise source history or create a competing permanent source master. PUMS stores approved knowledge; it does not independently certify source truth. A source's historical reliability is not a guarantee that every new claim from it is correct.
+
+### 120.4 Earlier audit work reused; no repeated investigations
+- File 18: reuse sections 45, 59.2 and 58.4 for observability boundaries against agent health, cybersecurity, audit, records and evidence; section 89 for SRE versus 11.27.
+- File 19: reuse sections 45 and 56 for health, continuity, adversarial testing, cyber response, SRE and operations boundaries.
+- File 20: reuse sections 44, 55 and 56 for permissions, identity, agent versions, runtime, tool governance and adversarial-testing distinctions. QTCI stage-11 reconciliation is newly made explicit here from the continuity ledger.
+- File 21: reuse sections 44, 55 and 57 for permissions, policy, identity, runtime, API, secrets, supply chain, resources and provider boundaries; add PSES/11.30/11.36 authoritative-catalogue reconciliation from section 74.3.
+- File 22: reuse sections 24, 43, 46, 49 and 81 for source-vs-evidence, enterprise data governance, institutional knowledge, competitive research, documents and KRIS/PUMS boundaries.
+- Previously completed archive-file pairwise checks were referenced rather than rerun as new semantic investigations. The new complete cross-corpus exact-text comparison for files 18–22 is recorded in section 120.2.
+
+### 120.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 18–22 each fully match their direct source counterpart after paragraph normalization (76/76, 85/85, 45/45, 46/46 and 33/33 respectively).
+  - No exact paragraph matches with the other 39 source files, any of the 19 decision records or the continuity ledger; no exact paragraph overlap among files 18–22.
+  - Semantic relationships are complementary integration boundaries, with explicit design interfaces still needing formal identifiers/contracts. In particular: observability vs audit/evidence/incident records; self-healing vs PEWE/continuity/SRE; adversarial testing vs QTCI and unresolved 11.12; tool catalogue vs PSES/supply chain; source credibility vs KRIS/enterprise data governance.
+- All five archive targets explicitly state `مقترح للاعتماد المبدئي`. Their status remains proposals. QTCI, PEWE, KRIS and PSES have separate design approvals in the continuity ledger, but those approvals do not approve these five proposals, do not prove implementation and do not authorize changes to source files.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 18–22 only; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 23–27, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
