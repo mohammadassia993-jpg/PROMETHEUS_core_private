@@ -3029,3 +3029,30 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 109.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 82.
+
+
+
+## 110. Corpus comparison — archive file 1 against all 40 source files (2026-12-16)
+
+### 110.1 Target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 1`, SHA `7fa9041fde415aeda01fe9f752eb57185beaa3a1`, 6,744 characters and 27 normalized paragraphs at the minimum 55-character threshold.
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim; count exact normalized paragraph matches. The full raw text was additionally checked for order and byte-level difference.
+
+### 110.2 Confirmed full-content duplicate with a formatting-only difference
+- `docs/source/FOUNDATION_AND_AGENT_FACTORY_PART1.md`, SHA `c97dbe85b0fa0aff49d92445e741c7616a6eca06`, has 6,743 characters and 27 normalized paragraphs.
+- All 27 paragraphs match file 1 in the exact same order; there are no missing or extra normalized paragraphs.
+- Raw comparison found the only difference at end-of-file: archive file 1 has one trailing line-feed character after `اقتراح معماري`; the source file does not. This explains the different Git blob SHAs.
+- Classification: full-content duplicate modulo a single trailing newline/formatting difference. Preserve both original files and both provenance paths; process the common content once in the eventual consolidated reference.
+
+### 110.3 Remaining source group
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): the only match is the full-content duplicate above; the other 9 files have zero exact paragraph matches.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; one full-content duplicate modulo trailing newline; no other exact paragraph matches.
+
+### 110.4 Semantic/provenance note and checkpoint
+- Earlier section 66 compared file 1 with `MASTER_ARCHITECTURE_BLUEPRINT.md` and established that the blueprint does not replace the original foundational discussion or contain all its requirements. Keep the original file 1 as provenance and historical architecture context even though its content is replicated in the source file.
+- The source/review comparison in section 10 remains separate; the derivative review is not the source document.
+- All 19 decision files remain to be checked for file 1.
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
