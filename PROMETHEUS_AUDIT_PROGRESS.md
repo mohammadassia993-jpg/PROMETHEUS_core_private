@@ -4135,3 +4135,82 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 53–57 only; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 58–62, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+## 128. Batch corpus audit — archive files 58–62 (sections 11.65–11.69) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 128.1 Scope, inventory, provenance and method
+- Resumed from section 127. Batch targets: `PROMETHEUS_ARCHIVE/الملف 58` through `PROMETHEUS_ARCHIVE/الملف 62`, corresponding to sections 11.65–11.69.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 58 / 11.65 Enterprise Architecture, Technology Architecture, System Design & Integration Governance: SHA `0a4a6cbfbafdb3a02fee90aa60d01152847f5982`; 76 paragraphs.
+  - File 59 / 11.66 Enterprise Performance Management, Strategic Objectives, Value Realization & Outcomes Measurement: SHA `64e774541460fecc0485b81f02d066d066a1f469`; 68 paragraphs.
+  - File 60 / 11.67 Responsible AI Governance, Model Risk, Transparency & Human Oversight: SHA `21f8a25f5462b49d3b4d31898fe9cef904ef871b`; 66 paragraphs.
+  - File 61 / 11.68 User Experience, Accessibility & Inclusive Design: SHA `b608ea80ae35e6045cc64dddb39f13292f1f3869`; 41 paragraphs.
+  - File 62 / 11.69 Digital Content Management, Omnichannel Publishing & Content Lifecycle Governance: SHA `5984ac6520f298e420dd6a4b14cacb1501f0f9c9`; 41 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. For file 58, the complete 40-source/19-decision sweep was already performed and recorded in section 96 against the same unchanged target SHA. For files 59–62, every source and decision file was fetched and compared in this batch. The complete continuity ledger was fetched and compared against all five targets.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 128.2 Missing direct source counterparts and exact-text results
+- No direct source counterpart exists in the current 40-file `docs/source/` inventory for sections 11.65, 11.66, 11.67, 11.68 or 11.69. No section-specific decision record for any of these five targets exists in the 19-file `docs/decisions/` inventory.
+- **File 58 / 11.65:** section 96 already records a complete comparison against all 40 source files and all 19 decision files: zero exact normalized paragraph matches in every file. Its target SHA remains `0a4a6cbfbafdb3a02fee90aa60d01152847f5982`; no target change was detected.
+- **Files 59–62 / 11.66–11.69:** each was compared against all 40 source files; exact normalized substantive paragraph matches were zero for every target. Each was also compared against all 19 decision records; exact normalized substantive paragraph matches were zero for every target.
+- The full continuity ledger was compared against all five targets; exact normalized substantive paragraph matches were zero for each.
+- Within archive files 58–62:
+  - Files 58/59, 58/60 and 59/60 share one administrative statement: `لم يُنفذ أي تعديل أو تشغيل أو نشر نتيجة إعداد هذا القسم.`
+  - Files 61/62 share one status statement: `قسم معماري مقترح للاعتماد المبدئي وفق قاعدة التطوير العامة، ويخضع للمراجعة والتكامل مع بقية أقسام الوثيقة قبل التنفيذ.`
+  - No substantive requirements paragraph is shared between any two targets.
+- These results establish missing source/decision lineage for sections 11.65–11.69 in the current audited corpora. They do not invalidate the archive records or authorize deletion.
+
+### 128.3 Semantic reconciliation and authoritative functional boundaries
+- **11.65 / file 58 — enterprise architecture and system design governance**
+  - Owns enterprise/technology architecture principles, current/target architecture maps, system/component/interface/dependency records, architecture decisions, design reviews, standards, exceptions, integration contracts, architectural risk and controlled architecture change.
+  - Reuse sections 87, 88 and 96: **11.80** (file 73) owns software engineering/source code/build artifacts; **11.36** owns software/dependency/component supply-chain integrity; **11.82** owns configuration items, baselines, dependency maps and drift; **11.34** owns agent instruction/configuration content; **11.17** owns agent release/version bundles; **11.26** owns technical change authorization/release governance; **11.35** enforces runtime isolation; **11.38** owns secret values; **11.79** owns enterprise data architecture/assets; **11.74** owns provider/service records.
+  - 11.65 governs architectural coherence and design decisions; it does not become the owner of code, builds, configuration state, agent releases, secrets, data assets, provider contracts or runtime execution. Architecture decisions must reference those specialist records and evidence.
+  - The file explicitly requires review of architecture across projects/products, integration contracts, dependency mapping, provider alternatives, security/privacy and owner approval. It states that a design document is not proof that a component exists or runs, and that agents cannot unilaterally change production architecture or approve high-risk exceptions.
+- **11.66 / file 59 — enterprise performance and value realization**
+  - Owns strategic objectives, KPI/OKR definitions, baselines, targets, actual results, trend/deviation analysis, accountability, value realization, executive reporting and performance-improvement decisions.
+  - Reuse sections 47 and 64: **11.27** supplies observability/telemetry; **11.44** owns project/portfolio scope and schedule; **11.42** owns financial records and accounting; **11.63** supplies competitive intelligence; **11.22** measures resource consumption; **11.61** measures ESG impact; **11.81** owns technical service reliability; **11.55** owns risk/compliance/internal audit.
+  - 11.66 consolidates validated measures at enterprise level; it must not become a second source for telemetry, finance, project, resource, ESG, service or risk transactions. Each KPI requires an authoritative source, formula, unit, period, owner, baseline, target and provenance.
+  - The file prohibits retroactive target changes to hide failure, using gross revenue as net profit, and treating fewer alerts/incidents alone as proof of better security. High-impact results require independent verification and traceability to original evidence.
+- **11.67 / file 60 — responsible AI and model-risk governance**
+  - Owns AI-system/use-case risk classification and assessment, model selection/approval, accuracy/reliability, hallucination and output risk, transparency/explainability, bias/fairness, human oversight, AI incidents, external/open-source model risk, responsible use and controlled deployment.
+  - Reuse sections 39 and 57: **11.48** owns product/service identity and lifecycle; **11.74** owns external AI provider/service terms, versions, limits and alternatives; **11.17** owns agent release/version identity; **11.38** owns secret values; **11.30** governs tool approval; **11.37** secures API boundaries; **11.22** governs resource/cost ceilings.
+  - The file explicitly says responsible-AI governance does not replace cybersecurity, data governance or agent evaluation. It integrates with **11.32** context engineering, **11.31** data/source governance, **11.54** privacy, **11.52** IP, **11.53** cybersecurity, **11.29** adversarial testing, **11.33** identity, **11.19** permissions and **11.35** runtime isolation.
+  - Responsible-AI policy evaluates the risk and acceptable use of models/use cases; technical security, data protection, identity, permission and runtime systems enforce their respective controls. A model provider's terms or a model's technical ability do not by themselves establish that a use case is lawful, fair, safe or approved.
+  - The file prohibits agents from self-approving, bypassing failed tests, lowering risk without evidence, using customer/secret/personal data for training without appropriate legal basis/approval, and marketing unproven capabilities.
+- **11.68 / file 61 — UX, accessibility and inclusive design**
+  - Owns user research/personas/journeys, information architecture, interaction and visual design, design systems, usability, accessibility, inclusive design, responsive behavior and UX/accessibility testing across products, applications and interfaces.
+  - Reuse section 48: **11.44** owns projects; **11.47** owns customer service/requests; **11.48** owns products/services; **11.54** owns privacy; **11.56** owns institutional quality; **11.65** owns architecture; **11.67** owns responsible AI governance. UX is a cross-cutting design/evaluation discipline, not the owner of product, customer, privacy, quality, architecture or AI-risk master records.
+  - UX research/testing results should feed product and quality gates. Privacy and responsible-AI requirements constrain design choices; accessibility is not optional merely because a feature is technically functional.
+- **11.69 / file 62 — digital content and omnichannel publishing**
+  - Owns the content object and publishing lifecycle: editorial planning, creation, review, claim verification, rights checks, versioning, approval, channel authorization, scheduling, localization, media assets, SEO, publishing, performance, corrections, withdrawal and governance of AI-generated content.
+  - Reuse sections 33, 48 and 84: **11.45** owns institutional knowledge; **11.47** owns customer service; **11.48** owns product/service identity; **11.49** owns marketing/sales campaigns; **11.52** owns IP/usage rights; **11.54** owns privacy; **11.65** owns architecture; **11.67** owns responsible AI; **11.68** owns UX; **11.75** (file 68) owns official documents/records, custody, retention and legal hold.
+  - 11.69 owns the content object and its editorial/publishing lifecycle; marketing consumes approved content and tracks campaign results; product records remain separate; IP rights and privacy constrain content; official-record retention is handled by 11.75. Link content_id, document_id, version_id, source_id and rights/approval references rather than creating duplicate registries.
+  - Section 84 confirms two one-way integration references: 11.75 names 11.69, but 11.69 does not explicitly name 11.75; 11.69 names 11.52 for rights verification, but 11.52 does not explicitly name 11.69. Preserve these as documentation/interface asymmetries, not proof of missing runtime integration.
+  - Content must distinguish internal knowledge from public content, retain sources/evidence, enforce channel-specific publishing permissions, verify rights and privacy, and support correction/withdrawal. A published item is not automatically an official record; an official record may preserve a content version without taking over its publishing lifecycle.
+
+### 128.4 Earlier audit work reused; no repeated investigations
+- File 58: reuse sections 87, 88 and 96 for enterprise architecture versus code/build, supply chain, configuration, agent releases, runtime, secrets, data and provider records. Section 96 is the complete 40-source/19-decision exact-text sweep for this unchanged target.
+- File 59: reuse sections 47 and 64 for performance/KPI versus ESG, strategic resilience, resources, finance, payments, projects and SRE.
+- File 60: reuse sections 39 and 57 for responsible-AI boundaries with product, provider, agent versions, secrets, tools, API security and resources.
+- File 61: reuse section 48 for UX/accessibility versus content, product, customer service, quality, privacy and AI governance.
+- File 62: reuse sections 33 and 84 for content/publishing versus marketing, product, IP, institutional records and knowledge; section 84 records the one-way integration references.
+- Previously completed archive-file pairwise and semantic investigations were referenced rather than rerun.
+
+### 128.5 Approval-state preservation
+- File 58 / 11.65 retains `مقترح تفصيلي جديد، قابل للاعتماد المبدئي وفق قاعدة التطوير العامة، مع بقائه خاضعاً للمراجعة والتدقيق ومنع التداخل مع الأنظمة المتخصصة`. It is a proposal pending preliminary approval, not an approved architecture.
+- File 59 / 11.66 retains `مقترح تفصيلي جديد، قابل للاعتماد المبدئي وفق قاعدة التطوير العامة، مع خضوعه لمراجعة التداخل والتكامل مع الأقسام السابقة`. It is a proposal pending preliminary approval.
+- File 60 / 11.67 retains `مقترح تفصيلي جديد، قابل للاعتماد المبدئي وفق قاعدة التطوير العامة، مع خضوعه لمراجعة التداخل والتكامل مع الأقسام المتخصصة`. It is a proposal pending preliminary approval.
+- Files 61 and 62 / 11.68–11.69 retain `قسم معماري مقترح للاعتماد المبدئي وفق قاعدة التطوير العامة، ويخضع للمراجعة والتكامل مع بقية أقسام الوثيقة قبل التنفيذ`. Both remain proposals pending review and preliminary approval.
+- No status was upgraded, no implementation was inferred and no approval was granted by this audit.
+
+### 128.6 Classification and checkpoint
+- Text classification:
+  - Files 58–62 have no direct source counterparts in the current 40-file source inventory; no exact substantive paragraph matches were found with any source file.
+  - All 19 decision records and the continuity ledger have zero exact normalized substantive paragraph matches with each target.
+  - Within-batch exact paragraph overlap is limited to the two administrative status sentences described in section 128.2; no substantive requirements duplication was found.
+  - Previously completed semantic comparisons confirm architecture versus implementation, enterprise performance versus specialist source metrics, responsible AI versus technical controls, UX versus product/content/service/quality, and publishing versus IP/official records.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 58–62; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 63–67, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
