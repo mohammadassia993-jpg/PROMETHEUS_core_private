@@ -1490,3 +1490,36 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 
 ### 66.3 Status
 - No original file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 67. Work log — continuity-ledger branch reconciliation and three December 13 approval addenda (2026-12-16)
+
+### 67.1 Main ledger vs recovery-branch ledger
+- Compared the complete files:
+  - `main:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters.
+  - `recovery/restore-original-78-files:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`, 152,906 characters.
+- Complete file contents are not byte-identical.
+- After whitespace normalization and paragraph comparison (minimum 45 characters): 201 unique paragraphs are shared; 21 unique paragraphs occur only in the main ledger; zero unique paragraphs occur only in the recovery ledger.
+- The 21 main-only paragraphs form three additional approval blocks dated December 13, 2026:
+  1. Output text 1 — model/task distribution, agent-team design criteria, and UI reference library.
+  2. Output text 2 — PROMETHEUS Skills & Extensions System (PSES).
+  3. Output text 3 — agent engineering, memory/context management, controlled improvement, and context/token efficiency.
+- Classification: the recovery-branch ledger is an earlier/incomplete textual version relative to the main ledger for these checked paragraphs. Preserve both branch/path/SHA provenance. Do not replace either file or infer that the recovery ledger contains unique material absent from main.
+- These three approval blocks are present in main and absent from the recovery copy; their stated design approvals and explicit non-implementation boundaries must be preserved.
+
+### 67.2 Exact-paragraph checks of the three approval blocks against numbered sources
+- Compared each of the three December 13 approval blocks against archive files 1, 4, 5, 8, 16, 21, 23, 25, 60, 76, 77 and 78 (36 pairwise comparisons).
+- Result: zero exact normalized shared paragraphs in all 36 pairs (minimum paragraph length 45 characters).
+- This establishes no exact paragraph duplication in the tested pairs; it does not rule out semantic overlap or complementary requirements.
+- Functional relationship to preserve:
+  - Output text 1 interfaces with foundational architecture, agent/team allocation and versioning, model/prompt/tool/context layers, and workspace design. It adds cross-agent model/task distribution and standardized team-design criteria; its UI references are inspiration sources, not a fixed UI implementation.
+  - Output text 2 interfaces with the existing skills and tools systems and file 76's tool/skills intelligence factory. PSES is a proposed unified governance/integration layer, not a reason to duplicate existing skill/tool registries. Its source repositories remain research references, not automatic imports or operational dependencies.
+  - Output text 3 interfaces with agent engineering, policy/governance, context/memory, prompt management, skills, model routing, quality and responsible-AI systems. It adds lifecycle and optimization principles; it must not become a second policy authority, memory store, agent registry, or execution authority.
+- Preserve the approval metadata and the stated boundary that these approvals do not prove implementation, tool installation, provider adoption, or modification of the 78 foundational files.
+
+### 67.3 Status and next action
+- The two continuity-ledger copies have been compared in full at paragraph level; all 21 main-only paragraphs are accounted for in the three December 13 approval blocks.
+- The three approval blocks have been checked for exact paragraph duplication against the 12 relevant numbered sources listed above.
+- Semantic boundary mapping is preliminary and remains open; no semantic duplicate is declared from exact-text results alone.
+- No original source, continuity ledger, archive file, or recovery file was changed. Only this owner-approved progress register is being updated.
+- Next: reconcile the three approval blocks against the relevant decision records and planning/backlog entries, then continue the remaining source inventory and cross-corpus comparison batches. Audit remains IN PROGRESS.
