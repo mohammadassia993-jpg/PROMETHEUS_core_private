@@ -2177,3 +2177,73 @@ This rules out exact repeated paragraphs in these tested pairs only; it does not
 - Confirmed: contract master/lifecycle duplication between 11.41 and 11.51; complementary document custody and contract lifecycle between 11.75 and 11.51; complementary evidence validity and document integrity between 11.24 and 11.75; and one-way or missing explicit interface references.
 - Still open: the final canonical contract/obligation/document/evidence identifiers; Legal Hold authority and workflow; retention rules by jurisdiction and record type; handling of non-file evidence; and explicit continuity-ledger links.
 - No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
+
+
+## 84. Work log — grouped source verification of digital content, intellectual property, knowledge and institutional records (2026-12-16)
+
+### 84.1 Batch scope and provenance
+This batch revalidated audit-register topic 3.36 through direct source retrieval and cross-document comparison:
+- `main:PROMETHEUS_ARCHIVE/الملف 62` — 11.69 digital content and omnichannel publishing, SHA `5984ac6520f298e420dd6a4b14cacb1501f0f9c9`.
+- `main:PROMETHEUS_ARCHIVE/الملف 43` — 11.52 intellectual property and usage rights, SHA `dbd020c966b585d270dfba2e51a334d0c0f99639`.
+- `main:PROMETHEUS_ARCHIVE/الملف 68` — 11.75 institutional documents and records, SHA `3a6bee5f947ea249173418b9326a780e578c51aa`.
+- `main:PROMETHEUS_ARCHIVE/الملف 36` — 11.45 institutional knowledge, SHA `23162b1e63369c38b252142247111b014058b41a`.
+- Audit register on `audit/architecture-review-2026-11-25`, SHA `059018d72786f10b1249396122cd4ae67913e81f`, topic 3.36.
+- Main continuity ledger, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`.
+
+The earlier topic 3.36 review also used 11.49 (file 40) and 11.48 (file 39); this batch did not repeat those full-file reviews. It focused on rechecking the content/rights/knowledge/record interfaces and exact-text duplication against the current source versions.
+
+### 84.2 Exact-paragraph comparison
+After whitespace normalization, the pairwise comparison of paragraphs at least 55 characters long found:
+- 11.69 vs 11.52: zero exact shared paragraphs.
+- 11.69 vs 11.75: one exact shared paragraph, the generic proposed-approval status sentence.
+- 11.69 vs 11.45: zero exact shared paragraphs.
+- 11.52 vs 11.75: zero exact shared paragraphs.
+- 11.52 vs 11.45: two exact matches of the generic preliminary-approval status sentence.
+- 11.75 vs 11.45: zero exact shared paragraphs.
+
+The matches are generic status boilerplate, not copied functional requirements. This exact-text test does not rule out semantic overlap.
+
+### 84.3 Responsibility boundaries confirmed from source text
+- **11.69 owns the content object and its editorial/publication lifecycle:** content identity, classification, creation, review, fact-checking, versions, approval workflow, channel adaptation, publication, monitoring, correction, withdrawal, and content-level performance.
+- **11.49 owns the campaign and commercial objective:** audience, market, campaign, budget, channel strategy, conversion and commercial return. Its marketing-content factory is a request/production need, not a second canonical editorial/publishing lifecycle.
+- **11.48 remains the product-truth source:** product capabilities, limits, versions, price and terms must not be redefined by editorial copy or campaign optimization.
+- **11.52 owns the intellectual-property asset and rights record:** ownership or licensed-use status, source, scope, restrictions, duration and permitted exploitation. 11.69 must attach the rights reference to the content and its use; it cannot grant rights or infer permission from possession of a file.
+- **11.75 owns the official institutional document/record and retention lifecycle:** authoritative document version, custody, integrity, access, retention and controlled disposition. A public-facing or channel-specific content version is not automatically the official record.
+- **11.45 owns approved institutional knowledge and lessons:** a published article, internal draft or content asset does not automatically become approved institutional knowledge; the content system may consume approved knowledge without replacing its source record.
+- **11.24 and 11.31 retain separate evidence/source responsibilities:** 11.24 assesses a specific evidence item and whether it supports a claim; 11.31 assesses source and data reliability. 11.69 stores references to evidence and sources rather than building competing evidence or source registries.
+
+### 84.4 Confirmed interface asymmetries and omissions
+- 11.69.36 explicitly lists 11.45, 11.47, 11.48, 11.49, 11.52, 11.54, 11.65, 11.67 and 11.68.
+- 11.75.36 explicitly lists 11.69, but 11.69.36 does not list 11.75. This is a one-way integration reference: the record-retention owner recognizes content publishing, while the content integration list does not explicitly identify the institutional-record owner.
+- 11.69 explicitly names 11.52 for rights verification, while 11.52.26 does not name 11.69. This is another one-way reference and leaves the rights-to-content contract underspecified.
+- 11.69.7 and 11.69.10 require source documentation and claim verification, but 11.69.36 does not explicitly list 11.24 or 11.31. The conceptual dependency is stated in the body, while the formal integration list omits the specialist evidence/source owners.
+- 11.69.36 names 11.45, while 11.45.30 lists broad categories such as evidence governance, data-source governance and context engineering without explicitly naming 11.69. The reciprocal knowledge-to-content interface is therefore not explicit.
+- 11.52.26 lists 11.45, 11.48, 11.49 and 11.51, among others, but not 11.69, despite 11.69.28 requiring intellectual-property integration.
+- The 11.75.36 list includes 11.69 and 11.52, which is consistent with preserving published content and rights-related records; it does not make 11.75 the owner of the content lifecycle or rights decision.
+
+### 84.5 Canonical references and data-contract gaps
+The audit register proposes distinct identifiers such as `campaign_id`, `product_id/product_version_id`, `content_id/content_version_id`, `publication_id`, `ip_asset_id`, `license_id`, `record_id/document_version_id`, `evidence_id/claim_id/source_id`, and `knowledge_item_id`. These remain candidate identifiers, not approved schemas.
+
+Exact searches of the current continuity ledger found no explicit references to 11.69, 11.52, 11.45, or these content/campaign/IP/publication identifiers. This is a traceability gap, not evidence that the underlying capabilities are absent.
+
+The key missing contracts are:
+- how a content item references the applicable product version, campaign, rights/license scope, evidence/source, approved knowledge and official record;
+- how license scope constrains channel, territory, commercial use, adaptation, attribution and expiry;
+- how correction/withdrawal propagates to all published channel variants and related campaigns;
+- when a content item becomes an institutional record and which 11.75 retention class applies;
+- how withdrawn evidence, expired rights, changed product facts or revoked knowledge trigger content review or withdrawal;
+- who owns the final publish authorization and how it is checked against the actual permission system rather than an editorial status field.
+
+### 84.6 Approval-state preservation
+- 11.69 remains a proposed architecture for preliminary approval.
+- 11.52 remains preliminarily design-approved according to its source.
+- 11.75 remains a proposal for preliminary approval according to its source.
+- 11.45 remains preliminarily design-approved according to its source.
+- No approval state was upgraded; no publication capability or implementation was inferred from design text.
+
+### 84.7 Batch result and preservation
+- Confirmed: distinct ownership of content lifecycle, campaign, product truth, intellectual-property rights, institutional records and approved knowledge.
+- Confirmed: one-way/missing integration references between 11.69 and 11.75, 11.52, 11.24, 11.31 and 11.45.
+- Exact-text overlap was limited to generic approval-status boilerplate in the tested source pairs; no substantive repeated paragraphs were found in this comparison.
+- Still open: canonical identifiers and contracts, reciprocal integration references, rights scope propagation, record-retention transition, withdrawal propagation, and continuity-ledger traceability.
+- No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
