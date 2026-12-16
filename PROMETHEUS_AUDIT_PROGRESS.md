@@ -2048,3 +2048,72 @@ Both sections independently address:
 
 ### 81.5 Preservation
 - No numbered archive file, source-section file, decision record, continuity ledger or audit register was changed. Only this progress register was appended. Audit remains IN PROGRESS.
+
+
+## 82. Work log — grouped source verification of resource economics, finance, commercial payments, procurement and external-service dependencies (2026-12-16)
+
+### 82.1 Batch scope and provenance
+This batch revalidated the open boundaries in audit-register topics 3.12 and 3.13 against the complete retrieved source texts, rather than relying on the audit register's earlier recommendations alone:
+- `main:PROMETHEUS_ARCHIVE/الملف 13` — 11.22, SHA `6354c26a609aa00628aa016ef55c1778dd53e6cb`.
+- `main:PROMETHEUS_ARCHIVE/الملف 33` — 11.42, SHA `eb4914202738bd98c4e1aef0e9db1ec6db38d1ee`.
+- `main:PROMETHEUS_ARCHIVE/الملف 41` — 11.50, SHA `5c7742f97eb5f24960464083aa80c20911838b5a`.
+- `main:PROMETHEUS_ARCHIVE/الملف 34` — 11.43, SHA `dfe9cec5e12ebcb96a58a9def36489ed3206dba9`.
+- `main:PROMETHEUS_ARCHIVE/الملف 67` — 11.74, SHA `66964fcd557e004e249eecf5a0358894d1edde04`.
+- Audit register on `audit/architecture-review-2026-11-25`, SHA `059018d72786f10b1249396122cd4ae67913e81f`, topics 3.12 and 3.13.
+- Main continuity ledger, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`.
+
+The complete source contents were retrieved for this bounded comparison. This is not a claim that every paragraph or every integration reference across the entire corpus has now been globally indexed.
+
+### 82.2 Resource and finance boundary — 11.22 vs 11.42
+- 11.22 explicitly defines hierarchical resource budgets/quotas for the whole system, units, projects, teams, agents and tasks; it measures actual consumption and allocates operational limits.
+- 11.42 explicitly includes a financial budget manager that defines budgets and monitors their consumption, alongside accounting, liabilities, cash flow, financial approvals and official financial records.
+- This is a confirmed responsibility overlap at the word/function level of “budget”, not a reason to merge the systems. The defensible split is: 11.42 is the authoritative financial allocation/approval record; 11.22 converts authorized ceilings into operational resource quotas and measures usage against them.
+- The source texts do not yet define the authoritative budget identifier, parent/child allocation rules, reservation vs actual consumption, release of unused allocations, or the event contract by which actual usage becomes a financial expense. These remain interface/data-contract gaps.
+- 11.22's explicit no-spend/no-subscription/no-financial-commitment-without-owner-approval rule must remain separate from resource quota enforcement. A technical quota must never be interpreted as permission to spend.
+
+### 82.3 Finance and commercial payment boundary — 11.42 vs 11.50
+- 11.50 explicitly states that it does not replace the central accounting system in 11.42, and assigns accounting recognition of revenue to 11.42.
+- 11.50 provides the commercial transaction lifecycle: payment request, payment-provider interaction, transaction state, verification, collection, commercial settlement, recurring subscriptions, refunds, disputes and the payment gate before service delivery.
+- 11.42 remains the financial system of record for accounting entries, revenue recognition, expenses, balances, cash flow, financial reporting and accounting reconciliation.
+- Direct overlap remains in the source descriptions of invoices, revenue records, payment/collection verification, refunds and reconciliation. The earlier recommendation that 11.50 own execution against payment providers while 11.42 owns official accounting is consistent with the retrieved texts, but the split is not fully encoded: 11.42 still describes operational payment-provider and refund functions in its own numbered subsections.
+- Two distinct reconciliation operations must remain: commercial/provider settlement in 11.50, and accounting/bank/ledger reconciliation in 11.42. A single transaction must not be independently finalized or corrected by two competing systems.
+- The official invoice master and the canonical lifecycle/status dictionary remain unresolved; no canonical ownership or schema is declared by this batch.
+
+### 82.4 Procurement and external-service boundary — 11.43 vs 11.74
+- 11.43 owns the commercial supplier relationship, sourcing and purchasing, purchase requests/orders, receipt, assets, licences, subscriptions, inventory, renewal/cancellation and procurement lifecycle.
+- 11.74 owns each external service as a technical/operational dependency: service identity and owner, provider terms and versions, API limits, regional availability, outages, dependency impact, alternatives, technical substitution and exit planning.
+- The records are related but not interchangeable: a supplier may provide several external services; one service may depend on several suppliers. Link supplier identity to external-service identity rather than duplicating supplier master records.
+- A subscription/licence or purchased asset belongs in 11.43; the service's technical contract, API version, rate limits, availability and dependency map belong in 11.74. 11.74 detects provider-side changes; 11.43 manages the commercial renewal/cancellation decision and approval.
+- 11.74 explicitly names 11.43 and 11.50 in its integration section. 11.43's retrieved text does not explicitly name 11.74 by number. This confirms a one-way documentation/interface reference, not a proven runtime failure.
+- 11.74 monitors provider-imposed usage limits; 11.22 measures actual internal consumption and enforces allocated quotas; 11.43 records purchased quantities/credits/subscriptions; 11.42 records the financial effect. None should create a competing usage, inventory, supplier or accounting master.
+
+### 82.5 Cross-boundary controls and missing interfaces
+The five source texts support the following non-duplicating responsibility chain:
+1. 11.74 records provider terms, external limits, service changes and technical dependency risk.
+2. 11.43 records the supplier, purchase, licence/subscription and commercial renewal/cancellation.
+3. 11.42 records the approved financial budget, authorization, liability and accounting impact.
+4. 11.22 applies operational quotas and records actual resource consumption.
+5. 11.50 records customer-side payment-provider transactions and commercial collection/settlement; 11.42 records their accounting effect.
+
+Unresolved contracts that require explicit design evidence:
+- canonical identifiers for supplier, external service, asset/subscription, financial budget, operational allocation, consumption event, invoice, payment request, provider transaction, settlement and journal entry;
+- the authoritative owner and lifecycle for each identifier;
+- budget allocation, reservation, usage, overrun and release events;
+- a single invoice master and a shared payment/revenue state dictionary;
+- separation of provider settlement evidence from accounting reconciliation evidence;
+- approval gates for procurement, renewals, paid subscriptions, refunds and other financial commitments;
+- a shared provider/service exit procedure linking technical migration, commercial cancellation, contract obligations and key revocation.
+
+The continuity ledger was searched for the exact identifiers 11.22, 11.42, 11.50, and for the corresponding 11.43/11.74 references; none of these section numbers is explicitly linked there. This is a traceability gap between these numbered source designs and the current continuity architecture, not evidence that the underlying functions are absent.
+
+### 82.6 Approval-state preservation
+- 11.22 remains labelled in its source as a proposal for preliminary approval.
+- 11.42, 11.50 and 11.43 retain their source wording of preliminary design approval.
+- 11.74 remains a proposal for preliminary approval.
+- No status was upgraded, no implementation was inferred, and none of the recommendations in topics 3.12/3.13 was treated as an approved design change.
+
+### 82.7 Batch result and preservation
+- The finance/resource/payment boundary and procurement/external-service boundary have been revalidated directly against five source files and the current continuity ledger.
+- Confirmed: budget-role overlap between 11.22/11.42; overlapping payment/invoice procedures between 11.42/11.50; complementary supplier/service ownership between 11.43/11.74; and one-way or missing explicit interface references.
+- Still open: canonical data contracts and identifiers, official invoice ownership, detailed payment execution split, supplier-payment lifecycle, contract/legal interface, and explicit linkage into the continuity architecture.
+- No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
