@@ -2351,3 +2351,42 @@ These responsibilities are related but not duplicates; the handoffs need linked 
 - Confirmed: 11.78 has a distinct organizational-change remit; its overlap with technical change, architecture, decision governance, resilience and knowledge continuity is complementary rather than substantive duplication in the tested comparisons.
 - Confirmed: reciprocal integration links and the institutional-to-technical change contract remain underspecified.
 - No source file, audit-register file, continuity-ledger file or decision record was modified. This progress register is updated to preserve the completed review. Audit remains IN PROGRESS.
+
+
+## 87. Work log — software engineering, source code and software lifecycle (2026-12-16)
+
+### 87.1 Source provenance and prior-work check
+- Main source: `PROMETHEUS_ARCHIVE/الملف 73` — section 11.80, SHA `41a1d541a972d98dc8416129e8ec99b0636d4ccb`, 7,734 characters.
+- Read the complete source: 42 numbered topics plus title/overview material; the normalized comparison parser produced 44 paragraphs of at least 55 characters.
+- Before this review, checked the progress history: 11.79 / file 72 had already been reviewed in sections 43 and 81. Its full comparison work was not repeated. The prior 11.65 review and references to 11.80 were not treated as a completed full audit of 11.80.
+
+### 87.2 Exact normalized paragraph comparisons
+Compared the 44 normalized paragraphs of 11.80 against the following complete archive sources:
+- File 17 / 11.26 technical change, release and safe deployment — SHA `929ff98cbb88716a7e0040efc4a99240e1d1d96c`, 70 normalized paragraphs.
+- File 8 / 11.17 agent versioning, updates, compatibility and rollback — SHA `a7447fbb456c0618203f91cb64301b8ced936f38`, 48 paragraphs.
+- File 58 / 11.65 enterprise and technical architecture — SHA `0a4a6cbfbafdb3a02fee90aa60d01152847f5982`, 76 paragraphs.
+- File 26 / 11.35 runtime isolation and execution containment — SHA `f39eb92853be664231cb98c0a3fc4f4ed015e5ab`, 43 paragraphs.
+- File 29 / 11.38 secrets, credentials and cryptographic keys — SHA `0ffe393073a0f0f261a13b09e6830e68b0d5cbf3`, 87 paragraphs.
+- Result: zero exact normalized paragraph matches (minimum paragraph length 55 characters) in each of the five comparisons. This is an exact-text result, not proof that no semantic overlap exists.
+
+### 87.3 Functional ownership and non-duplication boundaries
+- **11.80:** owns the software engineering lifecycle and software asset record: source repositories, code structure/standards, requirements, review, testing, defects, technical debt, refactoring, APIs, internal/external components, build artifacts, software versions, compatibility/migration, release coordination, rollback, technical documentation and software-maintenance quality.
+- **11.26:** owns the institutional technical-change approval and safe-release control plane. 11.80 prepares code/build/release evidence; it does not self-authorize production deployment.
+- **11.17:** owns agent release identity and compatibility of the agent bundle/configuration. 11.80 owns the source code and build artifacts that may contribute to a bundle; these are linked artifacts, not one registry.
+- **11.65:** owns enterprise/technical architecture and cross-system design coherence. 11.80 applies engineering practices within those architectural constraints.
+- **11.35:** owns runtime sandboxing and execution containment. 11.80 defines/builds software but does not own runtime isolation enforcement.
+- **11.38:** owns actual secret/key/credential material and its lifecycle. 11.80 integrates with secret management and scans for accidental exposure, but must not store secret values in source repositories or configuration files.
+- 11.80 explicitly names 11.36 software supply-chain integrity in its integration list. A direct content comparison with 11.36 was not completed in this batch because the corresponding archive/source path was not resolved from the search results; this comparison remains open and is not counted among the five zero-match results.
+
+### 87.4 Approval state, risks and open interfaces
+- 11.80's own status is a proposal for preliminary approval; no implementation or production-readiness approval is inferred.
+- The source's five software-engineering autonomy levels remain proposed controls, not authorization for autonomous merge, release or production deployment.
+- Interface contracts still need to define how requirement_id, change_request_id, source_commit/build_id, software_artifact_id, test_evidence_id, software_version_id, deployment_id and rollback reference one another without duplicating the authoritative records of 11.26, 11.17 or 11.65.
+- The repository search in this batch surfaced the archive source and progress-register references, but did not establish a matching canonical `docs/source/` or `docs/decisions/` counterpart for 11.80. This is a limited search result, not proof that no related content exists elsewhere.
+- The relationship to the previously reviewed 11.79 remains complementary: 11.79 governs enterprise data architecture, schemas, data contracts and data lifecycle; 11.80 governs software code and its lifecycle. Database schema changes must link both data-governance and technical-change controls where applicable.
+
+### 87.5 Batch result and preservation
+- Confirmed: 11.80 has a distinct software-engineering ownership domain. The five tested comparisons yielded zero exact normalized paragraph duplicates.
+- Confirmed: release authorization, agent-bundle versioning, architecture, runtime isolation and secret custody are separate authorities that 11.80 must integrate with rather than absorb.
+- Still open: direct 11.36 comparison, corpus-wide semantic comparison, canonical data contracts and traceability to continuity/decision records.
+- No archive source, source/decision file, continuity-ledger file or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
