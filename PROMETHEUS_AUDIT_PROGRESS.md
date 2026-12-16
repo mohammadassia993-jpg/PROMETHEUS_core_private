@@ -3156,3 +3156,42 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - This is a target-to-corpus comparison, not a complete global semantic matrix among all 82 archive files, 59 source/decision files and the continuity ledger.
 - No archive, source, decision or continuity file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. Next: select archive file 4 only after checking existing pairwise/cross-corpus work to avoid repeating completed comparisons.
+
+
+## 114. Corpus comparison — archive file 4 (11.13 Skills & Specialization) against 59 source/decision files and continuity ledger (2026-12-16)
+
+### 114.1 Target and inventory
+- Target: `main:PROMETHEUS_ARCHIVE/الملف 4`, SHA `b9a147461a1279a218d73152de55ddb6e2a9d89c`, 3,472 characters, 129 lines and 25 normalized paragraphs at the 55-character threshold.
+- Current `main` inventory was checked from the recursive Git tree: 40 files under `docs/source/` and 19 under `docs/decisions/`.
+- Target SHA is not equal to any of the 59 source/decision blob SHAs.
+
+### 114.2 Source group — 40/40 checked
+- All 40 current `docs/source/` files were fetched and compared.
+- The direct corresponding source `docs/source/SECTION_11_13_SPECIALIZATION_AND_SKILLS_SYSTEM.md` has the same 25 substantive paragraphs as archive file 4. After normalizing Markdown heading markers (`#`) and bold markers (`**`), all 25/25 paragraphs match in both directions. The raw/blob SHAs differ because the formal source uses Markdown heading/bold formatting; no substantive paragraph was found unique to either copy.
+- The other 39 source files have zero exact normalized paragraph matches each.
+- Classification: **full substantive content duplicate with Markdown-formatting differences**. Preserve both original paths and their provenance. The source copy is the structured Markdown presentation; archive file 4 retains the original form and explicit preliminary-approval wording.
+
+### 114.3 Decision group — 19/19 checked
+- All 19 current `docs/decisions/` files were fetched and compared.
+- Zero exact normalized paragraph matches with archive file 4 in all 19 records.
+- This exact-text result does not rule out functional links to the section 11 decision domains.
+
+### 114.4 Continuity ledger — exact-text comparison and later design
+- Compared archive file 4 with `main:PROMETHEUS_CONTINUITY_LEDGER.md`, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters and 3,450 lines.
+- Ledger yielded 215 normalized paragraphs at the 55-character threshold; zero exact paragraph matches with archive file 4.
+- The ledger contains a later owner-approved design entry dated 13 December 2026 for **PROMETHEUS SKILLS & EXTENSIONS SYSTEM (PSES)**. Its stated status is “معتمدة تصميمياً من المالك؛ غير منفذة برمجياً”.
+- PSES explicitly organizes skills, extensions, tools and connectors across agents; defines a unified skill structure; requires source/licence/dependency/security/permission checks, tests, versioning and rollback; and prohibits parallel systems for existing functions. It is a later broader design that incorporates the skills domain, not a verbatim copy of archive file 4 and not evidence of implementation.
+
+### 114.5 Semantic reconciliation and existing pairwise evidence
+- Archive file 4 / 11.13 owns reusable skill/capability definitions, skill composition, acquisition/development, qualification/testing, distribution and evolution, autonomous specialization, and the central capability map.
+- The direct 11.13 source copy is a confirmed complete substantive duplicate; represent the requirements once in the future consolidated reference while retaining both provenance references and the original approval status.
+- Existing section 55 pairwise checks are reused, not repeated: file 4 vs archive files 5, 8, 10, 11, 20, 21, 25, 26 and 27 had zero exact normalized shared paragraphs. Their established functional boundaries remain: skills/capabilities are reusable definitions; agents are actors; allocation assigns work/resources; versions define releases; permissions authorize actions; registries identify/catalog agents; testing verifies quality; tools are executable interfaces; instructions/configuration define behavior; runtime isolation contains execution; supply-chain governance verifies components.
+- PSES is the later umbrella integration design for skills/extensions/tools/connectors. Do not create a second skills registry or extension registry if PSES is the approved design direction; preserve the specialized responsibility boundaries and integrate through explicit interfaces.
+- Archive file 4 states: `معتمد مبدئياً بموافقة المستخدم بتاريخ 15 نوفمبر 2026`. Preserve as **preliminary approval**. The later PSES entry is **design-approved but not implemented** and has its own scope; it does not prove that the older archive/source copy is implemented or that every detailed element of 11.13 has been independently re-approved.
+
+### 114.6 Classification and checkpoint
+- Confirmed: one full substantive duplicate pair (archive file 4 ↔ source 11.13) with Markdown-formatting differences; zero exact paragraph matches with the other 39 source files, all 19 decision files and the continuity ledger.
+- Semantic/functional consolidation direction: retain 11.13 requirements under the later PSES architecture, preserve distinct agent/tool/permission/registry/testing/runtime responsibilities, and retain the original preliminary-approval provenance.
+- Existing archive pairwise results from section 55 are reused. This remains a target-to-corpus comparison, not a complete global semantic matrix among all archive files.
+- No archive, source, decision or continuity file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. Next: select archive file 5 after checking its already-completed pairwise and cross-corpus work; do not repeat its source/review comparison from sections 14 and related entries.
