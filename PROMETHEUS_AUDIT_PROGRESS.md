@@ -3085,3 +3085,29 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 111.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next archive target must be selected after checking prior exact-SHA and pairwise work; do not repeat the completed 40 + 19 file sweep for file 1.
+
+
+
+## 112. Corpus comparison complete — archive file 2 against all 59 source and decision files (2026-12-16)
+
+### 112.1 Target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 2`, SHA `92835dbcea9b44491408a1e08e8a96c52fa12c8a`, 564 characters and 4 normalized paragraphs at the minimum 55-character threshold.
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim; count exact normalized paragraph matches. Prior pairwise AF-001 analysis is reused where explicitly stated below.
+
+### 112.2 Source group — completed four batches
+- All 40 current `docs/source/` files were checked.
+- Result: zero exact normalized paragraph matches in every source file.
+
+### 112.3 Decision group
+- The 18 section-specific decision files (11.33–11.47, 11.49–11.52) were checked in two batches; zero exact normalized paragraph matches in every file.
+- The remaining decision file, `docs/decisions/AF-001_DYNAMIC_AGENT_CREATION.md`, was already compared directly with archive file 2 in section 40.1. That analysis confirmed substantive AF-001 decision duplication with unique formal-decision metadata and original conversational provenance. Five exact normalized lines and one long paragraph were identified, with additional short bullet matches below that earlier line filter.
+- Therefore, all 19 decision records are accounted for: 18 zero exact paragraph matches at the 55-character threshold; AF-001 is the previously documented substantive decision duplicate with unique provenance/governance metadata.
+
+### 112.4 Combined result and classification
+- 59/59 files in the current source + decision groups were reconciled against archive file 2, reusing the verified AF-001 pairwise result rather than repeating it.
+- Classification: archive file 2 is the original conversational acceptance/context for decision AF-001; the formal decision record carries unique title, preliminary approval state, formal consequence and governance boundary. Represent the decision once in the future consolidated reference while retaining both source paths and original context.
+- No deletion, movement or replacement is authorized. This is not a full semantic comparison of all 82 × 59 pairs.
+
+### 112.5 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. The next archive target must be selected after checking previous pairwise and cross-corpus results; do not repeat the completed source/decision sweep for file 2.
