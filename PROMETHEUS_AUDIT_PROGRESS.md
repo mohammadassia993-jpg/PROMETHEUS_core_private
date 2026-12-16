@@ -1586,3 +1586,42 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - No exact paragraph duplication was found in these comparisons. Semantic relationships and authority boundaries are recorded above.
 - No original source, ledger or backlog file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
 - Next: continue the semantic crosswalk of files 81 and 82 against the remaining relevant numbered systems and complete the outstanding inventory of source material across the named branches.
+
+
+## 70. Work log — complete recursive inventory of all repository branches and recovery-copy SHA reconciliation (2026-12-16)
+
+### 70.1 Branch inventory
+- Queried the repository's complete branch collection; exactly five branches were present at this check:
+  1. `main` — commit `fa83fa9dd0f67f5a9b10276907acfc7296582227`.
+  2. `audit/architecture-review-2026-11-25` — commit `0ca5d9cfea56c6399934171d408e96eb59f97238`.
+  3. `document/verbatim-collection-2026-11-22` — commit `dc591cab89c4336cfbe41ac2eb165029e75d9573`.
+  4. `recovery/archive-import-2026-11-22` — commit `47edcca2620666881539ad674c9fac33f8dd3514`.
+  5. `recovery/restore-original-78-files` — commit `c90e1e135829f19ad2789932d4a0057576dd6c24`.
+- Retrieved the recursive Git tree for every branch. All five responses reported `truncated=false`; every branch tree was completely enumerated.
+- Inventory:
+  - `main`: 147 blobs = 82 numbered archive files, 40 `docs/source/` files, 19 `docs/decisions/` records, and six other project/root files (documentation progress, architecture blueprint, audit progress, continuity ledger, planning backlog, and the 1-byte `docs/الملف  6`).
+  - `audit/architecture-review-2026-11-25`, `document/verbatim-collection-2026-11-22`, and `recovery/archive-import-2026-11-22`: all three have the exact same recursive tree SHA `9438a3267920bc8a3567589b4e902276b13e4089` and 103 blobs each: 78 individual review files, one architecture audit register, four audit/recovery notes, 19 decision records, and `DOCUMENTATION_PROGRESS.md`.
+  - `recovery/restore-original-78-files`: 151 blobs = 78 original archive copies under `docs/الأرشيف الأصلي/`, 40 `docs/source/` files, 19 `docs/decisions/` records, 11 standalone `docs/الملف  1`–`docs/الملف  11` paths, plus `DOCUMENTATION_PROGRESS.md`, `MASTER_ARCHITECTURE_BLUEPRINT.md`, and its continuity ledger.
+- Classification: the audit, document and archive-import branches are exact tree-level copies of one another, not three separate content collections. Preserve their branch provenance but count their identical blobs once for content deduplication.
+
+### 70.2 Cross-branch exact SHA reconciliation
+- `main` vs `recovery/restore-original-78-files`:
+  - Numbered archive files 1–78: 78/78 exact SHA matches.
+  - `docs/source/`: 40/40 exact SHA matches.
+  - `docs/decisions/`: 19/19 exact SHA matches.
+  - The continuity ledger is the one shared-path difference in these compared groups: main SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; recovery SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`. Its paragraph-level relationship is recorded in sections 12.3 and 67.
+- All 19 decision records in `main` also have exact SHA matches in the audit/document/archive-import tree.
+- Files 79–82 occur in the main archive only among the two numbered archive locations compared; their exact double-space paths and SHAs are recorded in section 68.
+- This confirms that the 78-file recovery archive, the 40 source-section documents and the 19 decision records are byte-identical across their verified locations. It does not authorize deleting any copy.
+
+### 70.3 Standalone recovery documents 1–11
+- Compared every standalone `recovery/restore-original-78-files:docs/الملف  N` path against `main:PROMETHEUS_ARCHIVE/الملف N`.
+- Files 1–5 and 7–11: 10/10 exact SHA matches.
+- Standalone file 6: SHA `8b137891791fe96927ad78e64b0aad7bded08bdc`, one byte (newline only); it does not match substantive archive file 6 (SHA `46dda429a01f5a580402c9d76d81cef3d0f05012`).
+- The same 1-byte standalone placeholder is present at `main:docs/الملف  6`. Preserve both locations as placeholder/provenance evidence; do not treat either as the original substantive file 6.
+
+### 70.4 Inventory conclusion and remaining work
+- The repository's full five-branch inventory is now verified; no additional branch was returned by the complete branches collection.
+- Exact duplicate locations are mapped for the 78 recovered files, 40 source-section files, 19 decision records, 10 standalone copies, and the three identical audit/document/archive-import trees. The differing continuity ledgers and unique files/records remain separately tracked.
+- No source file, branch, or original record was modified. Only this owner-approved progress register was updated.
+- Next: complete the semantic crosswalk for files 81–82 against the full set of existing specifications and audit findings, then verify the remaining historical status/evidence claims and close any unresolved provenance or completeness gaps. Audit remains IN PROGRESS.
