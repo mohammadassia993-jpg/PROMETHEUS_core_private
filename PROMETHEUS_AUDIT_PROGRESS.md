@@ -2943,3 +2943,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
 - All 19 decision files remain to be checked for file 81.
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+
+## 107. Corpus comparison complete — archive file 81 against all 59 source and decision files (2026-12-16)
+
+### 107.1 Target and status
+- Target: exact source path `PROMETHEUS_ARCHIVE/الملف  81` (double space), SHA `295891ff756bbb2677ba12a318d77145c7f04892`, 24,947 characters and 151 normalized paragraphs at the minimum 55-character threshold.
+- Item-level status remains `مسودة تأسيسية للمراجعة — غير معتمدة نهائياً`. Do not treat the proposed 16-specialization structure as the final approved team plan.
+
+### 107.2 Source group
+- All 40 current `docs/source/` files were checked in four batches (section 106).
+- Result: zero exact normalized paragraph matches in every source file.
+
+### 107.3 Decision group
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 107.4 Combined result and semantic boundaries
+- 59/59 files in the current source + decision groups were compared against file 81; zero exact normalized paragraph matches at the 55-character threshold.
+- Existing semantic analysis in sections 41, 68 and 71 remains applicable. File 81 defines an organizational taxonomy of specialties, departments, tracks, roles, skills, tools and workflows; it is not proof that 16 separate departments or agents have been approved or implemented.
+- Its domains align with existing source authorities, including specialization/skills (11.13), team allocation and resource management (11.14), leadership/escalation (11.15), communication/collaboration (11.16), and agent registry/catalog (11.20). Treat these as mappings to existing authorities and potential overlaps requiring requirement-level reconciliation, not as permission to create parallel registries, governance or mandatory agent structures.
+- Earlier focused comparisons against files 13, 14, 15, 16 and 20 reported zero exact normalized paragraph matches. The specific draft status remains unchanged; high-level approval of advanced specialization capability elsewhere does not constitute approval of this taxonomy.
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+
+### 107.5 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 81.
