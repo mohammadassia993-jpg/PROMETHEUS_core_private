@@ -3056,3 +3056,32 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - The source/review comparison in section 10 remains separate; the derivative review is not the source document.
 - All 19 decision files remain to be checked for file 1.
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+
+## 111. Corpus comparison complete — archive file 1 against all 59 source and decision files (2026-12-16)
+
+### 111.1 Target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 1`, SHA `7fa9041fde415aeda01fe9f752eb57185beaa3a1`, 6,744 characters and 27 normalized paragraphs at the minimum 55-character threshold.
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. The full raw text was additionally checked for order and byte-level difference where a full-content candidate appeared.
+
+### 111.2 Source group — completed four batches
+- All 40 current `docs/source/` files were checked.
+- One full-content duplicate modulo a trailing newline was confirmed: archive file 1 and `docs/source/FOUNDATION_AND_AGENT_FACTORY_PART1.md`. Both have 27 normalized paragraphs in identical order; all paragraphs match, with no extras or omissions. Raw content differs only because archive file 1 has one final line-feed character after `اقتراح معماري`, absent from the source file. Their Git blob SHAs therefore differ.
+- The other 39 source files have zero exact normalized paragraph matches.
+
+### 111.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 111.4 Combined result and provenance
+- 59/59 files in the current source + decision groups were compared against archive file 1.
+- Classification: one full-content duplicate modulo a final newline with Foundation Part 1; zero exact paragraph matches with the other 39 source files and all 19 decision files.
+- Preserve both archive and source paths; process their common content once in the eventual consolidated reference while retaining both provenance references. No deletion or movement is authorized.
+- Section 66's comparison with `MASTER_ARCHITECTURE_BLUEPRINT.md` remains distinct: the blueprint does not replace file 1 or contain all its original foundational requirements. File 1 also remains separate from its derivative audit review.
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+
+### 111.5 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. The next archive target must be selected after checking prior exact-SHA and pairwise work; do not repeat the completed 40 + 19 file sweep for file 1.
