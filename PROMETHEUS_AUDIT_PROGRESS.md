@@ -2661,3 +2661,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 96.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 97. Corpus comparison batch — 11.82 against all 40 source files and 19 decision files (2026-12-16)
+
+### 97.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 75` / 11.82, SHA `0d7b2f394d1a46e851aba70255d241464084584e`, 44 normalized paragraphs (minimum 55 characters).
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. This detects exact paragraph reuse only; semantic overlap is not inferred.
+
+### 97.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 97.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 97.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.82; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not semantic equivalence and not the full 82 × 59 global matrix.
+- Existing focused ownership analysis remains recorded in sections 58–59 and 87–88: 11.82 owns configuration items, baselines, dependency maps, environment configuration, drift and configuration rollback. 11.34 owns instruction/configuration content; 11.17 owns agent release bundles; 11.26 owns technical change approval/release; 11.80 owns code/build artifacts; 11.65 owns architecture; 11.35 enforces runtime isolation; 11.38 owns secret values. These linked responsibilities must not be collapsed into a duplicate configuration master.
+- Decision records are concise approval/rationale artifacts and require provenance/status reconciliation rather than conclusions from paragraph overlap alone.
+
+### 97.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
