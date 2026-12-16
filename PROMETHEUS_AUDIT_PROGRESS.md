@@ -3803,3 +3803,85 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 33–37 only; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 38–42, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+## 124. Batch corpus audit — archive files 38–42 (sections 11.47–11.51) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 124.1 Scope, inventory, provenance and method
+- Resumed from section 123. Batch targets: `PROMETHEUS_ARCHIVE/الملف 38` through `PROMETHEUS_ARCHIVE/الملف 42`, corresponding to sections 11.47–11.51.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 38 / 11.47 Customer Relationship, Service Requests, Support & Customer Experience: SHA `d6ea779e1fad49b33714e45a250eeead9843e721`; 71 paragraphs.
+  - File 39 / 11.48 Product & Service Lifecycle Management: SHA `ad9cf7d5a8426ca31e9ff250cb38837dd16039bd`; 62 paragraphs.
+  - File 40 / 11.49 Marketing, Sales, Customer Acquisition & Revenue Growth: SHA `a8c76151fac64febd25107136092287cb0e5fb68`; 69 paragraphs.
+  - File 41 / 11.50 Revenue, Payments, Collections, Subscriptions, Refunds & Commercial Reconciliation: SHA `5c7742f97eb5f24960464083aa80c20911838b5a`; 108 paragraphs.
+  - File 42 / 11.51 Contracts, Commercial Agreements, Customer Rights & Institutional Obligations: SHA `5ae4109275a0cfc46cfa7dd615ceafcf93160ead`; 92 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. Every source and decision file was fetched and compared against each target. Direct source counterparts were checked using normalized substantive paragraphs and Markdown-clean normalization where present. The complete continuity ledger was fetched and compared.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 124.2 Direct source counterparts and missing counterpart
+- **File 38 / 11.47**
+  - Direct source: `docs/source/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_SUPPORT_EXPERIENCE.md`, SHA `b703d3006fe49085f0eae33291958f74868abc1b`.
+  - Full substantive match: 71/71 normalized paragraphs.
+- **File 39 / 11.48**
+  - No direct `SECTION_11_48` source file exists in the current 40-file `docs/source/` inventory. No section 11.48-specific decision record exists in the 19-file `docs/decisions/` inventory either.
+  - The archive file contains 62 normalized substantive paragraphs and remains the only directly located full specification for 11.48 in these audited corpora. This is a source-counterpart/inventory gap, not evidence that the file is invalid, duplicate or should be removed.
+  - No substantive paragraph match was found with any of the 40 source files; the few matches are generic approval-status boilerplate only.
+- **File 40 / 11.49**
+  - Direct source: `docs/source/SECTION_11_49_MARKETING_SALES_CUSTOMER_ACQUISITION_REVENUE_GROWTH.md`, SHA `2db6b00b0c8cd54df0e258aa73bed89a00fbb321`.
+  - Full substantive match: 69/69 normalized paragraphs.
+- **File 41 / 11.50**
+  - Direct source: `docs/source/SECTION_11_50_REVENUE_PAYMENTS_COLLECTIONS_SUBSCRIPTIONS_REFUNDS_RECONCILIATION.md`, SHA `91d30577cf54c7b7f5820acc61d8ad1b4b670f66`.
+  - Full substantive match: 108/108 normalized paragraphs.
+- **File 42 / 11.51**
+  - Direct source: `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md`, SHA `31685e131986fb0a637c5bde1b7d7922c71b9d45`.
+  - Full substantive match: 92/92 normalized paragraphs.
+- Additional matches outside direct counterparts are generic approval-status boilerplate only. These occur in various source sections 11.33–11.35 and 11.45–11.52; they do not represent repeated requirements or system specifications.
+- Across all five targets, the 19 decision records produced zero exact normalized substantive paragraph matches. The continuity ledger produced zero exact normalized substantive paragraph matches for each target.
+- Within archive files 38–42, every pair shares the same generic preliminary-approval status sentence only. The pair 41/42 has two occurrences of that sentence in the normalized paragraphs; this is repeated status wording, not substantive duplication.
+- No exact full-blob archive/source SHA match was found in this batch. Direct source correspondence for files 38, 40, 41 and 42 is full normalized substantive-paragraph correspondence; file 39 has no direct source counterpart.
+
+### 124.3 Semantic reconciliation and authoritative functional boundaries
+- **11.47 / file 38 — customer service, requests and support**
+  - Owns the operational customer-service lifecycle: customer service requests, inquiries, support tickets/cases, complaint handling, request classification/routing, service delivery tracking, handoff, customer communication, acceptance, SLA monitoring, feedback and case outcomes.
+  - Reuse sections 76 and 80: **11.70** owns the broader CRM relationship/account/contact history and commercial relationship lifecycle; **11.47** owns service requests, support, complaints and customer-service delivery. They must share a canonical customer identity and linked service/case events without maintaining contradictory customer masters.
+  - **11.48** owns product/service definitions and lifecycle; **11.49** owns acquisition, marketing and sales opportunities; **11.50** owns payment/collection/refund transactions; **11.51** owns contract terms and obligations. 11.47 consumes these records to serve the customer but must not become a second product catalogue, sales pipeline, payment ledger or contract register.
+  - **Confirmed source defect:** section 3 of file 38 lists “11.47” as one of the other systems and describes it as managing the customer relationship, order, service, support and communication. The file itself is the 11.47 customer-service/request system, so this is a confirmed self-reference. A possible intended target (including 11.70 CRM) cannot be substituted by inference. Preserve the original and retain the defect for a separately approved correction proposal.
+- **11.48 / file 39 — product and service lifecycle**
+  - Owns the product/service master and business lifecycle: opportunity and idea intake, product identity, value proposition, requirements, roadmap, design/development coordination, product quality, pricing/bundles, launch, updates, maintenance, product portfolio, retirement and customer-impact planning.
+  - The direct 11.48 source counterpart is absent from the current source inventory. Reuse sections 38, 39, 48, 50 and 76: **11.44** manages projects that develop products; **11.49** owns market acquisition, campaigns, sales opportunities and conversion; **11.47** owns customer requests/support/service cases; **11.50** handles payment/collection/refunds; **11.51** owns commercial contracts/obligations; **11.52** owns IP assets and usage rights; **11.74** owns external provider/service dependencies.
+  - The 11.48/11.49 boundary is explicit in section 76: 11.48 owns product records, specifications, roadmap and lifecycle; 11.49 consumes approved product data to market/sell and convert customers. Marketing must not become the product specification or lifecycle authority.
+  - A product may require several projects and serve many customers; product_id, project_id, customer_id, campaign_id, contract_id and payment_transaction_id must remain distinct linked records. Do not infer a replacement source or merge the archive specification into 11.49 merely because 11.48's source file is missing.
+- **11.49 / file 40 — marketing, sales and customer acquisition**
+  - Owns market/customer acquisition and commercial pipeline execution: market segmentation, campaigns, marketing content coordination, lead generation/qualification, sales opportunities, proposals, sales stages, conversion, acquisition cost, campaign performance and customer-growth activities.
+  - Reuse sections 38, 46 and 76: **11.48** owns product/service identity, roadmap and approved value/features; **11.47** owns service requests and support; **11.58** owns strategic partnerships/alliances; **11.59** owns international market-entry readiness/localization; **11.63** owns competitive intelligence; **11.50** owns payment transactions; **11.51** owns contracts and binding obligations.
+  - Marketing may recommend prices, campaigns and sales strategies, but it cannot independently change approved prices, create contractual commitments, charge customers, issue refunds or bypass privacy/marketing-consent restrictions. Campaigns and sales opportunities should reference product, customer, consent, contract and payment records rather than recreate them.
+- **11.50 / file 41 — commercial revenue and payment transactions**
+  - Owns the commercial payment lifecycle: invoice/payment request, payment-provider integration, payment status verification, collection, subscriptions/recurring billing, refunds, chargebacks/disputes, settlement and transaction reconciliation. It explicitly distinguishes a sale, invoice, payment authorization, money received, settlement and accounting revenue recognition.
+  - Reuse sections 37, 47 and 82: **11.42** owns official accounting, financial position, budgets, expense/revenue recognition and cash-flow records; **11.50** owns customer-side commercial payment transactions and settlement. 11.50 explicitly says it does not replace 11.42 accounting or 11.43 procurement. Section 82 nevertheless found some overlap because 11.42 also describes payment-provider/refund functions; the exact execution split and canonical invoice master remain open.
+  - **11.43** owns procurement and supplier payments/purchase records; **11.47** confirms service delivery/acceptance; **11.48** owns the product/service definition; **11.49** owns sales opportunities; **11.51** owns contract terms and payment obligations. A successful provider authorization or customer screenshot is not proof of final receipt/settlement or accounting recognition.
+- **11.51 / file 42 — contracts, agreements and obligations**
+  - Owns the canonical contract/relationship record: parties, terms, negotiation, legal/commercial review, approvals, signatures, effective dates, obligations, service levels, amendments, renewal, termination, disputes, claims and continuing obligations.
+  - Reuse sections 37, 50, 76 and 83: **11.41** owns legal/regulatory applicability, compliance interpretation and legal-review gates; **11.51** owns the individual contract master and lifecycle. Section 83 confirms a substantive contract-master/lifecycle responsibility collision between 11.41 and 11.51 despite zero verbatim paragraph matches. The recommended separation remains: 11.41 owns the compliance obligation register and legal interpretation; 11.51 owns the canonical contract record, versions, parties, terms, signatures, amendments and contract-specific disputes. This remains an audit recommendation, not an approved source change.
+  - **11.75** owns official document/record identity, custody, retention and legal hold; **11.24** owns evidence validity/provenance; **11.43** owns supplier/procurement records; **11.50** owns payment transactions; **11.48** owns product/service records; **11.47** owns customer service cases; **11.52** owns IP assets/licensing rights. A contract may link to these objects but must not duplicate their authoritative registers.
+  - Keep contract_id, document_id/document_version_id, customer_id, supplier_id, product_id, payment_transaction_id, ip_asset_id and legal_obligation_id distinct and linked. These are candidate interface identifiers, not an approved schema.
+
+### 124.4 Earlier audit work reused; no repeated investigations
+- File 38: reuse sections 76 and 80 for 11.47 versus 11.70 CRM and the confirmed 11.47 self-reference; preserve the original wording and do not infer a replacement section number.
+- File 39: reuse sections 38, 39, 48, 50 and 76 for product lifecycle boundaries against market entry, AI governance, UX, IP/licensing, marketing and service delivery.
+- File 40: reuse sections 38, 46 and 76 for marketing/sales versus product, customer service, competitive intelligence, partnerships and market entry.
+- File 41: reuse sections 37, 47 and 82 for payment/settlement versus procurement, accounting, resources, partnerships and external providers.
+- File 42: reuse sections 37, 50 and 83 for contract ownership versus procurement, payments, IP/licensing, legal compliance, records and evidence.
+- Previously completed archive-file pairwise and semantic investigations were referenced rather than rerun. Additional cross-source paragraph matches were inspected and classified as approval-status boilerplate only.
+
+### 124.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 38, 40, 41 and 42 fully match their direct source counterparts after paragraph normalization (71/71, 69/69, 108/108 and 92/92 respectively).
+  - File 39 / 11.48 has no direct source counterpart in the current 40-file source inventory; no substantive paragraph match was found with any source file.
+  - All 19 decision records and the continuity ledger have zero exact normalized substantive paragraph matches with each target.
+  - Additional source and within-batch matches are limited to generic approval-status boilerplate; no substantive exact-text overlap exists among archive files 38–42.
+  - Semantic findings include the confirmed 11.47 self-reference, the missing direct source counterpart for 11.48, the 11.47/11.70 customer-service vs CRM boundary, the 11.48/11.49 product vs sales boundary, the 11.42/11.50 accounting vs payment boundary, and the confirmed 11.41/11.51 contract-master collision.
+- Files 38–42 retain their source wording of preliminary design approval under the general design-approval basis. This is design-level approval wording only; it does not prove implementation or authorize changes.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 38–42 only; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 43–47, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
