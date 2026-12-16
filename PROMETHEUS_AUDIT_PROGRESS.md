@@ -3713,3 +3713,93 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - **Open:** complete fresh cross-corpus comparison of these five targets against all remaining source and decision records; deeper semantic collision review where prior sections identify related domains; global 82/40/19 index remains open.
 - **Next archive batch:** files 38–42, after re-reading the current progress register and reusing completed findings.
 - **Audit status:** IN PROGRESS. No programming or implementation authorized.
+
+
+## 123. Batch corpus audit — archive files 33–37 (sections 11.42–11.46) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 123.1 Scope, inventory, provenance and method
+- Resumed from section 122. Batch targets: `PROMETHEUS_ARCHIVE/الملف 33` through `PROMETHEUS_ARCHIVE/الملف 37`, corresponding to sections 11.42–11.46.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 33 / 11.42 Financial Governance, Accounting, Revenue, Expenses & Cash Flow: SHA `eb4914202738bd98c4e1aef0e9db1ec6db38d1ee`; 147 paragraphs.
+  - File 34 / 11.43 Procurement, Vendor, Asset, Inventory & Resource Lifecycle: SHA `dfe9cec5e12ebcb96a58a9def36489ed3206dba9`; 122 paragraphs.
+  - File 35 / 11.44 Project, Portfolio, Program, Prioritization, Dependency & Strategic Scheduling: SHA `ebe90c356fce2893a17f1d64c19ce58170896595`; 166 paragraphs.
+  - File 36 / 11.45 Enterprise Knowledge, Lessons Learned, Project & Decision Intelligence: SHA `23162b1e63369c38b252142247111b014058b41a`; 76 paragraphs.
+  - File 37 / 11.46 Enterprise Operations, SOP & Workflow Management: SHA `53b10bfc0f84af1a27da75a73dd5ce261fd09f11`; 63 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. Every source and decision file was fetched and compared against each target. Direct source counterparts were checked using normalized substantive paragraphs and Markdown-clean normalization. The complete continuity ledger was fetched and compared.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 123.2 Direct source counterparts and exact-text results
+- **File 33 / 11.42**
+  - Direct source: `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`, SHA `976f55d26cfa31aa8280b04ce968b9f2cf40452f`.
+  - Full substantive match: 147/147 normalized paragraphs.
+- **File 34 / 11.43**
+  - Direct source: `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md`, SHA `680b0694bb05f1f262ffd3ab341ad809c199229a`.
+  - Full substantive match: 122/122 normalized paragraphs.
+- **File 35 / 11.44**
+  - Direct source: `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md`, SHA `6d86e44bcfec9d8cc23053ff6abf0f8456686895`.
+  - Full substantive match: 166/166 normalized paragraphs.
+- **File 36 / 11.45**
+  - Direct source: `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md`, SHA `23162b1e63369c38b252142247111b014058b41a`.
+  - Exact full-blob SHA match with the archive file; 76/76 substantive paragraphs.
+- **File 37 / 11.46**
+  - Direct source: `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`, SHA `53b10bfc0f84af1a27da75a73dd5ce261fd09f11`.
+  - Exact full-blob SHA match with the archive file; 63/63 substantive paragraphs. The source filename is section-numbered, while the file's body/title is unnumbered; retain both provenance paths.
+- Additional matches outside the direct counterparts are administrative approval-status boilerplate only:
+  - File 33 shares the reviewable/preliminary-approval sentence with sections 11.36, 11.37, 11.38, 11.39, 11.41, 11.43 and 11.44.
+  - File 34 shares that sentence with sections 11.36, 11.37, 11.38, 11.39, 11.41, 11.42 and 11.44.
+  - File 35 shares that sentence with sections 11.36, 11.37, 11.38, 11.39, 11.41, 11.42 and 11.43.
+  - File 36 shares the shorter generic preliminary-approval sentence with sections 11.46, 11.47, 11.49, 11.50, 11.51 and 11.52.
+  - File 37 shares the same shorter status sentence with sections 11.45, 11.47, 11.49, 11.50, 11.51 and 11.52.
+  - These were inspected and contain no repeated substantive requirement paragraphs.
+- Across all five targets, the 19 decision records produced zero exact normalized substantive paragraph matches. The continuity ledger produced zero exact normalized substantive paragraph matches for each target.
+- Within archive files 33–37, files 33/34, 33/35 and 34/35 share one generic reviewable/preliminary-approval status sentence only; files 36/37 share one generic preliminary-approval sentence only. No substantive requirements paragraph is shared between any two targets.
+- The full-blob matches for files 36 and 37 are previously recorded in section 17.1 among the only four exact archive/source blob pairs found in the combined directories. Both paths remain preserved; no file is to be deleted, moved or processed as if one provenance path did not exist.
+
+### 123.3 Semantic reconciliation and authoritative functional boundaries
+- **11.42 / file 33 — financial governance and accounting**
+  - Owns the authoritative financial record: accounting entries, chart of accounts, revenue recognition, expenses, liabilities, cash flow, financial budgets/approvals, invoices and financial reconciliation, payment evidence, financial risk and reporting.
+  - Reuse sections 47, 64, 74.3 and 82: **11.22** measures resource consumption and applies operational quotas; **11.42** owns financial budget/approval/accounting; **11.43** owns procurement and supplier/asset lifecycle; **11.44** owns project-level budgets and portfolio allocation; **11.50** owns commercial payment-provider transaction lifecycle; **11.74** owns technical external-service/provider terms and limits; **11.81** owns production service capacity/reliability.
+  - Section 82 confirms a budget-role overlap between 11.22 and 11.42: 11.42 is the authoritative financial budget/approval record, while 11.22 converts authorized ceilings into operational resource quotas and measures usage. A resource quota is not spending authority.
+  - Section 82 also confirms overlapping payment/invoice procedures between 11.42 and 11.50. 11.50 states it does not replace central accounting, but 11.42 still describes operational payment-provider and refund functions in some subsections. Preserve the separation of commercial/provider transaction execution and settlement (11.50) from official accounting recognition, journal entries and financial reconciliation (11.42); the precise execution split, canonical invoice master and shared payment/revenue state dictionary remain unresolved.
+  - 11.43 records the purchase/supplier/asset/subscription; 11.42 records the financial commitment, liability, payment and accounting effect; 11.44 records the project budget and outcome. Link these records rather than creating duplicate financial, procurement or project ledgers.
+- **11.43 / file 34 — procurement, vendors, assets and resources**
+  - Owns the commercial/procurement lifecycle: need and sourcing, supplier discovery/evaluation/approval, purchase requests/orders, receipt/acceptance, asset and inventory registration, licences/subscriptions, renewal/cancellation, maintenance, supplier performance, exit and disposal.
+  - Reuse sections 36, 64, 74.3 and 82: **11.74** owns each external service as a technical/operational dependency (API versions, limits, availability, outages, alternatives and exit); **11.43** owns the supplier relationship, purchase, licence/subscription and commercial renewal/cancellation. A supplier may provide multiple services; link supplier_id and external_service_id instead of duplicating either master.
+  - **11.22** measures operational resource consumption; **11.42** records financial authorization/accounting; **11.44** manages project-level resource and budget plans; **11.72** (file 65) manages institutional digital asset/account/platform records; **11.51** owns contract records/obligations. A purchased licence, an external service dependency, a digital account, a contract and an operational quota are not interchangeable records.
+  - Section 82 confirms unresolved supplier/service identifiers, invoice ownership, renewal/exit interfaces and the event contract linking usage to accounting expense. 11.43 must not silently take over provider technical dependency management, financial accounting or project resource authority.
+- **11.44 / file 35 — projects, portfolios and strategic scheduling**
+  - Owns project/program/portfolio records and lifecycle: intake, feasibility, prioritization, charter, scope, phases, schedule, dependencies, resources, budget, risk, deliverables, gates, changes, closure, outcome and post-project review.
+  - Reuse sections 52, 53 and 74.2–74.3: **MAOS stage 8** plans/delegates multi-agent tasks and coordinates teams; **11.23** owns the binding task commitment and acceptance criteria; **11.46** owns SOP/workflow definitions and process transitions; **PEWE stage 9** executes approved workflow steps and actions. 11.44 owns project scope, portfolio priorities, project dependencies and project-level resources; it is not a second task-contract, team-orchestration or execution engine.
+  - **11.14** allocates agents/teams to workload; **11.22** measures operational consumption and quotas; **11.42** owns financial budgets/accounting; **11.43** procures resources and manages suppliers/assets; **11.45** retains validated lessons/knowledge. These systems supply or consume project information without replacing the project master.
+  - The file's project review and lesson handoff must feed 11.45/PUMS through validated knowledge references; project completion or a file handoff alone does not establish accepted deliverables or verified outcomes.
+- **11.45 / file 36 — enterprise knowledge and lessons learned**
+  - Owns validated institutional knowledge and lessons derived from projects, tasks, experiments, decisions, operations, incidents and customer outcomes; manages classification, review/approval, reliability, contradictions, ageing, version/history, transfer and reuse.
+  - Reuse sections 34, 49 and 74.4: **KRIS stage 10** performs research, source discovery, credibility assessment, evidence/claim analysis and synthesis; **11.31** owns source reliability/provenance; **11.24** owns claim-level evidence and verification; **PUMS** owns durable memory/knowledge storage, indexing, retrieval and lifecycle in the existing PROMETHEUS_CORE database; **11.75** owns official documents/records; **11.77** owns formal institutional decision records; **11.32** assembles task-scoped context.
+  - 11.45 curates and validates reusable institutional knowledge; it must not become a second permanent memory/database, source catalogue, evidence registry, document repository or decision register. PUMS stores/retrieves approved knowledge but does not independently certify the truth of every claim. Link knowledge_item_id to its source, evidence, document, project and decision references.
+- **11.46 / file 37 — enterprise operations, SOPs and workflows**
+  - Owns repeatable process definitions and workflow coordination: SOPs, workflow templates, steps, transition conditions, role/responsibility assignments, dependencies, approvals, exceptions, escalation, pause/resume, process monitoring, operational metrics and controlled improvement.
+  - Reuse sections 52, 53 and 74.2: **11.46** defines how an approved process flows and when it may transition; **PEWE stage 9** owns general execution orchestration/runtime (scheduler, action gateway, checkpoints, retries, compensation, approvals, execution state and result verification); **MAOS stage 8** plans/delegates multi-agent work; **11.23** defines task commitments and acceptance; **11.44** owns project scope and dependencies. A workflow definition is not the execution runtime, project record or task contract.
+  - **11.19** supplies permission decisions; **11.25** supplies policy precedence; **11.30** governs tool approval; **11.35** enforces runtime isolation; **11.27** supplies observability; **11.28** performs specialized diagnosis/remediation; **11.45** supplies validated lessons. 11.46 coordinates process transitions but must not duplicate those specialist authorities.
+  - Section 58.1's earlier missing general execution-engine ownership was subsequently design-addressed by PEWE stage 9 in the continuity ledger; implementation remains unverified. Keep that distinction: PEWE is the approved design owner of general execution orchestration, while 11.46 owns process/SOP/workflow definitions and transitions.
+
+### 123.4 Earlier audit work reused; no repeated investigations
+- File 33: reuse sections 47, 64, 74.3 and 82 for finance versus resource quotas, procurement, projects, commercial payments and external providers. Section 82 directly revalidated full source texts and the continuity ledger for 11.22, 11.42, 11.50, 11.43 and 11.74.
+- File 34: reuse sections 36, 64, 74.3 and 82 for procurement/assets versus identity, permissions, secrets, resource economics, finance and external-service dependency.
+- File 35: reuse sections 52, 53 and 74.2–74.3 for project portfolio boundaries against institutional knowledge, operations/workflows, technical change, task contracts, MAOS and PEWE.
+- File 36: reuse sections 17.1, 34, 49 and 74.4 for exact archive/source SHA provenance, institutional knowledge versus succession/knowledge transfer, published content, KRIS, PUMS, evidence and documents.
+- File 37: reuse sections 17.1, 52, 53 and 74.2 for exact archive/source SHA provenance, operations/workflows versus projects, task contracts, MAOS and PEWE.
+- Previously completed archive-file pairwise and semantic investigations were referenced rather than rerun. Additional cross-source paragraph matches were inspected and classified as approval-status boilerplate only.
+
+### 123.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 33–37 each fully match their direct source counterpart after paragraph normalization (147/147, 122/122, 166/166, 76/76 and 63/63 respectively).
+  - Files 36 and 37 are exact full-blob SHA matches with their direct source files; retain both paths and process the unique blob once while preserving provenance.
+  - Additional cross-source matches outside direct counterparts are generic approval-status boilerplate only.
+  - All 19 decision records and the continuity ledger have zero exact normalized substantive paragraph matches with each target.
+  - Within-batch archive overlaps are status-only between files 33/34, 33/35, 34/35 and 36/37; no substantive requirements duplication was found.
+  - Semantic reconciliation confirms finance/resource/payment interface overlaps, supplier-versus-service ownership, and distinct project/knowledge/workflow/execution authorities. Previously identified unresolved interface contracts remain open and are not treated as approved changes.
+- Files 33–37 retain their source wording of preliminary design approval under the general design-approval basis, with explicit qualification that the designs remain reviewable/refinable in the comprehensive architecture review. This is design-level approval wording only; it does not prove implementation or authorize changes.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 33–37 only; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 38–42, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
