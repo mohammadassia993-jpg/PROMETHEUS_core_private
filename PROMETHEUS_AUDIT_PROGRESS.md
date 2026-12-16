@@ -1499,7 +1499,7 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
   - `main:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters.
   - `recovery/restore-original-78-files:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`, 152,906 characters.
 - Complete file contents are not byte-identical.
-- The canonical comparison already recorded in section 12.3 is retained: all 257 normalized paragraphs counted in the recovery ledger occur in the main ledger; the main ledger has 21 additional unique normalized paragraphs; zero recovery-only paragraphs. A separate set-based spot check in this session independently confirmed the subset direction and the same 21 main-only additions; its distinct-set count is not substituted for the register's canonical paragraph-count method.
+- Use the later same-method recomputation in section 17.3 as canonical: main ledger 329 normalized paragraphs; recovery ledger 305; all 305 recovery paragraphs occur in main; 21 main-only paragraphs; zero recovery-only paragraphs. The earlier 257 count in section 12.3 came from a different segmentation procedure and must not be mixed with the section 17.3 count.
 - The 21 main-only paragraphs form three additional approval blocks dated December 13, 2026:
   1. Output text 1 — model/task distribution, agent-team design criteria, and UI reference library.
   2. Output text 2 — PROMETHEUS Skills & Extensions System (PSES).
