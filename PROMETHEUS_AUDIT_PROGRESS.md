@@ -2390,3 +2390,32 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - Confirmed: release authorization, agent-bundle versioning, architecture, runtime isolation and secret custody are separate authorities that 11.80 must integrate with rather than absorb.
 - Still open: direct 11.36 comparison, corpus-wide semantic comparison, canonical data contracts and traceability to continuity/decision records.
 - No archive source, source/decision file, continuity-ledger file or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 88. Work log — direct 11.80 ↔ 11.36 software supply-chain interface check (2026-12-16)
+
+### 88.1 Sources and provenance
+- 11.80 source: `PROMETHEUS_ARCHIVE/الملف 73`, SHA `41a1d541a972d98dc8416129e8ec99b0636d4ccb`.
+- 11.36 source: `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md`, SHA `ea8ee4496884a8a44260a66ef49d2c7aba3d8dcb`, 6,580 characters, 19 numbered subsections.
+- 11.36 decision: `docs/decisions/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`, SHA `f2b9ac7668f738ab095dfc28e949e573a46231f5`.
+
+### 88.2 Exact-text comparison
+- Compared the 44 normalized paragraphs of 11.80 (minimum 55 characters) with the 32 normalized paragraphs of 11.36: zero exact normalized paragraph matches.
+- Compared the same 11.80 paragraphs with the two-paragraph decision record: zero exact normalized paragraph matches. The decision record is a concise approval/rationale summary, not a second detailed specification.
+
+### 88.3 Functional boundary
+- **11.36** owns the trust and security of software components entering the system: component provenance, integrity/hash verification, vulnerability and nested-dependency analysis, SBOM, licenses, risk-based component approval, controlled updates, supply-chain attack defense, trusted component storage, build-chain integrity, compromised-component response and bounded exceptions.
+- **11.80** owns the engineering lifecycle and software asset/code lifecycle: repository/source code, engineering standards, requirements, review, testing, defects, technical debt, refactoring, APIs, internal components, build artifacts, software versions, compatibility, release coordination, rollback and technical documentation.
+- The systems are complementary: 11.80 must consume 11.36's component approval, provenance and vulnerability evidence before building/releasing; 11.36 must be able to trace approved components into the software artifacts and products tracked by 11.80. Neither should create a competing master record for the other's domain.
+- Candidate linked references for later contract design: component_id, dependency_id, sbom_id, provenance_record_id, vulnerability_finding_id, license_id, build_id, software_artifact_id and software_version_id. These are candidates, not approved schemas.
+
+### 88.4 Approval and unresolved contracts
+- 11.36 is marked **Approved in principle** in its decision record; the approval is architectural/design scope only and explicitly does not authorize implementation, deployment, spending or operational changes.
+- 11.80 remains a proposal for preliminary approval according to its archive source.
+- Open interface details: whether component approval is checked at dependency selection, build, release and runtime; how newly disclosed vulnerabilities invalidate an existing approval; how exceptions expire and are revoked; and how an SBOM/provenance record is bound to the exact build and deployed artifact.
+- The 11.36 integration list uses functional system labels rather than section numbers, so reciprocal 11.80/11.36 references are not explicit by number. This is a documentation/interface clarification, not evidence that the two capabilities are absent.
+
+### 88.5 Result and preservation
+- Confirmed: 11.80 and 11.36 have distinct engineering-lifecycle and supply-chain-trust ownership, with zero exact paragraph duplication in the tested comparison.
+- Confirmed: 11.36's preliminary design approval does not grant implementation permission.
+- No source, decision, archive, continuity or code file was changed. Only this progress register was extended. Audit remains IN PROGRESS.
