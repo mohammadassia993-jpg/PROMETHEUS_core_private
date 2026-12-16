@@ -2521,3 +2521,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 91.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 92. Corpus comparison batch — 11.80 against all 40 source files and 19 decision files (2026-12-16)
+
+### 92.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 73` / 11.80, SHA `41a1d541a972d98dc8416129e8ec99b0636d4ccb`, 44 normalized paragraphs (minimum 55 characters).
+- Exact comparison used normalized paragraphs: remove carriage returns, split on blank lines, collapse whitespace and trim. Full-file SHA was compared separately only where explicitly reported.
+
+### 92.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches. Section 11.36 was also checked in the focused comparison recorded in section 88; this run independently returned zero exact paragraph matches.
+
+### 92.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 92.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.80; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not a semantic equivalence result and not the full 82 × 59 global matrix.
+- Previously recorded functional overlap and ownership boundaries remain relevant: 11.80 software engineering/code lifecycle; 11.36 component/supply-chain trust; 11.26 technical change/release approval; 11.17 agent bundle/version compatibility; 11.65 architecture; 11.35 runtime containment; 11.38 secret custody. Zero paragraph matches do not remove these integration requirements.
+- Decision records summarize approval and rationale; their relationship to the archive source must be reconciled by provenance/status, not inferred from exact paragraph counts.
+
+### 92.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
