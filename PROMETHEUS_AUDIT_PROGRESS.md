@@ -3652,3 +3652,64 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ## 122. Batch corpus audit — archive files 28–32 (sections 11.37–11.41) against all source files, decisions and continuity ledger (2026-12-16)
 
 #
+
+---
+
+## 123. Audit batch — Archive files 33–37 (Sections 11.42–11.46)
+
+**Date:** 2026-12-16  
+**Branch:** `main`  
+**Status:** Direct source/decision reconciliation completed; additional cross-corpus checks remain open and must reuse earlier pairwise work.
+
+### 123.1 Verified archive/source/decision identities
+
+| Archive file | Section | Archive SHA | Direct source SHA | Decision record |
+|---|---|---|---|---|
+| 33 | 11.42 Financial governance/accounting | `eb4914202738bd98c4e1aef0e9db1ec6db38d1ee` | `976f55d26cfa31aa8280b04ce968b9f2cf40452f` | 11.42 present |
+| 34 | 11.43 Procurement/vendors/assets/inventory | `dfe9cec5e12ebcb96a58a9def36489ed3206dba9` | `680b0694bb05f1f262ffd3ab341ad809c199229a` | 11.43 present |
+| 35 | 11.44 Projects/portfolio/programs/priorities | `ebe90c356fce2893a17f1d64c19ce58170896595` | `6d86e44bcfec9d8cc23053ff6abf0f8456686895` | 11.44 present |
+| 36 | 11.45 Enterprise knowledge/lessons/project & decision intelligence | `23162b1e63369c38b252142247111b014058b41a` | `23162b1e63369c38b252142247111b014058b41a` | 11.45 present |
+| 37 | 11.46 Enterprise operations/SOP/workflow management | `53b10bfc0f84af1a27da75a73dd5ce261fd09f11` | `53b10bfc0f84af1a27da75a73dd5ce261fd09f11` | 11.46 present |
+
+Direct source paths:
+- `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`
+- `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md`
+- `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md`
+- `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md`
+- `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`
+
+### 123.2 Direct content comparison
+
+After normalizing Markdown headings, bold markers and whitespace, with a minimum substantive paragraph length of 55 characters:
+- File 33 / 11.42: 147/147 archive paragraphs match its direct source.
+- File 34 / 11.43: 122/122 match.
+- File 35 / 11.44: 166/166 match.
+- File 36 / 11.45: 76/76 match; archive and source blob SHAs are identical, establishing byte-identical content.
+- File 37 / 11.46: 63/63 match; archive and source blob SHAs are identical, establishing byte-identical content.
+- All five corresponding decision records were found. They are concise decision/status summaries rather than duplicate full specifications; their approval scope and constraints must be retained separately.
+- Exact normalized paragraph matches against the continuity ledger: zero for each of files 33–37.
+- Within this batch, exact shared paragraphs are limited to generic approval-status boilerplate: files 33/34/35 share the reviewable preliminary-approval sentence; files 36/37 share their shorter preliminary-approval sentence. No substantive requirement paragraph is duplicated between the five archive files.
+
+### 123.3 Semantic boundaries reused from earlier completed work
+
+Do not repeat prior pairwise investigations; reuse the following recorded findings:
+- **11.42 / file 33 — financial governance:** owns accounting/financial records, financial controls, revenue/expense accounting, budgets, cash flow, reconciliation and financial evidence. Earlier section 47.2 distinguishes it from **11.50 / file 41**, which owns payment and commercial settlement transactions, and **11.22 / file 13**, which governs resource consumption/cost budgets and allocation. Shared financial indicators do not justify duplicating transaction or accounting masters.
+- **11.43 / file 34 — procurement/resources:** owns needs assessment, purchasing, supplier lifecycle, physical/digital assets, inventory, licences/subscriptions, resource acquisition and retirement. Earlier section 64.2 distinguishes it from **11.14** agent/team allocation, **11.22** resource economics, **11.44** project resource/budget planning, **11.66** enterprise performance and **11.81** production capacity/reliability.
+- **11.44 / file 35 — projects/portfolio:** owns project/program/portfolio records, objectives, scope, phases, schedules, tasks, dependencies, budgets, resources, risks, deliverables and outcomes. Earlier section 52.2 distinguishes it from **11.45** knowledge extraction/reuse, **11.46** repeatable SOP/workflow orchestration and **11.26** technical change/release governance.
+- **11.45 / file 36 — enterprise knowledge:** owns validated institutional lessons, experience, patterns and reusable knowledge extracted from projects, operations, experiments and decisions. It must not replace the original project/decision records (11.44), evidence verification (11.24), source governance (11.31), task context assembly (11.32) or the durable memory/knowledge storage and retrieval authority. Its output is reviewed knowledge linked to original records, not a second transaction/project ledger.
+- **11.46 / file 37 — enterprise operations/workflows:** owns repeatable SOPs, workflow definitions, steps, dependencies, approvals, exception handling, pause/resume, process monitoring and workflow templates. It orchestrates approved process steps but does not replace PEWE's general execution responsibility, 11.44's project/task master records, 11.26's controlled technical change/release approvals, or specialist systems that own financial, legal, security and customer records.
+- Earlier pairwise sections 47, 52 and 64 were reused. Those sections report no substantive verbatim duplication in their tested pairs; this is not a claim that every one of the 40 source files and 19 decisions has now been re-fetched for this batch.
+
+### 123.4 Decision state and classification
+
+- Files 33–37 state preliminary design approval under the general design-approval rule. Their matching decision records clarify that this is design-level approval only and does not authorize implementation, deployment, spending, purchases, transfers, subscriptions, contracts or operational changes.
+- Files 36 and 37 have byte-identical archive/source copies; retain both provenance paths until final approved consolidation. Do not remove either now.
+- No substantive intra-batch duplication was found. Related financial, resource, project, knowledge and workflow domains are complementary and must retain distinct record ownership.
+- No file in this batch was modified, deleted, merged or promoted to implementation-ready status.
+
+### 123.5 Remaining cross-corpus work and checkpoint
+
+- **Completed:** files 33–37 fetched; direct source files and decision records verified; full normalized paragraph correspondence measured; archive/source SHA equality checked; continuity exact-paragraph comparison performed; earlier semantic pairwise findings reused.
+- **Open:** complete fresh cross-corpus comparison of these five targets against all remaining source and decision records; deeper semantic collision review where prior sections identify related domains; global 82/40/19 index remains open.
+- **Next archive batch:** files 38–42, after re-reading the current progress register and reusing completed findings.
+- **Audit status:** IN PROGRESS. No programming or implementation authorized.
