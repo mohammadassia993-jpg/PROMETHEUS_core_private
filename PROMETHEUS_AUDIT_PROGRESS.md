@@ -2753,3 +2753,36 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 99.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 77.
+
+
+
+## 100. Corpus comparison batch — archive file 78 against all 40 source files and 19 decision files (2026-12-16)
+
+### 100.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 78`, SHA `088ec4e04260a85060f75373b2ccc389f175e3ef`, 75 normalized paragraphs at the minimum 55-character threshold.
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim; count exact normalized paragraph matches. This detects exact paragraph reuse only and does not establish semantic equivalence or absence of functional overlap.
+- The target is described as an approved strategic direction within the project's architectural vision. This does not mean every detailed capability is implemented or approved for autonomous production use.
+
+### 100.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 100.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 100.4 Combined result, semantic boundaries and limits
+- 59/59 files in the current source + decision groups were compared against archive file 78; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+- Existing semantic analysis remains recorded in sections 62 and 78: file 78 defines the broader advanced-intelligence ecosystem, specialist capabilities, multi-model/agent/tool coordination and controlled autonomous evolution under central governance. File 76 concerns external tool/skill intelligence and the proposed internal capability factory; file 77 concerns prompt/request lifecycle and routing. Their interfaces must be defined without collapsing the separate responsibilities into one undifferentiated engine.
+- File 81's 16-specialization taxonomy remains a separate draft and must not be treated as the final approved team structure. Strategic approval of file 78 does not approve every capability, autonomous action, production permission or implementation detail.
+- Existing linkage analysis identifies a need to connect the strategic vision to stages 5–11 while preserving the distinction between strategic approval and subsystem implementation.
+- Decision files are concise approval-in-principle records. Their approval scope and provenance require separate reconciliation; exact paragraph non-matches do not establish that they are unrelated to file 78.
+
+### 100.5 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 78.
