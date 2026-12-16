@@ -3731,3 +3731,67 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 28–32 only; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 33–37, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+---
+
+## 122. Audit batch — Archive files 28–32 (Sections 11.37–11.41)
+
+**Checkpoint date:** 2026-12-16  
+**Branch:** `main`  
+**Status:** Batch examination and direct-source reconciliation completed; broader semantic cross-corpus reconciliation remains open.  
+**Scope:** Archive files 28–32, their correctly identified source counterparts where present, corresponding decision records where present, and the continuity ledger. No source files were changed.
+
+### 122.1 Inventory and verified identities
+
+| Archive file | Actual section | Archive blob SHA | Correct source counterpart | Source blob SHA | Decision record |
+|---|---|---|---|---|---|
+| 28 | 11.37 API & integration security | `1b4fbafc2e05648ae28d63e532a2f766ced2e992` | `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md` | `0d8f95af0eea79cb16afaaee956c5148f96f239e` | Present: 11.37 |
+| 29 | 11.38 Secrets, credentials & cryptographic keys | `0ffe393073a0f0f261a13b09e6830e68b0d5cbf3` | `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md` | `85232e8624bfc4984775c783ce3bea87d5fdba3f` | Present: 11.38 |
+| 30 | 11.39 Data classification, protection, DLP & lifecycle | `b6218b3908543eacd159639abccb1de608933e5b` | `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md` | `1cea1074184f8ca4cbb04da0de43d6f92f92d078` | Present: 11.39 |
+| 31 | 11.40 Privacy, consent & data-subject rights | `7a571f8171330420180e7790ba1e9c1c3de4da3e` | **No matching 11.40 source file found in the verified `docs/source/` tree** | — | **No matching 11.40 decision record found in the verified `docs/decisions/` tree** |
+| 32 | 11.41 Legal, regulatory, contractual & compliance governance | `ad754fcd52fdfa4f1a317bacad7392e516ed0a83` | `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md` | `b8e46604e84c0380d6bdf22dbb4bdaad23c78c66` | Present: 11.41 |
+
+**Correction to initial batch mapping:** the archive numbering does not advance one-to-one with the source section numbers. File 31 is section 11.40 (privacy), not 11.41; file 32 is section 11.41 (legal/compliance), not 11.42. The first-pass positional comparison against source 11.41/11.42 was therefore discarded and replaced by the verified section-identity mapping above. No conclusions from that incorrect pairing are retained.
+
+### 122.2 Direct content comparison
+
+- File 28 / 11.37: all 44/44 normalized substantive paragraphs correspond exactly to its 11.37 source file. Archive and source blob SHAs differ; this is content correspondence after normalization, not byte-identical files.
+- File 29 / 11.38: all 87/87 normalized substantive paragraphs correspond exactly to its 11.38 source file. Blob SHAs differ.
+- File 30 / 11.39: all 103/103 normalized substantive paragraphs correspond exactly to its 11.39 source file. Blob SHAs differ.
+- File 31 / 11.40: 135 normalized substantive paragraphs in the archive file. No matching 11.40 source or 11.40 decision record exists in the verified current repository tree. Exact paragraph comparison against 11.39, 11.41 and the continuity ledger found no substantive paragraph duplication; the only match against 11.39 was the generic approval-status sentence. The 11.40 source absence is a material provenance gap and must remain OPEN; do not infer that the archive item is itself approved by the missing decision record.
+- File 32 / 11.41: 120/121 paragraphs match the 11.41 source under the initial paragraph normalizer. The sole mismatch is the source's Markdown heading prefix (`# `) on the opening title; after stripping that formatting marker, the opening paragraph also corresponds. Thus 121/121 substantive paragraphs correspond after Markdown-heading normalization. Archive and source blob SHAs differ.
+- Decision records for 11.37, 11.38, 11.39 and 11.41 are concise decision summaries, not duplicate full specification texts. Their decision metadata and scope must be retained separately; zero exact full-paragraph matches is not evidence that the decision records are unrelated.
+- The 11.40 privacy section has no corresponding decision record in the current `docs/decisions/` inventory. This is a missing-record finding, not proof that no approval was ever discussed elsewhere.
+
+### 122.3 Cross-batch exact overlap and semantic boundaries
+
+- Within archive files 28–32, exact shared paragraphs are limited to the same generic preliminary-approval/status statement across the five files. No substantive requirements paragraph was found duplicated between these five archive files.
+- File 28 / 11.37 owns interface and integration-channel governance: endpoint/interface inventory, connection identity, request/response validation, replay protection, rate limits, webhook verification, outbound connection controls, integration failure handling and incident response. It integrates with, but does not replace, agent identity (11.33), permission governance (11.19), tool governance (11.30), secrets (11.38), data protection (11.39), observability (11.27) or continuity (11.21).
+- File 29 / 11.38 owns secret, credential, certificate and cryptographic-key lifecycle and protected access. It is not a second agent identity authority, permission system, data-classification system or API registry. Identity verification, authorization, secret storage and data classification remain distinct responsibilities.
+- File 30 / 11.39 owns classification and protection of data across its lifecycle, including minimization, access, DLP, isolation, retention, archival, deletion, backups, derived data and logging. It must coordinate with privacy rights/consent (11.40), legal obligations (11.41), task-scoped context (11.32), memory/knowledge and secrets, without absorbing those owners' responsibilities.
+- File 31 / 11.40 owns privacy governance, consent, transparency, data-subject rights, privacy requests, privacy impact assessment and privacy-specific decisions. Its overlap with 11.39 is functional and expected at the boundary between data protection and privacy rights; the two must not be collapsed. Its overlap with 11.41 is likewise an interface between privacy obligations and wider legal/compliance governance. Full semantic reconciliation against all 40 source files and 19 decision records remains open.
+- File 32 / 11.41 owns legal/regulatory applicability, obligation registers, compliance risk, contractual commitments, licences, legal evidence, exceptions and human legal review. It should consume privacy, security, financial, procurement and IP evidence without duplicating their operational systems.
+
+### 122.4 Decision state and classification
+
+- Files 28–30 and 32 each state preliminary design approval under the general design-approval rule, with review/refinement still possible in the comprehensive architectural review. Their matching decision records explicitly limit approval to design/architecture; they do not authorize implementation, deployment, spending or operational changes.
+- File 31 / 11.40 carries the same preliminary design-approval wording in the archive text, but its dedicated source and decision records are absent from the verified source/decision directories. Classify its provenance/approval linkage as **needs review**, pending recovery or confirmation of the intended source and decision artifacts. Do not silently promote or downgrade the text's stated status.
+- The presence of a decision record does not make the entire system implemented, tested or ready for programming.
+- No item in this batch was removed, merged, rewritten or promoted to implementation-ready status.
+
+### 122.5 Cross-source checks and remaining work
+
+- Continuity-ledger exact normalized paragraph matches: zero for archive files 28–32. This does not rule out semantic overlap with design decisions recorded in the ledger.
+- The exact overlap between file 31 and the 11.39 source is status boilerplate only. Functional overlap between privacy and data-protection/legal governance is recorded as an interface requiring semantic review, not as full duplication.
+- The complete global semantic comparison across all 82 archive files, all 40 source files, all 19 decision records and the continuity ledger remains OPEN. This batch does not close the global paragraph index.
+- A verified source/decision gap was found for section 11.40. Investigate whether these records were intentionally not included, renamed, or omitted; do not invent replacements or modify the repository.
+- No code audit was performed in this batch; the independent code inventory remains a later, separate phase under the owner's sequence.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized audit progress register was extended.
+
+### 122.6 Checkpoint
+
+- **Completed:** batch audit of archive files 28–32; direct-source identity checks; paragraph correspondence checks; matching decision-record presence/status checks; continuity exact-paragraph check; correction of the initial positional source mapping.
+- **Open:** section 11.40 source/decision provenance gap; semantic comparison of 11.37–11.41 against the complete corpus; global duplicate/semantic index; remaining archive batches.
+- **Next archive batch:** files 33–37, after re-reading the current progress register and reusing all established findings to avoid repeat work.
+- **Audit status:** IN PROGRESS. No programming or implementation authorized.
