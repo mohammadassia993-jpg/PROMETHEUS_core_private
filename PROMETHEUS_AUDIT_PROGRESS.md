@@ -1711,3 +1711,37 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - **Still open:** dedicated 11.12 agent evaluation/approval authority; foundational numbering and source-reference integrity; explicit single-source-of-truth audit/event integration contract; remaining implementation and acceptance evidence.
 - All approved stages remain design-only unless a separate implementation record and test evidence exist. No approval here is converted into permission to code, modify files, alter the core database, install tools, connect accounts or publish.
 - No audit-register, continuity-ledger or numbered source file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 73. Work log — reconciliation of the two separate Library audit registers with the live continuity and progress records (2026-12-16)
+
+### 73.1 Distinct records identified
+- Two additional Library documents were read in full:
+  1. `PROMETHEUS_سجل_التدقيق_المعماري_2026-11-25.md` — concise architecture-audit summary, version 0.1, dated 25 November 2026. It records six initial comparison groups, recommendations explicitly marked unapproved, and a continuation protocol.
+  2. `PROMETHEUS_MASTER_AUDIT_AND_TRACEABILITY_REGISTER.md` — PM-REG-001, version 0.1, created 26 November 2026. It is a separate traceability-register template containing DEC-INT-001–003, DEC-AUD-001–002, CAP-001–003, a placeholder FILE-001, and initial FIND-001.
+- Neither Library document appears as a file in any of the five GitHub branch trees inventoried in section 70. They must not be described as already merged into GitHub.
+- These are not the same record as `docs/audit/architecture-audit-register-2026-11-25.md` (the detailed 81-topic audit on the audit/document/archive-import branches), `PROMETHEUS_CONTINUITY_LEDGER.md` (main), or `PROMETHEUS_AUDIT_PROGRESS.md` (main).
+
+### 73.2 Exact-paragraph comparison
+- Compared both Library documents with the main continuity ledger and the main audit progress register, and compared the two Library documents with each other.
+- Result: zero shared normalized paragraphs in all six pairwise comparisons (whitespace normalization; minimum paragraph length 45 characters).
+- This confirms they are separate records with related subject matter, not duplicate copies. Their authority and purpose must remain distinct.
+
+### 73.3 Decision mapping from PM-REG-001 to the continuity ledger
+- **DEC-INT-001 — broad ownership and development of advanced specializations/capabilities:** aligns with the approved MAOS stage 8 specialization/agent framework and the later file 81 taxonomy draft. The high-level requirement is approved; the concrete 16-specialization structure in file 81 remains `غير معتمدة نهائياً` and is not a finalized team plan.
+- **DEC-INT-002 — controlled self-improvement:** aligns with QTCI stage 11 and December 13 output text 3's evidence → candidate change → isolated test → independent review → owner approval when required → controlled adoption/rollback cycle. Design direction is approved; implementation and detailed study remain deferred.
+- **DEC-INT-003 — discovery and proposal of new domains/specializations:** aligns with AF-001–AF-011, MAOS and PSES design principles. Discovery and proposal may be designed; creation, activation, permissions and production use remain governed and require the appropriate approval.
+- **DEC-AUD-001 — central audit/traceability register:** the current progress register and detailed architecture audit provide active audit tracking, while the continuity ledger preserves owner decisions and source conversations. PM-REG-001 itself remains a separate Library artifact and is not merged into the repository.
+- **DEC-AUD-002 — audit all files together as one connected corpus:** directly matches the owner's approved method and the work now recorded in this progress register. This decision does not permit deleting, merging or rewriting source documents.
+- The master register's CAP-001–003 map to DEC-INT-001–003; their final documentation locations and evidence links remain to be reconciled in that separate register if/when the owner authorizes its update.
+
+### 73.4 Stale initial status and preservation rule
+- PM-REG-001 still has `FILE-001` as a placeholder and `FIND-001` stating that the full inventory had not begun. That was its recorded state when created; it is now stale as a live progress statement because the repository inventory and cross-branch reconciliation have since been completed and the active progress register records 82 numbered archive files.
+- Do not silently rewrite the Library file or erase its historical state. If the owner later authorizes an update, retain its original version/history and add the current file manifest, findings and links as a new revision.
+- The concise 25 November audit summary is a historical overview; its recommendations remain unapproved. The detailed 81-topic audit register expands the findings. Neither is a substitute for the continuity ledger's later owner-approved stages.
+- No exact-text duplication does not mean no semantic relationship: use the decision mapping above to link the records without collapsing them.
+
+### 73.5 Status
+- The two Library registers, the detailed GitHub architecture audit, the continuity ledger and the active progress register now have distinct identities and roles in the audit map.
+- Remaining documentation gap: PM-REG-001's approved decisions are not yet linked to their final sections/evidence in the repository, and its file manifest/findings are not updated. This is a traceability gap, not permission to modify that Library document.
+- No Library file, continuity ledger, detailed audit register, source archive or branch was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
