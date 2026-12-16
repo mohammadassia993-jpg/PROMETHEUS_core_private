@@ -2492,3 +2492,32 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 90.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 91. Corpus comparison batch — completion of 11.81 against all 40 source files (2026-12-16)
+
+### 91.1 Remaining source batches
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files). Exact normalized paragraph matches with 11.81: zero in all 10.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 continuous evolution/scaling (10 files). Exact normalized paragraph matches with 11.81: zero in all 10.
+- Combined with section 90 batches 1–2, all 40 files currently listed under `docs/source/` have now been compared against 11.81.
+
+### 91.2 Complete source-group result
+- Target: `PROMETHEUS_ARCHIVE/الملف 74` / 11.81, 41 normalized paragraphs, minimum paragraph length 55 characters.
+- Total source files checked: 40/40.
+- Exact normalized paragraph matches across all 40 source files: zero.
+- This result is an exact-text comparison only. It does not rule out semantic overlap, shared requirements expressed differently, or a source section that is architecturally relevant to 11.81.
+- No exact full-file duplicate was identified in the two first batches where SHA equality was explicitly checked; SHA equality was not separately tallied for batches 3–4 in this run.
+
+### 91.3 Combined source + decision coverage
+- Source group: 40/40 checked, zero exact paragraph matches.
+- Decision group: 19/19 checked in section 90, zero exact paragraph matches.
+- Combined: 59/59 files checked against this single archive target (11.81), with zero exact normalized paragraph matches.
+- This closes only the 11.81-to-source/decision exact-paragraph sweep. It does not close the requested global matrix of all 82 archive files against all 59 source/decision files.
+
+### 91.4 Next audit direction
+- Preserve the existing semantic comparisons already recorded for 11.81 and do not repeat them.
+- Continue the corpus-wide matrix with another archive target that has not yet been exhaustively checked against all 59 source/decision files, while reusing previous exact-match and semantic results where recorded.
+- Maintain separate counts for archive targets, source/decision comparisons, paragraph overlaps, exact full-file hashes and semantic review; never merge these metrics into one ambiguous total.
+
+### 91.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
