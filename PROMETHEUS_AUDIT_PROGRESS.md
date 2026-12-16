@@ -3238,3 +3238,46 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - This remains a target-to-corpus comparison, not a complete global semantic matrix among all archive files.
 - No archive, source, decision or continuity file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. Next: select archive file 6 after checking prior pairwise/cross-corpus work; its source/review pair and relationships to 11.14 must not be repeated.
+
+
+## 116. Corpus comparison — archive file 6 (11.15 Leadership, Responsibility Hierarchy & Escalation) against 59 source/decision files and continuity ledger (2026-12-16)
+
+### 116.1 Target and inventory
+- Target: `main:PROMETHEUS_ARCHIVE/الملف 6`, SHA `46dda429a01f5a580402c9d76d81cef3d0f05012`, 7,269 characters; 42 normalized substantive paragraphs at the 55-character threshold.
+- Current recursive tree verified exactly 40 files under `docs/source/` and 19 under `docs/decisions/` (59 total); tree response was not truncated.
+- Target SHA differs from the direct source file SHA.
+
+### 116.2 Source group — 40/40 checked
+- All 40 current `docs/source/` files were fetched and compared.
+- Direct corresponding source `docs/source/SECTION_11_15_LEADERSHIP_RESPONSIBILITY_ESCALATION_SYSTEM.md`, SHA `f29b377ec5be6fec7905576ffa0b8d08a8a50230`, contains the same 42 substantive paragraphs as archive file 6. After normalizing Markdown heading and bold formatting, all 42/42 target paragraphs and all 42 substantive source paragraphs match in both directions. The source parser has one additional short paragraph below the 55-character comparison threshold; no substantive difference was identified in the complete content review. Raw exact paragraph matching before Markdown-format normalization was 31/42.
+- Classification: **full substantive duplicate with Markdown presentation differences**. Preserve both original paths and provenance; represent requirements once in the future consolidated reference.
+- The other 39 source files have zero exact normalized paragraph matches each. In particular, 11.14 (allocation/team formation), 11.16 (communication/collaboration), 11.19 (permissions/delegation/access control), 11.23 (task contracts), and 11.25 (policy/instruction hierarchy) are related domains, not text duplicates.
+
+### 116.3 Decision group — 19/19 checked
+- All 19 current `docs/decisions/` files were fetched and compared.
+- Zero exact normalized paragraph matches with archive file 6 in all 19 records.
+
+### 116.4 Continuity ledger — exact-text comparison
+- Compared with `main:PROMETHEUS_CONTINUITY_LEDGER.md`, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`.
+- Ledger yielded 215 normalized paragraphs at the 55-character threshold; zero exact paragraph matches with archive file 6.
+- The ledger contains the later MAOS design-approved architecture, including PROMETHEUS ORCHESTRATOR, task planning/delegation, specialized groups, task/handoff contracts, agent communication, independent verification, state management, performance/quality, failure recovery and governance. This creates a broad integration overlap with leadership and delegation, but is not a verbatim copy or evidence that every 11.15 control has been incorporated or implemented.
+- No separate ledger paragraph was found specifically defining the 11.15 leadership hierarchy/escalation model. Do not infer full approval from the MAOS approval.
+
+### 116.5 Semantic reconciliation and functional boundaries
+- Archive file 6 / 11.15 owns the **organizational authority and accountability model**: flexible leadership levels (central intelligence, unit managers, team leaders, specialist agents); documented responsibility and accountable ownership; authority/delegation boundaries and revocation; decision autonomy based on impact/risk/resources/reversibility; escalation paths and mandatory escalation triggers; evidence-based leadership dispute resolution; leadership succession and continuity; oversight of leaders; decision/escalation traceability; and prevention of bureaucratic bottlenecks.
+- **11.14 / archive file 5:** allocates agents, teams and existing resources, and defines team formation/lifecycle. 11.15 defines who holds authority, responsibility and escalation rights. They are complementary; team-leadership boundaries must be reconciled without creating competing hierarchies.
+- **11.16 / archive file 7:** communication and collaboration protocol; it transports coordination/reporting but does not define authority or accountability.
+- **11.19:** permission enforcement and technical access control. Distinguish organizational delegation (who may direct/decide and within what scope) from enforceable permissions (which actions/resources an identity can access). They must agree; neither may bypass the other.
+- **11.23 / archive file 14:** task-level commitments, deliverables and acceptance; distinct from the organizational chain of responsibility.
+- **11.25:** global policy/instruction precedence and conflict resolution; distinct from resolving disputes between leaders or assigning organizational authority. Leadership decisions remain subordinate to approved policy and owner permissions.
+- **11.76 / archive file 69:** broader knowledge-transfer and institutional responsibility succession. It overlaps with 11.15's backup leadership, handover and continuity. Reconcile through shared role/responsibility/agent and handover references; avoid parallel succession registries. 11.15 additionally covers temporary acting authority, qualification and permission limits, and post-emergency re-evaluation.
+- **MAOS stage 8:** overlaps orchestration, task delegation, team coordination, handoff, governance and failure recovery. Preserve the distinctive 11.15 controls for authority levels, delegation scope/duration/revocation, escalation triggers, leadership conflict resolution, leadership oversight, succession safeguards and anti-bureaucracy. MAOS stage 8's design approval does not convert archive file 6, which explicitly says `مقترح للاعتماد المبدئي`, into an approved specification.
+- The proposed Decision & Escalation Log must be reconciled with the existing PROMETHEUS CORE decisions/audit records and MAOS state/evidence records before any separate registry is created; do not assume a second independent log is required.
+- The file's approval state remains **proposal for preliminary approval**. Preserve this status and do not infer owner approval or implementation.
+
+### 116.6 Classification and checkpoint
+- Confirmed: one full substantive duplicate pair (archive file 6 ↔ source 11.15), with Markdown-formatting differences; zero exact paragraph matches with the other 39 source files, all 19 decision files and the continuity ledger.
+- Semantic classification: complementary/overlapping governance domains with MAOS, 11.14, 11.16, 11.19, 11.23, 11.25 and 11.76; preserve each boundary and reconcile shared identifiers/records rather than merging unlike responsibilities.
+- Existing file 6 ↔ file 14 exact-text/pairwise finding from section 54.2 is reused; it was not repeated. No new claim is made that a complete global semantic matrix exists.
+- No archive, source, decision or continuity file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. Next target: archive file 7 (11.16 Agent Communication, Collaboration & Information Exchange), after checking the existing pairwise/cross-corpus work to avoid duplicate effort.
