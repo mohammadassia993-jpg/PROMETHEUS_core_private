@@ -3647,3 +3647,87 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 23–27 only; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 28–32, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+## 122. Batch corpus audit — archive files 28–32 (sections 11.37–11.41) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 122.1 Scope, inventory, provenance and method
+- Resumed from section 121. Batch targets: `PROMETHEUS_ARCHIVE/الملف 28` through `PROMETHEUS_ARCHIVE/الملف 32`, corresponding to sections 11.37–11.41.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 28 / 11.37 API & Integration Security Governance: SHA `1b4fbafc2e05648ae28d63e532a2f766ced2e992`; 44 paragraphs.
+  - File 29 / 11.38 Secrets, Credentials & Cryptographic Key Management: SHA `0ffe393073a0f0f261a13b09e6830e68b0d5cbf3`; 87 paragraphs.
+  - File 30 / 11.39 Data Classification, Protection, DLP & Lifecycle: SHA `b6218b3908543eacd159639abccb1de608933e5b`; 103 paragraphs.
+  - File 31 / 11.40 Privacy Governance, Consent & Data Subject Rights: SHA `7a571f8171330420180e7790ba1e9c1c3de4da3e`; 135 paragraphs.
+  - File 32 / 11.41 Legal, Regulatory, Contractual & Compliance Governance: SHA `ad754fcd52fdfa4f1a317bacad7392e516ed0a83`; 121 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. Every source and decision file was fetched and compared against each target. Direct source counterparts were checked with Markdown-clean paragraph normalization where present. The complete continuity ledger was fetched and compared.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 122.2 Direct source counterparts, missing counterpart and exact-text results
+- **File 28 / 11.37**
+  - Direct source: `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md`, SHA `0d8f95af0eea79cb16afaaee956c5148f96f239e`.
+  - Full substantive match: 44/44 normalized paragraphs.
+- **File 29 / 11.38**
+  - Direct source: `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md`, SHA `85232e8624bfc4984775c783ce3bea87d5fdba3f`.
+  - Full substantive match: 87/87 normalized paragraphs.
+- **File 30 / 11.39**
+  - Direct source: `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md`, SHA `1cea1074184f8ca4cbb04da0de43d6f92f92d078`.
+  - Full substantive match: 103/103 normalized paragraphs.
+- **File 31 / 11.40**
+  - No direct `SECTION_11_40` source file exists in the current 40-file `docs/source/` inventory. No section 11.40-specific decision record exists in the 19-file `docs/decisions/` inventory either.
+  - The archive file contains 135 normalized substantive paragraphs and remains the only directly located full specification for 11.40 in these three audited corpora. This is a source-counterpart/inventory gap, not evidence that the file is invalid or should be removed.
+  - Other source matches are limited to generic approval-status boilerplate; no substantive paragraph match was found with any of the 40 source files.
+- **File 32 / 11.41**
+  - Direct source: `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`, SHA `b8e46604e84c0380d6bdf22dbb4bdaad23c78c66`.
+  - 120/121 paragraphs match in raw normalized comparison; 121/121 match after Markdown heading normalization. The only raw mismatch is the title line: the source prefixes it with a Markdown heading marker (`#`). No substantive difference was identified.
+- **Administrative status-only matches outside direct counterparts:**
+  - Files 28–31 share the same reviewable/preliminary-approval status sentence with some of sections 11.36–11.44. File 32 shares that status sentence with some of sections 11.36–11.39 and 11.42–11.44.
+  - Each additional match was inspected and is administrative approval-status boilerplate only; it is not a repeated requirement, control or system specification.
+- Across all five targets, the 19 decision records produced zero exact normalized substantive paragraph matches. The continuity ledger produced zero exact normalized substantive paragraph matches for each target.
+- Within archive files 28–32, every pair shares one generic reviewable/preliminary-approval status paragraph only. No substantive requirements paragraph is shared between any two targets.
+- Archive/source blob SHAs differ. The verified result is full normalized substantive-paragraph correspondence for the four available direct counterparts, not byte-identical blobs. Retain both source locations and provenance.
+
+### 122.3 Semantic reconciliation and authoritative functional boundaries
+- **11.37 / file 28 — API and integration security**
+  - Owns the security of communication/integration boundaries: interface inventory and ownership, authentication at the boundary, request/response validation, secure transport, webhooks/events, rate limits, external-service integration controls, monitoring, failure handling and the ability to isolate/disable a compromised integration.
+  - Reuse sections 44 and 54: **11.33** establishes agent identity; **11.19** grants permissions; **11.38** stores and manages secret/credential material; **11.30** approves and governs tools; **11.35** enforces runtime containment; **11.39** governs data classification/handling; **11.36** assesses software/dependency integrity; **11.27** provides observability; **11.53** retains security incident authority; **11.74** owns external-provider/service relationships and technical terms.
+  - API security enforces protections at the interface boundary; it must not become a second identity, permission, secrets, tool or provider registry. A credential used by an API remains owned by 11.38; whether an agent may use that API remains governed by 11.19 and 11.30.
+- **11.38 / file 29 — secrets, credentials and cryptographic keys**
+  - Owns secret/key/credential/certificate material and its secure lifecycle: issuance, secure storage, scoped retrieval, rotation, revocation, cryptographic operations, leak response, recovery and traceability of access/use.
+  - Reuse sections 36, 42, 44 and 54: **11.33** verifies agent identity; **11.19** authorizes access; **11.37** protects API/integration boundaries; **11.35** contains runtime access; **11.30** governs tool suitability; **11.39** classifies and protects data; **11.36** governs component supply-chain integrity; **11.72** (file 65) records digital assets/accounts/platforms. Other systems may reference secret_id/key_id and request narrowly scoped use, but must not copy secret values or create a competing vault.
+  - Identity proof, permission grant, API authentication and secret custody are connected but distinct. Possession of a secret is not proof of an agent's authority to use it; authorization must be checked independently and secrets must not be exposed in context, logs or reports.
+- **11.39 / file 30 — data classification, protection and lifecycle**
+  - Owns classification and protection requirements for data across collection/creation, processing, storage, access, sharing, transfer, retention, archival and deletion; includes sensitivity, confidentiality/integrity/availability, data loss prevention and controls on reuse/training/external disclosure.
+  - Reuse sections 42 and 43: **11.40** owns privacy purposes/legal basis, consent, data-subject rights and privacy decisions; **11.54** (file 45) owns operational/technical personal-data protection and rights-request execution; **11.75** (file 68) owns official document/record custody, authenticity, retention and legal hold; **11.38** owns secret values; **11.31** owns source trust; **11.32** scopes agent context; **11.79** owns enterprise data architecture/assets.
+  - 11.39 is the broad data-protection control layer, not the owner of every privacy legal decision, secret value, source record, enterprise data asset or official document. Privacy deletion/rectification requests must be coordinated with applicable legal holds and record-retention obligations rather than triggering uncoordinated deletion.
+- **11.40 / file 31 — privacy governance, consent and data-subject rights**
+  - Owns privacy governance decisions: purposes and legal basis for processing, consent and withdrawal where applicable, privacy notices, data-subject rights, processing/controller/processor responsibilities, privacy impact assessments, privacy-by-design requirements, complaints, privacy-related incidents and approval gates for high-risk processing.
+  - The current `docs/source/` inventory has no direct 11.40 counterpart. Reuse section 42: **11.39** provides broad data classification/protection controls; **11.54** provides operational/technical personal-data protection and execution of rights-request workflows; **11.75** preserves records and applies retention/legal-hold controls; **11.41** governs broader legal/regulatory/contractual applicability and legal-risk interpretation.
+  - Confirmed partial functional overlaps: 11.39 and 11.40 both discuss personal-data classification/handling restrictions; 11.40 and 11.54 both discuss privacy rights and controls. The defensible split is 11.40 as the privacy-governance/legal-decision authority, 11.39 as the broad data-protection policy/control authority, and 11.54 as operational/technical implementation. The sources do not yet define one canonical processing-activity, consent and data-subject-request record with linked technical controls; this remains an interface/ownership gap.
+  - Keep processing_activity_id, consent_record_id, data_subject_request_id, data_asset_id, secret_id, document_id and retention_rule_id distinct and linked. Do not infer that the absent source counterpart means 11.40 is already fully covered by 11.39 or 11.54.
+- **11.41 / file 32 — legal, regulatory, contractual and compliance governance**
+  - Owns identification and interpretation of applicable legal/regulatory/contractual obligations, jurisdiction and applicability, authoritative legal sources, legal risk, compliance requirements, legal review gates, licensing/usage restrictions, disputes and evidence of compliance. It translates obligations into controls and project/product requirements but does not independently authorize agents to sign, accept obligations or spend.
+  - Reuse section 83: **11.51** (file 42) separately owns the canonical commercial/legal contract record and its versions, parties, terms, signatures, obligations, amendments, renewals, termination and contract-specific disputes. The retrieved texts confirm a substantive contract-master/lifecycle responsibility collision between 11.41 and 11.51 despite zero verbatim paragraph matches. The recommended separation remains: 11.41 owns legal/regulatory applicability, interpretation, compliance obligations and legal-review gates; 11.51 owns the canonical contract record and contract lifecycle. This is an audit recommendation, not an approved source change.
+  - **11.40** owns privacy-specific purposes, legal bases, consent and data-subject rights; **11.39** owns broad data protection controls; **11.36** verifies software-component provenance/integrity while 11.41 assesses legal rights/licence/usage obligations; **11.52** owns IP assets/rights; **11.42** owns financial accounting; **11.43** owns procurement/supplier lifecycle; **11.50** owns commercial payment transactions. Link the obligations and evidence to those specialist records rather than duplicating their masters.
+  - The 11.41 integration list explicitly names privacy, data classification, secrets, sources, supply chain, APIs, tools, evidence, incidents, customers/contracts, finance and permissions. These are dependencies and consumers of legal requirements, not a transfer of their specialist ownership.
+
+### 122.4 Earlier audit work reused; no repeated investigations
+- File 28: reuse sections 44 and 54 for API boundary security versus identity, permissions and secrets; section 57 for API security versus model/provider risk; section 74.3/74.5 for tool/provider/security integration.
+- File 29: reuse sections 36, 42, 44 and 54 for secret custody versus identity, permissions, API security, data protection, records and digital assets.
+- File 30: reuse sections 42 and 43 for data classification versus privacy, sources, evidence, context, enterprise data and records.
+- File 31: reuse section 42 for the three-layer privacy boundary among 11.39, 11.40 and 11.54, plus records/retention and secrets. Its missing direct source counterpart is newly confirmed against the complete current 40-file source inventory.
+- File 32: reuse section 83 for the confirmed 11.41/11.51 contract-master collision, 11.75 records custody and evidence/legal-hold boundaries; reuse section 50 for IP/licensing links.
+- Previously completed archive-file pairwise investigations were referenced rather than rerun. Additional source paragraph matches were inspected and classified as approval-status boilerplate only.
+
+### 122.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 28, 29 and 30 fully match their direct source counterparts (44/44, 87/87 and 103/103).
+  - File 31 / 11.40 has no direct source counterpart in the current 40-file source inventory; no substantive paragraph match was found with any source file.
+  - File 32 / 11.41 matches 120/121 paragraphs raw and 121/121 after Markdown heading normalization; title formatting is the only difference.
+  - All 19 decision records and the continuity ledger have zero exact normalized substantive paragraph matches with each target.
+  - Additional source and within-batch matches are limited to generic approval-status boilerplate; no substantive exact-text overlap exists among archive files 28–32.
+  - Semantic findings include the 11.39/11.40/11.54 privacy-control overlap and the confirmed 11.41/11.51 contract-master/lifecycle collision. The latter remains an audit recommendation, not an approved source change.
+- Files 28–32 retain their source wording of preliminary design approval under the general design-approval basis, with explicit qualification that the designs remain reviewable/refinable in the comprehensive architecture review. This is design-level approval wording only; it does not prove implementation or authorize changes.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 28–32 only; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 33–37, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
