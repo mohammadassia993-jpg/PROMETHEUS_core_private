@@ -1825,3 +1825,46 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - No substantive repeated capability paragraph was identified by these targeted boilerplate searches.
 - This does not close the global paragraph-index task: unknown cross-batch repeated paragraphs that were not already identified within a batch could still exist. The full 82-file archive/source/decision global paragraph index remains OPEN.
 - No original archive/source/decision/review/ledger file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 76. Work log — cross-batch semantic boundary checks for archive files 24–78 and duplicate section-number collisions (2026-12-16)
+
+### 76.1 Batch reviewed
+- Read and compared the functional introductions, objectives, scope, responsibility statements and exclusions of archive files 24–78 in grouped batches, continuing the targeted cross-batch search after section 75.
+- Verified the actual numbered titles for files 24–75, and the distinct document identities/statuses of files 76–78.
+- Rechecked the four source files carrying duplicate section numbers 11.57 and 11.58 directly, including exact normalized paragraph comparisons.
+
+### 76.2 Confirmed section-number collisions — preserve both source files
+- **Files 48 and 55 both claim section 11.57**, but have different titles and substantially different content lengths (15,777 vs 11,401 characters). Their eligible normalized paragraph sets have zero exact shared paragraphs. Both describe the same broad innovation/R&D ownership area, but use different scope formulations and capability groupings.
+- **Files 49 and 56 both claim section 11.58**, with different titles and content lengths (16,692 vs 10,028 characters). Their eligible normalized paragraph sets have zero exact shared paragraphs. Both describe strategic partnerships/alliances, but are not verbatim duplicates.
+- The comparison also found one exact normalized paragraph shared between files 48 and 49; this is a cross-topic common paragraph and not evidence that the two sections are duplicates.
+- Classification: **duplicate section identifiers with overlapping subject ownership, not exact duplicate files**. The four source files remain intact. Do not select a canonical version, renumber, merge, or delete either copy without a separate owner decision and provenance review. This confirms and sharpens the previously recorded 11.57/11.58 source-group anomaly.
+
+### 76.3 Semantic boundaries confirmed in the reviewed groups
+- **11.39 / 11.40 / 11.54 / 11.79 — data protection and privacy:** 11.39 owns data classification, protection, DLP and lifecycle controls; 11.40 frames privacy governance, consent and data-subject rights; 11.54 is the more detailed personal-data/privacy management system; 11.79 governs enterprise data architecture, domains, quality, integration and lifecycle. They are strongly related but not interchangeable. The unresolved issue is the exact boundary and authority relationship between 11.40 and 11.54, plus the interface from both to 11.39 and 11.79. Do not call them duplicates or collapse them.
+- **11.41 / 11.51 — legal compliance vs contracts:** 11.41 governs the universe of applicable legal/regulatory obligations and translates them into controls; 11.51 manages individual contracts, agreements, rights, obligations, renewals and disputes. Contract records must link to the compliance obligation register rather than replace it.
+- **11.42 / 11.50 — financial accounting vs payment transactions:** 11.42 owns accounting, financial position, budgets, expenses, revenue recognition and cash-flow oversight; 11.50 owns the commercial payment lifecycle (payment requests, confirmation, collection, subscriptions, refunds and reconciliation). 11.50 supplies verified transaction events to 11.42; a payment event is not by itself the complete accounting record.
+- **11.43 / 11.74 — procurement/assets vs external service dependency:** 11.43 governs purchasing, vendors, assets, subscriptions and resource lifecycle; 11.74 governs ongoing external-service terms, technical/commercial changes, availability, dependency risk and exit options. Vendor/service identity should be linked across both records, not duplicated as separate uncontrolled masters.
+- **11.45 / PUMS / 11.24 / 11.31 / 11.32:** 11.45 extracts reusable institutional lessons and approved knowledge from project/decision records; PUMS manages memory storage/retrieval in the core; 11.24 owns evidence provenance; 11.31 owns source/data reliability; 11.32 prepares task-specific context. These are complementary stages in a knowledge flow, not competing knowledge stores.
+- **11.46 / PEWE / 11.23 / 11.44:** 11.46 defines institutional processes, SOPs and workflow transitions; PEWE executes approved workflows; 11.23 defines task contracts and acceptance criteria; 11.44 owns project/portfolio scope and priorities. The 11.46 process definition must not become a second execution engine.
+- **11.47 / 11.70:** 11.47 owns service requests, support, complaints and customer-service delivery; 11.70 owns the broader CRM relationship record, account/contact history and commercial lifecycle. They should share customer identity and linked events without maintaining contradictory customer masters.
+- **11.48 / 11.49:** 11.48 owns product/service lifecycle and product records; 11.49 owns market acquisition, marketing campaigns, sales opportunities and conversion. Marketing and sales consume product data; they do not own product specifications or lifecycle state.
+- **11.57 / 11.73:** 11.57 owns the innovation/R&D portfolio and transition of successful discoveries into capabilities/products; 11.73 owns individual controlled experiments, field validation, evidence and feasibility decisions. The relationship is portfolio-to-experiment, not a second R&D authority. This distinction does not resolve the separate duplicate-number collision between files 48 and 55.
+- **11.53 / Security & Trust / 11.55:** 11.53 coordinates cyber defence and incident response; Security & Trust integrates preventative security controls and specialist authorities; 11.55 independently governs enterprise risk, compliance oversight and internal audit. Event exchange is required; one must not silently absorb the others' authority.
+- **11.63 / KRIS / 11.49:** 11.63 produces competitive and market intelligence for strategic positioning; KRIS performs general source/evidence research and synthesis; 11.49 executes marketing and sales. Research and competitive insight are inputs, not authority to execute campaigns or commercial commitments.
+- **11.71 / 11.62 / 11.76 / 11.18:** 11.71 coordinates enterprise crisis response; 11.62 protects long-term strategic value and adaptation; 11.76 transfers knowledge and responsibilities; 11.18 monitors agent operational health. They address different time horizons and operational scopes.
+
+### 76.4 Numbering and source-integrity notes
+- Files 37–40 contain the functional titles 11.46–11.49 respectively, while the subsequent numbered sequence resumes at file 41 = 11.50. Preserve the source's actual content/title mapping; do not infer a renumbering operation from file order.
+- Files 48/49 and 55/56 create the explicit 11.57/11.58 collisions described above. The architecture audit register already records this anomaly; this entry adds direct content and exact-paragraph evidence.
+- Files 76–78 are distinct strategic records, not ordinary numbered 11.xx subsystem specifications:
+  - File 76: proposed strategic direction for technology/tool intelligence, capability factory and internally owned applications; not finally approved.
+  - File 77: prompt-management architecture direction marked user-approved, with changes/releases still governed.
+  - File 78: advanced intelligence/specialization and controlled evolution framework, linked to files 76–77.
+- Files 79–82 retain their previously recorded separate roles and draft/proposed statuses; no new approval is inferred here.
+
+### 76.5 Status and next work
+- The reviewed cross-batch groups now have explicit ownership boundaries and unresolved interface questions recorded. The findings are classifications, not authorization to rewrite source documents.
+- The exact global paragraph-index task remains OPEN: the completed checks cover known boilerplate, selected full comparisons, and targeted source groups, not every possible paragraph pair across all 82 files, 40 source-section documents and 19 decision records.
+- Remaining priority: resolve provenance/version lineage for the duplicated 11.57/11.58 files; reconcile 11.40 vs 11.54; verify cross-references and numbering for files 37–40 and 76–82; then continue the corpus-wide paragraph and semantic crosswalk.
+- No source file, numbered archive file, decision record, continuity ledger, audit register, or branch content was deleted or altered. Only this progress register was appended. Audit remains IN PROGRESS.
