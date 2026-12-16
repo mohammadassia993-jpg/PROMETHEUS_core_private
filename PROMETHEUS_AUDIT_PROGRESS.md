@@ -2018,3 +2018,33 @@ Both sections independently address:
 ### 80.5 Status and preservation
 - This focused residual check of audit-register topic 3.10 is recorded. It does not close topic 3.10 as a whole, the global cross-reference audit, or the corpus-wide paragraph index.
 - No numbered archive file, source-section document, decision record, continuity ledger, audit register or review file was changed. Only this owner-approved progress register was appended. Audit remains IN PROGRESS.
+
+
+## 81. Work log — source and continuity reconciliation of data-source governance 11.31, enterprise data governance 11.79 and KRIS stage 10 (2026-12-16)
+
+### 81.1 Sources checked
+- Full source file 22 / 11.31, SHA `f99e00327db77c1d3942532012ecc07b2af17738`.
+- Full source file 72 / 11.79, retrieved from the main archive; its source text identifies enterprise data governance, architecture, engineering and lifecycle management.
+- Current continuity ledger, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, including the complete approved-design description of stage 10 KRIS.
+- Rechecked the audit-register topic 3.10 one-way integration finding and prior section 43 mapping. This is a focused source/ledger comparison, not a corpus-wide cross-reference closure.
+
+### 81.2 Responsibility boundary confirmed
+- **11.31 / file 22** is source-centric: source discovery/registration, publisher and provenance, source reliability, freshness, methodology, cross-checking, contradictions, confidence, source-use constraints and traceability from source through transformations to claims/results. Its own status is a proposal for preliminary approval.
+- **11.79 / file 72** is enterprise-data-centric: data domains and ownership, master/reference data, catalogues and metadata, schemas and data contracts, data lineage/flows, integration, databases/warehouses, enterprise quality coordination, access, protection, sharing, lifecycle and recovery. Its source status is also preliminary proposal.
+- File 72 explicitly assigns data-source governance and reliability to 11.31 in its quality-management coordination section and names 11.31 in its integration list. File 22's integration list does not name 11.79.
+- The relationship is therefore **enterprise data architecture/governance consuming specialist source-quality and provenance controls**, not two competing owners of one data registry. 11.31 should not become the master catalogue for all enterprise data assets; 11.79 should not absorb source credibility assessment or research-source reliability decisions.
+
+### 81.3 KRIS stage 10 reconciliation
+- The continuity ledger gives KRIS responsibility for research planning, source discovery/acquisition, source credibility and provenance, evidence/claim management, cross-validation, synthesis and research quality; PUMS owns durable knowledge storage and lifecycle.
+- This functionally intersects with 11.31's source registry and source-reliability criteria. The clean boundary supported by the texts is: KRIS executes research and evaluates sources in the context of each research question; 11.31 supplies/reuses governed source identity, history, provenance and reliability information; KRIS returns research claims/evidence and source assessments to the approved knowledge handoff, while PUMS retains accepted knowledge.
+- Neither KRIS nor 11.31 should create a competing permanent source master or a second knowledge store. The stage-10 design is owner-approved at design level only; implementation is not established.
+
+### 81.4 Gaps and status
+- The one-way cross-reference from 11.79 to 11.31 is verified. The absence of a reciprocal reference in 11.31 is a documentation/interface traceability gap, not proof that the systems cannot integrate.
+- The current continuity ledger's KRIS description specifies the research-side credibility/provenance functions but does not explicitly identify 11.31 by number or define a source-record API/identifier contract. This is a specific missing linkage between the approved KRIS design and the proposed 11.31 source-governance specification.
+- Both source sections remain preliminary proposals; KRIS is approved as a design stage, not implemented. Do not upgrade any status by inference.
+- Classification: complementary responsibilities with an incomplete explicit interface and one-way cross-reference. Required future design evidence: shared source identifier and canonical source-record owner, how KRIS records research-specific assessments without overwriting enterprise source history, update/expiry and dispute propagation, and the handoff contract to PUMS.
+- This closes the focused comparison of the 11.31/11.79/KRIS boundary only. It does not close all of audit-register topic 3.10, the all-81-topic semantic map, or the cross-batch global paragraph index.
+
+### 81.5 Preservation
+- No numbered archive file, source-section file, decision record, continuity ledger or audit register was changed. Only this progress register was appended. Audit remains IN PROGRESS.
