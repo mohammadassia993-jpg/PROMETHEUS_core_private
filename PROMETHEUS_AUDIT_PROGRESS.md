@@ -3397,3 +3397,87 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - All five archive targets explicitly state `مقترح للاعتماد المبدئي`. Their status remains proposals; matching source text, adjacent approved-in-principle decisions, or approved designs do not approve these five proposals and do not establish implementation.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 13–17, after checking the progress register's existing pairwise/cross-corpus findings and preserving any earlier completed comparisons.
+
+
+## 119. Batch corpus audit — archive files 13–17 (sections 11.22–11.26) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 119.1 Scope, provenance and method
+- Batch targets: `PROMETHEUS_ARCHIVE/الملف 13` through `PROMETHEUS_ARCHIVE/الملف 17`, corresponding to sections 11.22–11.26.
+- Archive blob SHAs:
+  - File 13 / 11.22: `6354c26a609aa00628aa016ef55c1778dd53e6cb`.
+  - File 14 / 11.23: `4221529c9d21bb9638ef7bbc80698ed53f3f284a`.
+  - File 15 / 11.24: `53e6b0b876960478eebdbe02d0e617131da86889`.
+  - File 16 / 11.25: `8378a88f524b282d4f8469551e06426dadb82302`.
+  - File 17 / 11.26: `929ff98cbb88716a7e0040efc4a99240e1d1d96c`.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. All 40 source files and all 19 decision records were fetched and compared against each of the five targets. The continuity ledger was fetched and compared in full.
+- Paragraph normalization: whitespace normalization, with a 55-character minimum. Source comparisons also used a Markdown-clean pass where relevant. Pairwise exact paragraph comparison was run among the five archive targets.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 119.2 Direct source counterparts and exact-text results
+- **File 13 / 11.22 — Agent Resource Economics & Budget Governance**
+  - Direct source: `docs/source/SECTION_11_22_AGENT_RESOURCE_ECONOMICS_BUDGET_GOVERNANCE.md`, SHA `6e87d8ab7bca1dc8531b04579c0ed8df48c2d3d7`.
+  - 42/42 normalized substantive paragraphs match.
+  - Remaining 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 14 / 11.23 — Agent Task Contracts, Deliverables & Commitments**
+  - Direct source: `docs/source/SECTION_11_23_AGENT_TASK_CONTRACTS_DELIVERABLES_COMMITMENTS.md`, SHA `e10e0a0a0edba7a5955e42450b68c8ffc482af0d`.
+  - 48/48 normalized substantive paragraphs match.
+  - Remaining 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 15 / 11.24 — Evidence Governance, Provenance, Integrity & Verification Chain**
+  - Direct source: `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md`, SHA `4916e51d851c3b12422cc27039c30969a6a94006`.
+  - 44/44 normalized substantive paragraphs match.
+  - Remaining 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 16 / 11.25 — Policy Governance, Instruction Hierarchy & Conflict Resolution**
+  - Direct source: `docs/source/SECTION_11_25_POLICY_GOVERNANCE_INSTRUCTION_HIERARCHY_CONFLICT_RESOLUTION.md`, SHA `20e13876e96f46babd327e9af7d0cd77819e19d9`.
+  - 50/50 normalized substantive paragraphs match.
+  - Remaining 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 17 / 11.26 — System Change Management, Release Governance & Safe Deployment**
+  - Direct source: `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md`, SHA `cb2ebd01352116902b15094d39b0fc0a0f474e0b`.
+  - 70/70 normalized substantive paragraphs match.
+  - Remaining 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- Archive and source blob SHAs differ for these five pairs; the confirmed result is full normalized substantive-paragraph correspondence, not byte-identical blobs.
+- No exact normalized substantive paragraph is shared between any two of archive files 13–17.
+
+### 119.3 Semantic reconciliation and authoritative boundaries
+- **11.22 / file 13 — resource economics and operational quotas**
+  - Owns measured consumption and operational resource governance across AI/model calls, compute, memory, storage, network, tools, human review and external services; hierarchical quotas/budgets, pre-execution estimates, usage records, efficiency, exhaustion controls and stop conditions.
+  - Reuse section 82 for the confirmed overlap with **11.42**: 11.42 remains the authoritative financial budget/approval/accounting record; 11.22 translates authorized ceilings into operational quotas and measures actual consumption. A quota is not spending authority, and paid commitments still require the owner's explicit approval.
+  - Reuse sections 64, 74.3 and 82 for adjacent boundaries: **11.14** allocates agents/workload; **11.22** measures resource usage and controls quotas; **11.42** owns financial accounting/budgets; **11.43** owns procurement/assets/subscriptions; **11.44** owns project-level budgets/resources; **11.50** owns customer-side payment transactions; **11.66** owns institutional performance/value metrics; **11.74** owns external-provider/service terms and technical limits; **11.81** owns production service capacity/reliability.
+  - Confirmed interface gaps from section 82 remain open: canonical budget/allocation/usage/invoice/payment identifiers, reservation-versus-actual-consumption events, overrun/release rules, and the event contract linking measured usage to financial expense. Do not create a second finance, procurement, provider or project-budget master.
+- **11.23 / file 14 — task contracts and delivery commitments**
+  - Owns the authoritative commitment for an assigned task: assigner/assignee, accountable owner, scope, inputs, outputs, deliverables, acceptance criteria, required evidence, allowed permissions/tools, resource limits, deadline, dependencies, change history, escalation and acceptance/rejection.
+  - Reuse section 53: **11.24** evaluates evidence validity; **11.44** owns project/portfolio scope and dependencies; **11.46** owns SOP/workflow definitions and process transitions; **11.32** assembles task context. These are linked records, not competing task-contract stores.
+  - Reconcile with section 74.2: **MAOS stage 8** plans/delegates multi-agent work; **11.23** defines the binding task commitment and acceptance conditions; **PEWE stage 9** executes approved workflow steps. Orchestration and execution must not silently replace the task contract or its acceptance authority.
+  - Additional interfaces: **11.14/11.15/11.16** provide team allocation, leadership and communication; **11.19** supplies permission decisions; **11.22** supplies resource limits; **11.25** supplies policy constraints. A message, assignment or workflow state alone does not amend the task contract or prove acceptance.
+- **11.24 / file 15 — evidence provenance and claim verification**
+  - Owns evidence identity, original source/provenance, collection and transformation history, integrity, suitability, authenticity, uncertainty, contradiction handling, independent verification, claim linkage, evidence withdrawal and correction of prior conclusions.
+  - Reuse section 83.5: **11.75** owns official document/record identity, version, custody, retention and disposition; **11.24** determines whether the content supports a particular claim. A file hash/custody chain does not prove truth or relevance; an evidence assessment does not replace preservation of the original record.
+  - Reuse section 74.4: **11.31** owns source/data reliability; **KRIS stage 10** performs research and cross-validation; **11.45** owns approved institutional knowledge; **PUMS** manages memory; **11.32** assembles task context; **11.77** owns formal decision records. These must exchange references and validated outputs without creating parallel source, evidence, knowledge, memory or decision stores.
+  - Section 83 records one-way/missing explicit integration references between 11.24 and 11.75, plus unresolved evidence/document identifiers and handling of non-file evidence. Preserve these as interface/documentation gaps, not proof of missing implementation.
+- **11.25 / file 16 — policy authority and instruction precedence**
+  - Owns institution-wide policy/rule authority, instruction hierarchy, policy interpretation, conflict resolution, exceptions, policy versions/distribution, prompt-injection resistance, compliance checks and policy decision records.
+  - Reuse sections 44 and 74.5: **11.34** owns each agent's core instructions/configuration content; **11.19** owns permission grants; **11.33** owns authenticated identity; **11.35** enforces runtime isolation; **11.30** governs tool approval; **11.38** owns secret values; **11.39** owns data classification/protection. Policy defines constraints; specialist systems enforce their respective controls. A prompt, identity, sandbox or permission record is not a substitute for policy authority.
+  - **11.23** task contracts and **11.26** technical change/release actions must obey the applicable policy and approval hierarchy. PEWE executes checks but must not become a competing policy registry. Link policy decisions to the existing core audit architecture rather than creating a parallel audit store.
+- **11.26 / file 17 — technical change, release and safe deployment governance**
+  - Owns the end-to-end technical change lifecycle across code, architecture, configuration, databases, infrastructure, integrations, tools, policies, AI components, dependencies and deployments: change request, impact/risk assessment, environments, independent review, test gates, authorization, staged rollout, migration, post-release monitoring, rollback and change history.
+  - Reuse section 52 for the boundary with **11.44** projects, **11.45** knowledge and **11.46** workflows: projects may initiate changes, workflows may execute approved steps, and knowledge captures lessons; 11.26 controls technical system changes and releases.
+  - Reuse sections 39 and 74.5: **11.17** owns agent release/version identity and compatibility; **11.36** owns software/dependency/component supply-chain integrity; **11.82** owns configuration items, baselines, dependency maps and drift; **11.80** owns source code/build artifacts; **11.65** owns enterprise architecture; **11.35** enforces runtime containment; **11.38** owns secret values. 11.26 coordinates change authorization and deployment but does not absorb these specialist master records.
+  - 11.26 itself explicitly calls for integration with 11.17 agent versioning and 11.25 policy governance. Preserve distinct identifiers and link change_request_id, release_id, agent_version_id, configuration_item_id, build_artifact_id, dependency/component IDs and approval/evidence references. These are candidate interface identifiers, not an approved schema.
+  - Reuse section 76.3: **11.78** owns organizational transformation/capability adoption, whereas 11.26 owns technical change and safe deployment. Organizational adoption and technical release may be linked but are not the same change authority.
+
+### 119.4 Earlier audit work reused; no repeated pairwise investigations
+- File 13: reuse sections 64, 74.3 and 82 for resource allocation, finance, procurement, payments and provider boundaries. Section 82 directly revalidated the complete source texts and current continuity ledger for 11.22, 11.42, 11.50, 11.43 and 11.74.
+- File 14: reuse sections 53 and 74.2 for task-contract boundaries with evidence, projects, workflows, context, MAOS and PEWE.
+- File 15: reuse sections 74.4 and 83 for source/evidence/knowledge/memory and document-custody boundaries.
+- File 16: reuse sections 44 and 74.5 for policy, instruction, permission, identity, runtime, tool and security boundaries.
+- File 17: reuse sections 39, 52, 74.5 and 76.3 for agent versioning, project/workflow/knowledge, configuration/code/build and organizational change boundaries.
+- Earlier completed pairwise checks were referenced rather than repeated as new semantic investigations. This batch's new full cross-corpus comparison of files 13–17 against all 40 source files and all 19 decision records is recorded in section 119.2.
+
+### 119.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 13–17 each have a full normalized substantive-paragraph match with their direct source counterpart (42/42, 48/48, 44/44, 50/50 and 70/70 respectively); retain both paths and provenance.
+  - No exact paragraph matches with the other 39 source files, any of the 19 decision records, or the continuity ledger; no exact paragraph overlap among files 13–17.
+  - Semantic classifications are complementary integration boundaries, with a confirmed budget-role overlap between 11.22 and 11.42 and previously recorded evidence/document and legal/contract interface gaps. Do not merge systems or infer approved resolutions.
+- All five archive targets explicitly state `مقترح للاعتماد المبدئي`. Their status remains proposals; direct source correspondence, adjacent approved-in-principle decisions, or approved architecture stages do not approve these five proposals and do not establish implementation.
+- The corpus-wide global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 13–17 only; it does not close the global index.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 18–22, after checking the progress register's existing pairwise/cross-corpus work to avoid duplicate effort.
