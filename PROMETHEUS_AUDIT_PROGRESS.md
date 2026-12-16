@@ -1745,3 +1745,61 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - The two Library registers, the detailed GitHub architecture audit, the continuity ledger and the active progress register now have distinct identities and roles in the audit map.
 - Remaining documentation gap: PM-REG-001's approved decisions are not yet linked to their final sections/evidence in the repository, and its file manifest/findings are not updated. This is a traceability gap, not permission to modify that Library document.
 - No Library file, continuity ledger, detailed audit register, source archive or branch was changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 74. Work log — unified ownership/interface map for approved stages 6–11 and audit-register findings (2026-12-16)
+
+### 74.1 Agent, team, skill and certification records
+- **11.20 Agent Registry remains the single authoritative agent catalogue.** MAOS stage 8's Agent Registry is an orchestration-facing component/view that reads and links the authoritative 11.20 record; it must not create a second master agent registry.
+- **11.33 owns security identity**; 11.20 owns the logical agent profile and agent_id; 11.19 owns actual permission grants; 11.18 owns live operational health; 11.17 owns the agent release bundle/version; 11.13 owns skill definitions and skill assessments.
+- **11.12 remains unresolved.** MAOS Agent Registry, QTCI testing and independent verification can supply evidence, but must not be treated as a substitute for the missing standalone agent-evaluation/certification authority.
+- MAOS specialization/team allocation uses 11.14 and 11.15; team communications use 11.16; task obligations use 11.23. File 81's draft 16-specialization taxonomy maps to these authorities and 11.13; it does not create 16 mandatory agents or another registry.
+- PSES is the approved future integration/governance layer for skills and extensions. It must reference 11.13 skills, 11.30 tools, 11.36 software supply chain and 11.38 secrets, rather than duplicate those authoritative registries.
+
+### 74.2 Planning, workflow and execution
+- **MAOS stage 8** owns multi-agent task planning, delegation, team coordination, collaboration and handoff. It consumes project/task/agent records from 11.44, 11.23, 11.20, 11.14 and 11.15.
+- **11.23 owns the task contract** (objective, inputs, outputs, acceptance criteria, constraints, evidence and delivery). It is not a workflow engine or execution runtime.
+- **11.46 owns process/SOP/workflow definitions and transition rules**; **11.44 owns project/portfolio scope, budget, resources and deliverables**.
+- **PEWE stage 9 owns general execution orchestration** (scheduler, runtime, tool/action gateway, checkpoints, retries, compensation, approvals, result verification and execution state). It executes workflow steps defined by 11.46 and tasks contracted by 11.23; it does not take ownership of project records, task contracts or process definitions.
+- QTCI's Test Execution Engine is a specialized test runner. It should use PEWE's general execution controls/runtime rather than become a second general-purpose execution engine. The 3.70 gap is therefore design-addressed by PEWE, with implementation still unverified.
+
+### 74.3 Models, providers, tools and resources
+- **UIE owns centralized model invocation/routing** for all agents; Provider Adapter Layer stage 5 owns normalized provider adapters and connection contracts.
+- 11.67 owns AI/model governance and risk assessment; 11.74 owns external-provider/service lifecycle, contracts, availability, pricing, dependencies and exit; 11.17 binds the selected model/version into the agent release; 11.37 secures API integrations; 11.22 measures usage and resource economics.
+- These responsibilities must remain separate: UIE routes/invokes; 11.67 governs model risk; 11.74 governs provider relationships; 11.37 secures the interface; 11.22 measures consumption/cost. None should create a competing model/provider master record or routing engine.
+- 11.30 remains the authoritative tool registry/governance system. PEWE Tool & Action Gateway enforces access to approved tools; it must not create a second tool catalogue or bypass 11.19 permissions, 11.25 policy, 11.35 isolation or 11.38 secrets.
+- 11.14 allocates operational resource quotas; 11.22 measures usage; 11.42 owns financial accounting/budgets; 11.43 owns procurement/assets/subscriptions; 11.44 owns project budgets; 11.66 owns institutional performance/value metrics. A resource quota is not financial spending authority.
+
+### 74.4 Research, knowledge, evidence, documents and memory
+- **KRIS stage 10 owns research execution, source discovery, credibility assessment, evidence/claim analysis, cross-validation and synthesis.**
+- 11.31 remains the source/data reliability authority; 11.24 owns evidence-item provenance and claim linkage; 11.45 owns approved institutional knowledge; 11.75 owns official documents/records and retention; PUMS stage 7 owns memory ingestion/classification/indexing/retrieval/lifecycle in the existing PROMETHEUS_CORE database.
+- KRIS produces verified research and hands approved knowledge to PUMS; it must not become a second permanent knowledge/memory store. PUMS retrieves/organizes but does not independently certify the truth of a claim. Source, evidence, knowledge, document, memory and context remain separate linked entities.
+- File 82's digital intelligence/web/social research functions are KRIS use cases, not a new source/evidence/knowledge authority.
+
+### 74.5 Security, identity, permissions, audit and configuration
+- The approved Security & Trust design is an integration/control layer over existing specialist authorities:
+  - 11.33 identity and authenticity.
+  - 11.38 secrets, keys and credentials.
+  - 11.25 policy and instruction hierarchy.
+  - 11.19 permission grants and enforcement decisions.
+  - 11.30 tool approval/governance.
+  - 11.39 data classification.
+  - 11.40 privacy/legal basis and data-subject rights; 11.54 technical data protection.
+  - 11.35 runtime isolation and containment.
+  - 11.53 security incident response; 11.55 risk/control/audit oversight.
+- Security Gateway must enforce these authorities, not replace them with a parallel identity, policy, permission, secrets or data-classification database.
+- **Audit and telemetry:** PROMETHEUS_CORE's existing audit_log remains the core audit record. 11.27 owns telemetry/observability; 11.24 evidence; 11.75 official records; 11.55 risk/audit findings; 11.53 security incidents. Security & Trust Audit & Evidence, PEWE Execution Monitoring & Audit, PUMS Memory Audit and QTCI test reporting are domain event producers/consumers/views linked to the central record architecture, not separate competing master logs.
+- **Configuration:** 11.82 owns configuration items, baselines, dependency maps and drift; 11.34 owns instruction/configuration content; 11.17 owns agent release bundles; 11.26 owns technical change approval; 11.80 owns code/build artifacts; 11.65 owns architecture; 11.35 enforces runtime boundaries; 11.38 owns secret values. A configuration reference must not duplicate the secret value or the authoritative content owned by another system.
+
+### 74.6 Product, quality and business interfaces
+- QTCI stage 11 owns system-wide test planning, independent verification, quality metrics, regression and controlled improvement; PEWE executes tests; MAOS allocates specialist reviewers; KRIS supplies research references; PUMS retains approved results.
+- The existing 11.56 quality system remains the domain authority for its quality policy, defects, nonconformities and corrective/preventive actions unless a separate owner-approved decision changes that boundary. QTCI coordinates system-level verification; it must not silently duplicate every domain quality registry.
+- 11.48 product lifecycle, 11.47 service/customer requests, 11.70 customer relationship, 11.49 marketing/sales, 11.50 revenue/payments, 11.51 contracts, 11.52 IP/licensing, 11.41 legal compliance and 11.43 procurement retain their distinct records and owners. KRIS and file 82 may supply research/market intelligence but do not assume authority to execute commercial, financial, contractual or publishing actions.
+- File 82's investment/opportunity research is analysis only: it does not authorize investment, trading, purchases, paid subscriptions, external account actions or publication. File 82's application/device interaction must use the existing identity/permission/policy/connector/secrets/isolation/audit controls and owner approval for sensitive actions.
+
+### 74.7 Status and remaining global checks
+- This is a source-grounded interface/ownership crosswalk between audit topics and the later approved design stages; it is not a new architecture approval and does not establish implementation.
+- Full-file SHA joins, within-batch exact-paragraph checks, all-78 archive comparisons for files 81–82, and all-40-source/all-19-decision comparisons for files 81–82 are recorded in prior sections.
+- The corpus-wide cross-batch exact-paragraph index for all 82 archive files against one another and against all 40 source-section files/19 decision records remains OPEN; do not claim that a complete global paragraph scan has been run. The existing within-batch results found only status/review boilerplate, but cross-batch confirmation is still required.
+- The full semantic mapping of all 81 audit topics to every source/ledger entry remains OPEN beyond the reconciliations explicitly recorded in sections 72–74. Prior source-group checks are retained and need not be repeated.
+- No source, decision, continuity ledger, audit register, blueprint or backlog file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
