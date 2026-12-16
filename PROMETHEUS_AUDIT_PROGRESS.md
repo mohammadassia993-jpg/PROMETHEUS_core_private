@@ -2805,3 +2805,29 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - File 79 has prior focused semantic work in sections 27, 63 and 71, including overlap analysis with files 82 and existing business systems. This partial exact-text batch does not replace that semantic review.
 - Corpus comparison status: 10/40 source files complete; 30 source files and all 19 decision files remain for this target.
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+
+## 102. Corpus comparison — archive file 79 against all 40 source files (2026-12-16)
+
+### 102.1 Target and method
+- Target: exact source path `PROMETHEUS_ARCHIVE/الملف  79` (double space), SHA `efd0e55027b3f084a807f9f430d31e5d0d58f2a7`, 73 normalized paragraphs at the minimum 55-character threshold.
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim; count exact normalized paragraph matches. This detects exact paragraph reuse only and does not establish semantic equivalence or absence of functional overlap.
+- Item-level status remains `مقترح — غير معتمد (PROPOSED — NOT APPROVED)`.
+
+### 102.2 Source group — completed four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file (recorded in section 101).
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 102.3 Combined result and semantic boundaries
+- The source-side exact-text sweep is complete for file 79. The 19 decision files remain to be compared.
+- Prior semantic work in sections 27, 63 and 71 remains applicable: file 79 proposes a dedicated corporate/company intelligence and business-opportunity research capability. It overlaps by domain with competitive intelligence, innovation/R&D, marketing and sales, international expansion, enterprise performance, payments/revenue, and file 82's business/investment research, but this should be treated as potential functional overlap/complement rather than a duplicate without detailed requirement mapping.
+- Preserve the exact status `PROPOSED — NOT APPROVED`; do not promote the proposal to an approved subsystem or implementation instruction.
+- Zero exact paragraph matches do not establish absence of semantic overlap, shared data entities or integration dependencies.
+
+### 102.4 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Next: compare file 79 with all 19 current `docs/decisions/` files, then select the next unfinished archive target after checking this register. Audit remains IN PROGRESS.
