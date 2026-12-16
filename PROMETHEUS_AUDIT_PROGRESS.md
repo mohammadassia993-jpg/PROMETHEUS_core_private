@@ -3561,3 +3561,89 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 18–22 only; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 23–27, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+## 121. Batch corpus audit — archive files 23–27 (sections 11.32–11.36) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 121.1 Scope, inventory, provenance and method
+- Resumed from section 120. Batch targets: `PROMETHEUS_ARCHIVE/الملف 23` through `PROMETHEUS_ARCHIVE/الملف 27`, corresponding to sections 11.32–11.36.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 23 / 11.32 Agent Context Engineering, Management & Isolation: SHA `5d90edf249a7627789f549846bff42eaf8dd2844`; 41 paragraphs.
+  - File 24 / 11.33 Agent Identity Assurance, Integrity & Anti-Impersonation: SHA `5ca208a572b1376084a2770139562516fc4ef992`; 51 paragraphs.
+  - File 25 / 11.34 Agent Core Instructions, Configuration Governance & Behavioral Integrity: SHA `2f31149dd2841ba2cb27dfc4e9f5007d77477fd7`; 55 paragraphs.
+  - File 26 / 11.35 Agent Runtime Isolation, Execution Containment & Environment Security: SHA `f39eb92853be664231cb98c0a3fc4f4ed015e5ab`; 43 paragraphs.
+  - File 27 / 11.36 Software Supply Chain Governance, Dependency Integrity & Component Security: SHA `553d092fb0f7cc0f3f760ff26016ef7e912d1f34`; 32 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. Every source and decision file was fetched and compared against each target. Direct source counterparts were also checked using Markdown-clean paragraph normalization. The complete continuity ledger was fetched and compared.
+- Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 121.2 Direct source counterparts and exact-text results
+- **File 23 / 11.32**
+  - Direct source: `docs/source/SECTION_11_32_AGENT_CONTEXT_ENGINEERING_MANAGEMENT_ISOLATION.md`, SHA `db4c4c5a5a06e2e6e29a4287cd39775d2ded9441`.
+  - Full substantive match: 41/41 normalized paragraphs. No additional paragraph matches with the other 39 source files.
+- **File 24 / 11.33**
+  - Direct source: `docs/source/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_INTEGRITY_ANTI_IMPERSONATION.md`, SHA `15a8d811cf8674237464d37cfe335f8379ea7933`.
+  - Full substantive match: 51/51 normalized paragraphs.
+  - Additional matches with 9 other source files are administrative status boilerplate only: the sentence `الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام.` appears in sections 11.34, 11.35, 11.45, 11.46, 11.47, 11.49, 11.50, 11.51 and 11.52. No additional substantive requirement paragraph is shared.
+- **File 25 / 11.34**
+  - Direct source: `docs/source/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_BEHAVIORAL_INTEGRITY.md`, SHA `3bde33c204f2bf17b0f7257a0051a0788a3aab0e`.
+  - Full substantive match: 55/55 normalized paragraphs.
+  - Additional matches with 9 other source files are the same administrative status sentence only: sections 11.33, 11.35, 11.45, 11.46, 11.47, 11.49, 11.50, 11.51 and 11.52. No additional substantive requirement paragraph is shared.
+- **File 26 / 11.35**
+  - Direct source: `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md`, SHA `57b493f6532f59fda0e7fcf7137a6ec91d2830cb`.
+  - Full substantive match: 43/43 normalized paragraphs.
+  - Additional matches with 9 other source files are the same administrative status sentence only: sections 11.33, 11.34, 11.45, 11.46, 11.47, 11.49, 11.50, 11.51 and 11.52. No additional substantive requirement paragraph is shared.
+- **File 27 / 11.36**
+  - Direct source: `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md`, SHA `ea8ee4496884a8a44260a66ef49d2c7aba3d8dcb`.
+  - Full substantive match: 32/32 normalized paragraphs.
+  - Additional matches with 7 other source files are administrative status boilerplate only: sections 11.37, 11.38, 11.39, 11.41, 11.42, 11.43 and 11.44. The sentence includes the reviewable/preliminary-approval qualification; no additional substantive requirement paragraph is shared.
+- Across all five targets, the 19 decision records produced zero exact normalized substantive paragraph matches. The continuity ledger produced zero exact normalized substantive paragraph matches for each target.
+- Within archive files 23–27, files 24/25, 24/26 and 25/26 share one generic approval-status sentence only. No substantive requirements paragraph is shared between these files; all other target pairs have zero exact normalized paragraph matches.
+- Archive/source blob SHAs differ. The verified result is full normalized substantive-paragraph correspondence, not byte-identical blobs. Retain both source locations and provenance.
+
+### 121.3 Semantic reconciliation and authoritative functional boundaries
+- **11.32 / file 23 — context engineering and isolation**
+  - Owns the construction, selection, prioritization, freshness, provenance, scope, isolation and expiry of the information/instructions/evidence supplied to a particular agent for a particular task or project. Its governing principle is least necessary context, not indiscriminate access to everything the system can reach.
+  - Reuse sections 43 and 74.4: **PUMS** owns durable memory/knowledge storage, indexing, retrieval and lifecycle; **KRIS** performs research and source/evidence analysis; **11.31** governs source identity and trust; **11.24** governs claim-level evidence; **11.79** governs enterprise data assets and architecture. 11.32 assembles a task-scoped context from approved references; it must not become a second memory, knowledge, source or evidence repository.
+  - Reconcile with **11.25** policy hierarchy, **11.19** permissions, **11.33** verified identity and **11.39** data classification: context selection cannot grant access, override policy, change identity or lower data-protection requirements. Keep context_id, task_id, project_id, source_id, evidence_id and memory/knowledge references distinct and linked.
+  - Its integration list names the central brain, agent factory, skills, model layer, execution engine, memory/knowledge, data governance, security, quality and operations. These are dependencies/consumers, not a transfer of their authoritative ownership.
+- **11.33 / file 24 — agent identity assurance**
+  - Owns proof and lifecycle assurance of each agent's identity: unique identity, issuer, authenticity credentials, identity verification, delegation-chain integrity, sender/result authenticity, identity changes, suspension/revocation and traceability of identity-related incidents.
+  - Reuse sections 36 and 74.1/74.5: **11.20** owns the logical agent profile/catalogue and agent_id; **11.33** proves the agent's security identity/authenticity; **11.19** owns permission grants; **11.38** owns secret/key/credential material; **11.17** owns agent release/version identity; **11.16** carries communications and message provenance; **11.35** enforces runtime boundaries. A registry entry is not proof of identity, a verified identity is not a permission grant, and a credential store is not an identity authority.
+  - Preserve separate user, agent, model, tool and delegating-authority identities. Link identity proof and delegation evidence to the existing audit/evidence architecture; do not create a second agent catalogue or permission database.
+- **11.34 / file 25 — core instructions and configuration governance**
+  - Owns the agent's stable role definition, core instructions, behavioral constraints and controlled instruction/configuration versions; protects against unauthorized edits, silent behavioral drift and unreviewed production replacement.
+  - Reuse sections 44, 58.5 and 74.5: **11.25** owns institution-wide policy authority and instruction precedence; **11.32** assembles temporary task context; **11.17** owns agent release/version bundles; **11.26** governs technical change and safe deployment; **11.19** grants permissions; **11.33** establishes identity; **11.29** supplies adversarial tests; **11.30** governs tools. These records are related but distinct: agent instructions cannot override policy, context cannot rewrite stable instructions, and an instruction change must pass version/change/test/approval controls.
+  - The file explicitly connects instruction integrity to 11.29 prompt-injection/adversarial tests. The test system verifies behavior; it does not become the owner of the instruction source or policy hierarchy.
+- **11.35 / file 26 — runtime isolation and execution containment**
+  - Owns the runtime environment boundaries and containment controls: isolation between agents, tasks, projects and customers; separation of development/test/production; filesystem, process, network and resource boundaries; containment of failures and suspicious workloads; and controlled cleanup/recovery.
+  - Reuse sections 44, 45, 56 and 74.5: **11.19** authorizes access; **11.25** defines policy constraints; **11.30** approves/governs tools; **11.32** scopes context; **11.34** governs agent instructions/configuration; **PEWE** orchestrates general execution; **11.18** monitors agent health; **11.27** observes system-wide activity; **11.28** diagnoses/remediates failures; **11.21** coordinates business continuity; **11.22** controls operational resource quotas.
+  - Isolation is an enforcement boundary, not a substitute for authorization, policy or tool approval. A successful run inside a sandbox does not by itself prove the output is correct or approved for production. PEWE should request and use isolation controls rather than create a competing sandbox authority.
+- **11.36 / file 27 — software supply-chain and dependency integrity**
+  - Owns the provenance, integrity, dependency graph and security/lifecycle assessment of software components from source selection and acquisition through build, installation, operation, update, replacement and retirement. It covers direct/transitive dependencies, packages, frameworks, container images, build/test tools, source authenticity, vulnerability and licence checks, component fingerprints, affected-product tracing, exceptions and safe replacement.
+  - Reuse sections 44, 55 and 74.3/74.5: **11.30** owns the approved tool catalogue and tool-specific suitability/lifecycle; **11.17** owns agent release/version compatibility; **11.26** owns system-wide technical change/release authorization; **11.80** owns software engineering/source/build artifacts; **11.35** enforces runtime containment; **11.37** secures APIs/integrations; **11.38** owns secrets; **11.27** supplies monitoring; **11.28** handles diagnosis/recovery.
+  - PSES is the approved design-level integration/governance layer for skills, extensions, tools and connectors. It must reference 11.30's tool catalogue and 11.36's supply-chain assessments rather than duplicate either registry. A tool can be approved for a use case yet still depend on a vulnerable component; tool suitability and component provenance are linked but distinct decisions.
+  - Link component_id, dependency_id, package/build artifact identifiers, tool_id, agent_version_id and change_request_id where defined by later approved contracts. These are interface candidates, not an approved schema. Do not infer that a component is safe merely because its source is public or its licence is permissive.
+
+### 121.4 Earlier audit work reused; no repeated investigations
+- File 23: reuse sections 43 and 74.4 for context versus source, evidence, enterprise data, research and PUMS memory; section 44 for policy/permissions/runtime boundaries.
+- File 24: reuse section 36 for identity versus digital assets, permissions, secrets and agent records; sections 54, 74.1 and 74.5 for identity, registry, permission and security ownership.
+- File 25: reuse sections 44, 58.5 and 74.5 for instructions versus policy, context, versions, change, identity, permissions and configuration ownership.
+- File 26: reuse sections 44, 45, 56 and 74.5 for runtime containment versus permissions, tools, APIs, secrets, self-healing, continuity and observability.
+- File 27: reuse sections 44, 55 and 74.3/74.5 for software supply chain versus tool governance, PSES, agent versions, runtime, secrets and security integration.
+- The additional cross-source paragraph matches outside direct counterparts were inspected individually. They are approval-status boilerplate only, not repeated system requirements. Previously completed archive-file pairwise investigations were reused rather than rerun.
+
+### 121.5 Classification, approval and checkpoint
+- Text classification:
+  - Files 23–27 each fully match their direct source counterpart after paragraph normalization (41/41, 51/51, 55/55, 43/43 and 32/32 respectively).
+  - Additional cross-source matches for files 24–27 are limited to generic approval-status boilerplate, with no additional substantive requirement duplication.
+  - All 19 decision records and the continuity ledger have zero exact normalized substantive paragraph matches with each target.
+  - Within-batch archive overlaps are status-only between files 24, 25 and 26; no substantive requirements duplication was found.
+- Approval-state preservation:
+  - File 23 / 11.32 remains `مقترح للاعتماد المبدئي`.
+  - Files 24–26 / 11.33–11.35 retain `معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام`; this is design-level approval wording, not evidence of implementation.
+  - File 27 / 11.36 retains its preliminary design approval wording and explicit qualification that it remains reviewable/refinable within the comprehensive architecture review.
+  - None of these statuses was upgraded or interpreted as implementation authorization.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 23–27 only; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 28–32, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
