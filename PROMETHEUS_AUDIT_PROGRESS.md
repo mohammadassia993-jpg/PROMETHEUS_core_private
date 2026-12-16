@@ -2465,3 +2465,30 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - Confirmed: the continuity ledger lacks explicit 11.81/SRE/SLO/SLI traceability in the targeted searches.
 - Open: establish the canonical 11.81 source/decision counterpart, add explicit reciprocal crisis-escalation interfaces with 11.71, and define service/incident/telemetry/release data contracts without duplicate masters.
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 90. Corpus comparison batch — 11.81 against the first 20 source files and all 19 decision files (2026-12-16)
+
+### 90.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 74` / 11.81, SHA `629c4b88c95a9523ad57a5bade28d56221844825`, 41 normalized paragraphs (minimum 55 characters).
+- Method: normalize line endings, split paragraphs, collapse internal whitespace and trim; count exact normalized paragraph matches and compare full-file SHA separately. This detects exact paragraph reuse only; semantic similarity is a separate review task.
+
+### 90.2 Source-file batches completed
+- Batch 1 (10 files): `FOUNDATION_AND_AGENT_FACTORY_PART1.md` and sections 11.13 through 11.21. All 10 returned zero exact normalized paragraph matches with 11.81; no full-file SHA match.
+- Batch 2 (10 files): sections 11.22 through 11.31. All 10 returned zero exact normalized paragraph matches with 11.81; no full-file SHA match.
+- Total source files checked in this run: 20/40; total exact paragraph matches: 0.
+
+### 90.3 Decision-file batches completed
+- Batch 1 (10 files): `AF-001_DYNAMIC_AGENT_CREATION.md` and decision records 11.33–11.39, 11.41 and 11.42. All 10 returned zero exact normalized paragraph matches with 11.81.
+- Batch 2 (9 files): decision records 11.43–11.47 and 11.49–11.52. All 9 returned zero exact normalized paragraph matches with 11.81.
+- Total decision files checked in this run: 19/19; total exact paragraph matches: 0.
+- The 19 decision records are concise approval/rationale records; zero paragraph matches does not imply they have no related design intent. Their purpose and approval status must be reconciled semantically, not treated as competing detailed specifications.
+
+### 90.4 Current corpus-sweep coverage and limits
+- Combined coverage from this run: 39/59 files in the source + decision groups (20 source + 19 decisions).
+- Remaining in this 11.81-targeted sweep: 20 source files. This is not yet a full 82-archive-file × 59-source/decision global sweep.
+- No exact normalized paragraph duplicates were found in the 39 files checked. This result is limited to 11.81 as the comparison target and the stated paragraph threshold.
+- Do not infer semantic non-overlap from zero exact matches. Existing semantic boundaries and integration findings in earlier progress sections remain in force.
+
+### 90.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
