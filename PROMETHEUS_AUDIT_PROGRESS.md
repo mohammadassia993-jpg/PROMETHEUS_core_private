@@ -2971,3 +2971,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 107.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 81.
+
+
+
+## 108. Corpus comparison — archive file 82 against all 40 source files (2026-12-16)
+
+### 108.1 Target and status
+- Target: exact source path `PROMETHEUS_ARCHIVE/الملف  82` (double space), SHA `ba7a02e6c52917909e5833ba9ee48c4564cb16ee`, 32,395 characters and 157 normalized paragraphs at the minimum 55-character threshold.
+- Item-level status remains `مسودة تأسيسية للمراجعة`; do not treat the proposal as an approved subsystem or implementation authorization.
+
+### 108.2 Source group — completed four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 108.3 Semantic boundaries and prior analysis
+- Existing semantic analysis in sections 41, 68 and 71 remains applicable. File 82 spans investment/opportunity research, web and link access, social-platform intelligence, application/device interaction, connectors, identity/access, evidence, orchestration, memory, audit, security/privacy, testing, mobile compatibility and cost.
+- Its investment/business/opportunity research overlaps with file 79 by domain, but file 82 adds broader web access, social intelligence and controlled application/device interaction. Treat as potential complementary overlap; do not merge or delete either source based only on shared subject matter.
+- Its digital-intelligence and web/social research are use cases of the existing KRIS/source-evidence architecture, not authority to create a parallel evidence, memory or knowledge store.
+- Application/device interaction must remain subordinate to existing identity, permission, policy, connector, secrets, isolation and audit controls. Research or analysis text does not authorize investments, trades, purchases, paid subscriptions, external account actions or publication.
+- Earlier focused comparisons and the broader prior sweep in section 68 found no exact normalized paragraph matches across their tested sets. The current 40-source sweep confirms zero exact matches at the 55-character threshold.
+- Preserve the draft status; do not treat the source as an approved implementation plan.
+
+### 108.4 Limits and checkpoint
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+- All 19 decision files remain to be checked for file 82.
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
