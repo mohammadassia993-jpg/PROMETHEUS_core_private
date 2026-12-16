@@ -1803,3 +1803,25 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - The corpus-wide cross-batch exact-paragraph index for all 82 archive files against one another and against all 40 source-section files/19 decision records remains OPEN; do not claim that a complete global paragraph scan has been run. The existing within-batch results found only status/review boilerplate, but cross-batch confirmation is still required.
 - The full semantic mapping of all 81 audit topics to every source/ledger entry remains OPEN beyond the reconciliations explicitly recorded in sections 72–74. Prior source-group checks are retained and need not be repeated.
 - No source, decision, continuity ledger, audit register, blueprint or backlog file was modified. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
+
+
+## 75. Work log — targeted cross-batch global search of repeated archive status boilerplate (2026-12-16)
+
+### 75.1 Method
+- Took the repeated paragraphs identified by the within-batch scan in section 16.2, recovered their exact text from representative source files, and searched each exact phrase across the main repository corpus.
+- This is a targeted global search for known repeated boilerplate, not a complete global index of every paragraph. Search results are limited to the indexed/default-branch corpus; audit-branch review files require separate branch-aware verification.
+
+### 75.2 Confirmed cross-batch boilerplate groups
+- `الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام.` — 23 indexed matches across archive files 24–26, 36–44 and 37–43 as returned by search, plus related source/decision documents. It is an approval-status line, not a repeated functional requirement.
+- `الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام، وقابل للمراجعة والتنقيح ضمن المراجعة المعمارية الشاملة.` — 18 indexed matches across archive files 27–35 and related source-section/documentation records. It is review-status metadata.
+- `الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العامة للمستخدم.` — four matches in archive files 52–55; status boilerplate.
+- `الحالة: معتمد مبدئياً وفق قاعدة الاعتماد التصميمي العام، وقابل للمراجعة والتطوير أثناء إعداد المعمارية التفصيلية.` — seven matches in archive files 45–51; status boilerplate.
+- `لم يُنفذ أي تعديل أو تشغيل أو نشر نتيجة إعداد هذا القسم.` — four matches in archive files 57–60; non-execution disclaimer.
+- `قسم معماري مقترح للاعتماد المبدئي وفق قاعدة التطوير العامة، ويخضع للمراجعة والتكامل مع بقية أقسام الوثيقة قبل التنفيذ.` — 14 matches in archive files 61–74; proposed-status disclaimer.
+- The repeated audit-review template sentence and the repeated database-ID disclaimer belong to the separate audit branch/register; default-branch code search did not surface them as archive-source matches. Their review-register occurrences remain recorded in sections 19 and 22.
+
+### 75.3 Interpretation
+- The repeated paragraphs found by this targeted cross-batch search are approval-state, proposal-state or non-execution metadata. They are not duplicate PROMETHEUS system requirements, and each occurrence must remain attached to its own source file and date/status context.
+- No substantive repeated capability paragraph was identified by these targeted boilerplate searches.
+- This does not close the global paragraph-index task: unknown cross-batch repeated paragraphs that were not already identified within a batch could still exist. The full 82-file archive/source/decision global paragraph index remains OPEN.
+- No original archive/source/decision/review/ledger file changed. Only this owner-approved progress register was updated. Audit remains IN PROGRESS.
