@@ -1499,7 +1499,7 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
   - `main:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters.
   - `recovery/restore-original-78-files:PROMETHEUS_CONTINUITY_LEDGER.md` — blob SHA `6a6c6c38f2662c0f684e97cef3cc81fd260d3668`, 152,906 characters.
 - Complete file contents are not byte-identical.
-- After whitespace normalization and paragraph comparison (minimum 45 characters): 201 unique paragraphs are shared; 21 unique paragraphs occur only in the main ledger; zero unique paragraphs occur only in the recovery ledger.
+- The canonical comparison already recorded in section 12.3 is retained: all 257 normalized paragraphs counted in the recovery ledger occur in the main ledger; the main ledger has 21 additional unique normalized paragraphs; zero recovery-only paragraphs. A separate set-based spot check in this session independently confirmed the subset direction and the same 21 main-only additions; its distinct-set count is not substituted for the register's canonical paragraph-count method.
 - The 21 main-only paragraphs form three additional approval blocks dated December 13, 2026:
   1. Output text 1 — model/task distribution, agent-team design criteria, and UI reference library.
   2. Output text 2 — PROMETHEUS Skills & Extensions System (PSES).
@@ -1523,3 +1523,40 @@ These results rule out verbatim paragraph repetition at the tested threshold in 
 - Semantic boundary mapping is preliminary and remains open; no semantic duplicate is declared from exact-text results alone.
 - No original source, continuity ledger, archive file, or recovery file was changed. Only this owner-approved progress register is being updated.
 - Next: reconcile the three approval blocks against the relevant decision records and planning/backlog entries, then continue the remaining source inventory and cross-corpus comparison batches. Audit remains IN PROGRESS.
+
+
+## 68. Work log — newly audited numbered sources 80–82 and path correction for 79 (2026-12-16)
+
+### 68.1 Path and provenance correction
+- The actual paths for files 79–82 in `main:PROMETHEUS_ARCHIVE/` contain TWO spaces between `الملف` and the number:
+  - `الملف  79` — SHA `efd0e55027b3f084a807f9f430d31e5d0d58f2a7`, 17,025 characters.
+  - `الملف  80` — SHA `808d9875fbd20f700c5a90e6f6a70dfccc241f80`, 3,401 characters.
+  - `الملف  81` — SHA `295891ff756bbb2677ba12a318d77145c7f04892`, 24,947 characters.
+  - `الملف  82` — SHA `ba7a02e6c52917909e5833ba9ee48c4564cb16ee`, 32,395 characters.
+- Requests using a single space for these paths return 404. Preserve the exact double-space source paths. File 79 was previously reviewed in section 63; this entry corrects its exact path and SHA provenance.
+
+### 68.2 File 80 — dated operational progress snapshot
+- File 80 is titled `PROMETHEUS CORE — سجل التقدم والاستمرارية`, dated 9 December 2026.
+- It records a historical runtime snapshot: local server/health check, Gemini chat response, memory loading, shared-Gemini agent orchestration, task 10 marked failed, and unresolved questions about task assignment, multi-chat persistence, and file/media upload.
+- Exact normalized paragraph matches (minimum 45 characters): zero against the main continuity ledger, planning backlog, `DOCUMENTATION_PROGRESS.md`, and `MASTER_ARCHITECTURE_BLUEPRINT.md`.
+- Classification: a dated operational evidence/status record, not a new architecture specification and not proof of current runtime health. Treat every runtime statement as time-bound to 9 December 2026 until independently rechecked against current code/runtime evidence. Preserve the failed-task and unresolved-question details as historical facts; do not silently convert them into current defects or resolved issues.
+
+### 68.3 File 81 — agent specializations, departments and operational tracks
+- File 81 contains 16 top-level specializations, their departments/tracks, a unified agent card, skills/tools, permissions, collaboration, performance evaluation, anti-duplication rules, and a required reconciliation process against the original 78 files.
+- Source status is `غير معتمدة نهائياً` / foundational draft for review. Preserve this item-level status; do not treat the document as a finalized org chart or authorization to create agents/departments.
+- Exact normalized paragraph matches (minimum 45 characters): zero against 20 tested candidate sources: files 1, 4, 5, 8, 11, 14, 15, 20, 23, 25, 21, 33, 34, 41, 46, 48, 60, 70, 76 and 78.
+- Functional overlaps are extensive but structurally complementary: the document defines the organizational taxonomy (specialization → department → track → role → skill → tool → workflow), while existing files own detailed system functions such as agent allocation, skills, versions, context, permissions, tools, quality, governance, and business operations.
+- Its own required pre-approval review of the 78 foundational files aligns with this audit. Preserve it as a candidate organizational framework and link its roles/tracks to existing capabilities; do not create parallel registries or duplicate authorities.
+
+### 68.4 File 82 — digital intelligence, universal access and device/application control
+- File 82 contains 74 numbered topics across investment/opportunity intelligence (including Web3), web and link access, source/evidence collection, social-platform intelligence, application/device control, identity/access, connectors, secrets, evidence, orchestration, memory, audit, security/privacy, testing, mobile compatibility, cost, and integration with UIE, SECURITY & TRUST, PUMS, MAOS, KRIS, PEWE and QTCI.
+- Source status is `مسودة تأسيسية للمراجعة`. Preserve this as the document's own status; it is not evidence that the proposed systems are implemented or individually approved for operation.
+- Exact normalized paragraph matches (minimum 45 characters): zero against 20 tested candidate sources: files 13, 35, 39, 40, 41, 48, 50, 54, 59, 63, 21, 24, 27, 28, 33, 34, 43, 44, 45 and 76. Pairwise checks against files 79, 80 and 81 also found zero exact normalized shared paragraphs.
+- Functional overlap with existing business, finance, research, marketing, cybersecurity, connectors, identity, secrets, evidence, memory and audit systems is substantial. The unique integrated scope is the combination of external digital access, social intelligence, investment/opportunity research, and controlled interaction with user applications/devices.
+- Classification: a broad integration/capability specification, not a reason to duplicate the existing master records or authorities. It must consume existing identity, permission, connector, secret, evidence, memory, audit and policy systems by reference. Preserve its explicit boundaries: technical access is not permission; sensitive actions require owner approval; studying an investment is not permission to invest; paid tools are not authorized; and source/core files are not to be modified without separate approval.
+
+### 68.5 Status and next action
+- Files 80–82 have now been read in full and exact-paragraph checked against the listed relevant source groups and project records. No exact duplicate paragraphs were found in those tested pairs.
+- File 79's actual double-space path is now explicitly recorded. Files 79–82 have zero exact normalized paragraph matches pairwise.
+- No numbered source file, continuity ledger, or original project document was changed. Only this owner-approved progress register is being updated.
+- Next: reconcile the three December 13 approval blocks against the full planning backlog and decision records; then continue semantic/interface reconciliation for files 81–82 against the remaining relevant sources and complete the outstanding branch/source inventory. Audit remains IN PROGRESS.
