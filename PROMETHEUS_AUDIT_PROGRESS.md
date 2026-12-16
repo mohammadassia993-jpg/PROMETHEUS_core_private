@@ -1913,3 +1913,46 @@ Both sections independently address:
 - Full source comparison is complete for this pair.
 - The semantic boundary and shared-register ownership remain OPEN pending explicit owner decision. Keep both files, their current titles, numbering, statuses and content unchanged.
 - No source file, decision record, continuity ledger or audit register was changed. Only this progress register was appended. Audit remains IN PROGRESS.
+
+
+## 78. Work log — reconciliation of archive files 76–78 with the current continuity ledger and planning backlog (2026-12-16)
+
+### 78.1 Direct traceability check
+- Read files 76, 77 and 78 in full and searched the current `PROMETHEUS_CONTINUITY_LEDGER.md` and `PROMETHEUS_STUDY_AND_PLANNING_BACKLOG.md` for their file identifiers and distinctive subject terms.
+- Neither live record contains a direct reference to files 76–78, and neither contains a dedicated entry for the prompt-management system described in file 77.
+- Classification: a **traceability/linkage gap**, not evidence that the underlying ideas are rejected or that the records are duplicates. Preserve each source's original approval state.
+
+### 78.2 File 76 — AI tools/skills intelligence library and internal capability factory
+- Source status: `توجه استراتيجي مقترح — يحتاج إلى اعتماد المستخدم النهائي`.
+- Its final decision table leaves the proposed tools/skills intelligence library, study of external tools, internal capability building, aggregation of capabilities, and building all 42 listed capabilities unresolved or awaiting final approval. It explicitly states that the list is not yet a verified complete inventory.
+- The continuity architecture already assigns related functions across PSES (skills/extensions), 11.30 (tool governance), 11.36 (software supply-chain integrity), KRIS (research/evidence), QTCI (testing), PEWE (execution) and 11.80 (software engineering).
+- Candidate integration boundary: file 76 is a proposed capability-discovery and internal-product strategy; it should consume those existing tool, skill, source, quality, execution and software authorities. It must not create parallel tool/skill registries or imply approval to build 42 independent applications.
+- Status remains PROPOSED / OWNER DECISION REQUIRED. No approval is inferred from adjacent approved architecture.
+
+### 78.3 File 77 — centralized prompt management and routing
+- Source status: `توجه معماري معتمد من المستخدم`; the file itself says detailed engineering, data models, UI, evaluation and retention policies are still required before implementation.
+- Its described lifecycle includes natural-language request analysis, task classification, prompt retrieval/selection, composition, context preparation, agent/skill/model selection, result verification, prompt evaluation, versioning and trace logging.
+- Related approved owners in the continuity architecture:
+  - UIE owns model/provider invocation and routing; prompt management may select/prepare a prompt and request a model route but must not become a second model router.
+  - MAOS owns agent/task planning and delegation; prompt management may provide task-specific instructions but must not replace orchestration.
+  - PSES owns skill definitions/extensions; prompts may reference skills but must not become a parallel skill registry.
+  - PUMS owns memory/context lifecycle; prompt management may request approved context but must not create a separate memory store.
+  - PEWE owns workflow execution and approvals; prompt composition does not grant execution permission.
+  - 11.25 owns policy/instruction hierarchy and conflict resolution; prompt selection cannot override policy or system instructions.
+  - 11.34 owns agent core instruction/configuration governance; versioned prompts must be linked to the applicable agent/release and must not silently alter core instructions.
+  - QTCI owns independent quality/testing evidence; prompt evaluation must use measurable tests and must not self-certify.
+- Classification: an owner-approved architectural direction with a substantial integration surface and a missing explicit architecture/traceability entry in the continuity ledger. It needs a separately documented component boundary, data model, ownership map, evaluation criteria and approval gates before implementation. This audit entry does not authorize implementation.
+
+### 78.4 File 78 — advanced intelligence specializations and controlled evolution
+- Source status: `توجه استراتيجي معتمد ضمن الرؤية المعمارية للمشروع`, with execution, changes and permissions remaining under governance.
+- It explicitly covers a unified multi-model intelligence engine, functionally distinct specializations, capabilities/skills/tools/memory, collaboration, controlled self-improvement, discovery of new specializations, isolated experimentation, independent evaluation and centralized governance.
+- This strategic direction aligns with the later approved architecture: UIE (central model/provider engine), MAOS (agent orchestration and specialization framework), PSES (skills/extensions), PUMS (memory/context), KRIS (research), PEWE (controlled execution), QTCI (independent testing and quality) and Security & Trust (permissions/governance).
+- File 78's high-level approval does not mean every detailed capability is implemented or approved for autonomous production use. File 81's 16-specialization taxonomy remains a separate unapproved draft; it must not be treated as the final team structure.
+- Classification: approved strategic vision, later decomposed into approved subsystem designs; direct source-to-ledger links and implementation status remain to be reconciled.
+
+### 78.5 Required traceability decisions
+- Add explicit references for files 76–78 to the continuity ledger only through a later owner-approved ledger revision; do not silently edit it during this audit.
+- For file 76, the owner decision on whether to approve the capability-factory strategy and the scope of the 42 candidate capabilities remains OPEN.
+- For file 77, preserve its approved direction but require a dedicated design/architecture record and explicit integration boundaries before implementation.
+- For file 78, link the approved strategic vision to stages 5–11 and distinguish strategic approval from subsystem implementation and file 81's draft taxonomy.
+- No source file, numbered archive file, continuity ledger or planning backlog was deleted or altered. Only this progress register was appended. Audit remains IN PROGRESS.
