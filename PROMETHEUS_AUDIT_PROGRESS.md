@@ -1956,3 +1956,35 @@ Both sections independently address:
 - For file 77, preserve its approved direction but require a dedicated design/architecture record and explicit integration boundaries before implementation.
 - For file 78, link the approved strategic vision to stages 5–11 and distinguish strategic approval from subsystem implementation and file 81's draft taxonomy.
 - No source file, numbered archive file, continuity ledger or planning backlog was deleted or altered. Only this progress register was appended. Audit remains IN PROGRESS.
+
+
+## 79. Work log — detailed comparison of innovation/R&D 11.57, experimentation 11.73, and source provenance for the duplicate 11.57/11.58 files (2026-12-16)
+
+### 79.1 11.57 vs 11.73
+- Compared the full text of file 48 (11.57), file 55 (11.57) and file 66 (11.73).
+- Exact normalized paragraph matches (minimum 45 characters): zero for 48/55, zero for 48/66, and zero for 55/66.
+- Both 11.57 versions own the innovation/R&D portfolio: discovering opportunities and technologies, conducting research, developing prototypes, evaluating feasibility and transitioning successful discoveries into internal capabilities, products or services.
+- 11.73 owns the controlled experiment record and validation lifecycle: a testable hypothesis/question, expected result, owner, approved resources/budget, environment/scope, affected participants, success/failure criteria, risks/approvals, evidence, final decision and lessons.
+- Classification: 11.57 is the innovation/research portfolio and capability-transition owner; 11.73 is the experiment-level validation and evidence owner. 11.57 may sponsor/own a research initiative, while each experiment is registered and evaluated under 11.73. This is complementary ownership, not a duplicate subsystem. Keep the 11.57/11.73 relationship linked in both audit and continuity traceability.
+
+### 79.2 Duplicate 11.57 versions — substantive differences
+- File 48 has 36 sections and emphasizes innovation portfolio governance, research, experimentation, prototype development, feasibility, capability incubation and transition.
+- File 55 also has 35 sections and emphasizes a continuous institutional R&D engine, scientific/technical/applied research, emerging technology, prototypes, experiments, hypothesis validation, capability development and commercialization.
+- Both use preliminary design-approval language, but differ in their final wording and content structure. Neither source identifies itself as a superseding version of the other.
+- No exact normalized paragraph matches were found. The overlap is at the same section number and same institutional function, with distinct formulations and additional unique requirements in each source.
+
+### 79.3 Duplicate 11.58 versions — status difference
+- File 49 (11.58) ends with preliminary design approval language and says it is not evidence that any partnership or external contact has actually occurred.
+- File 56 (11.58) labels itself a detailed proposal compatible with the user's general approval rule, explicitly says it has not been modified/operated/published, and says it remains open to review and development before being fixed in the main document.
+- Both cover partner discovery, evaluation, due diligence, risk, planning, negotiation, approvals, agreements, shared responsibilities, joint projects, resources, confidentiality, IP, performance, disputes, renewal and termination, but their paragraph sets have zero exact normalized matches.
+- Classification: overlapping detailed specifications with a meaningful item-level status distinction. The broader preliminary approval wording in file 49 must not be used to erase file 56's explicit detailed-proposal/review status. Neither file is declared canonical or superseded.
+
+### 79.4 Provenance limitation
+- GitHub path-history queries show the four archive paths 48, 49, 55 and 56 appearing in the same archive-import commit dated 13 December 2026, whose message states that the original 78 Arabic files were moved into `PROMETHEUS_ARCHIVE`.
+- This establishes their common archive-import event, but does not establish their original drafting order or which text was intended to supersede the other. The visible path history therefore does not resolve canonical lineage.
+- Preserve all four files and their provenance. A source-history export or original conversation/date evidence would be required before asserting supersession.
+
+### 79.5 Status
+- The 11.57/11.73 functional boundary is now directly supported by full source comparison.
+- The duplicate 11.57 and 11.58 identifiers remain unresolved source-integrity/approval-lineage issues requiring an owner decision after provenance review.
+- No source file, numbered archive file, continuity ledger, decision record or audit register was changed. Only this progress register was appended. Audit remains IN PROGRESS.
