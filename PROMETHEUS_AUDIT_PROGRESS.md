@@ -3331,3 +3331,69 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - Semantic classification: MAOS integration overlap plus complementary boundaries with team allocation, leadership, permissions, identity, task contracts, evidence, context, policy, observability, recovery, tools, API security, secrets and versioning. Preserve authoritative ownership and use shared identifiers/references; do not create parallel communication, context, identity, task, evidence or audit registries.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next target: archive file 8 (11.17 Agent Versioning, Updates, Compatibility & Rollback), after checking the existing pairwise/cross-corpus work to avoid duplicate effort.
+
+
+## 118. Batch corpus audit — archive files 8–12 (sections 11.17–11.21) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 118.1 Scope, inventory and method
+- Batch targets: `PROMETHEUS_ARCHIVE/الملف 8` through `PROMETHEUS_ARCHIVE/الملف 12`, corresponding to sections 11.17–11.21.
+- Target blob SHAs:
+  - File 8 / 11.17: `a7447fbb456c0618203f91cb64301b8ced936f38`.
+  - File 9 / 11.18: `88cd6bdce685469173efd53ec04575467801a816`.
+  - File 10 / 11.19: `30db2269a44c8de7d23822e04a7957050e3e2e8e`.
+  - File 11 / 11.20: `f82f6c674e8935955fd7b8935c5f109c129ecbab`.
+  - File 12 / 11.21: `e98eab6dca179c510bce454450cc7b6f921e78ab`.
+- Current directory inventory was read from `main`: 40 files under `docs/source/` and 19 files under `docs/decisions/`. All 40 source files and all 19 decision files were fetched and compared against each of the five targets in batches.
+- Paragraph comparison threshold: minimum 55 characters after whitespace normalization; a second Markdown-clean comparison removed heading markers and bold markers to distinguish presentation-only differences. Pairwise comparison was also run among the five archive targets.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 118.2 Direct source counterparts and exact-text results
+- **File 8 / 11.17 — Agent Versioning, Updates, Compatibility & Rollback**
+  - Direct source: `docs/source/SECTION_11_17_AGENT_VERSIONING_UPDATES_COMPATIBILITY_ROLLBACK.md`, SHA `57b84fa37b6759de5e50dc8ec1b839521db0d067`.
+  - 48/48 substantive paragraphs match after Markdown heading/bold normalization; raw paragraph comparison finds 47/48 because the source title is formatted as a Markdown heading. No substantive difference identified.
+  - The other 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 9 / 11.18 — Agent Health Monitoring, Reliability, Incident Management & Isolation**
+  - Direct source: `docs/source/SECTION_11_18_AGENT_HEALTH_RELIABILITY_INCIDENT_ISOLATION.md`, SHA `88cd6bdce685469173efd53ec04575467801a816`.
+  - Full blob SHA is identical to archive file 9; 55/55 substantive paragraphs match.
+  - The other 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 10 / 11.19 — Agent Permissions, Delegation & Access Control**
+  - Direct source: `docs/source/SECTION_11_19_AGENT_PERMISSIONS_DELEGATION_ACCESS_CONTROL.md`, SHA `30db2269a44c8de7d23822e04a7957050e3e2e8e`.
+  - Full blob SHA is identical to archive file 10; 63/63 substantive paragraphs match.
+  - The other 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 11 / 11.20 — Central Agent Registry, Catalog & Discovery**
+  - Direct source: `docs/source/SECTION_11_20_CENTRAL_AGENT_REGISTRY_CATALOG_DISCOVERY.md`, SHA `f6c68544812825ac2d323054062de0aae365b77a`.
+  - 56/58 paragraphs match exactly after whitespace normalization. The two unmatched paragraph pairs are: (a) the title line, which differs by the insertion of the word `نظام` in the source title; and (b) one sentence differing only between `آلية لاختيار أنسب وكيل` and `آلية اختيار أنسب وكيل`. These are minor editorial variants; no substantive requirement difference was identified, but both source wordings and provenance must be retained.
+  - The other 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- **File 12 / 11.21 — Business Continuity, Disaster Recovery & Operational Independence**
+  - Direct source: `docs/source/SECTION_11_21_BUSINESS_CONTINUITY_DISASTER_RECOVERY_OPERATIONAL_INDEPENDENCE.md`, SHA `5b114473abd5837c9c1f2222f2cf1a0cd7161e71`.
+  - 61/61 substantive paragraphs match exactly after normalization; differing blob SHAs do not indicate a substantive paragraph difference.
+  - The other 39 source files: zero exact normalized paragraph matches. All 19 decision files: zero. Continuity ledger: zero.
+- Across archive files 8–12, no exact normalized substantive paragraph is shared between any pair of the five targets.
+
+### 118.3 Semantic reconciliation and authoritative functional boundaries
+- **11.17 / file 8 — agent release/version lifecycle:** owns each agent's release identity and configuration/component version, candidate versions, independent tests, agent-to-agent compatibility, controlled rollout, rollback, data/memory migration and emergency revocation. Reconcile with **11.26** (system-wide change/release authorization and deployment governance), **11.30** (tool-specific lifecycle/versioning), and **11.36** (software/dependency/component supply-chain integrity). These systems are connected controls, not duplicate agent-version registries. Model/provider version, tool version, skill version, and agent release version remain distinct versioned entities with explicit compatibility references.
+- **11.18 / file 9 — agent health/reliability:** owns agent-level liveness/readiness, heartbeat, responsiveness, agent failure rates, agent-specific incidents, isolation/requalification and agent reliability. **11.27** owns system-wide telemetry/logs/metrics/traces and alerts; **11.28** owns diagnosis/remediation/self-healing orchestration; **11.35** owns runtime containment; **11.53** owns security threat/SOC incidents; **11.81** owns platform/service reliability and SLOs. Connect event identifiers and incident references; do not merge these distinct authorities into one monitoring or incident registry.
+- **11.19 / file 10 — permissions/delegation:** owns authorization grants, least privilege, scope, duration, delegation and access decisions. **11.25** owns policy/instruction precedence; **11.33** owns verified agent identity; **11.35** owns runtime isolation; **11.37** owns API/integration security; **11.38** owns secrets/credentials/key custody; **11.39** owns data classification/protection. Identity, policy, runtime and secret systems provide inputs/enforcement; none of them independently grants an agent permissions.
+- **11.20 / file 11 — central agent registry/catalog/discovery:** owns the canonical agent record, catalog, discovery and agent metadata/lifecycle references. It must reference authoritative version records (11.17), permission grants (11.19), verified identities (11.33), skills/tools and health/telemetry states rather than duplicating their detailed stores. Registry status must not be treated as proof of identity, authorization, health or release approval.
+- **11.21 / file 12 — business continuity/disaster recovery:** owns continuity objectives, backup/restore, RTO/RPO, degraded operation, provider/component alternatives, restoration of projects/tasks/data and recovery exercises. **11.27** supplies monitoring signals; **11.28** handles technical diagnosis and repair; **11.35** isolates runtime failures; **11.36** informs dependency/supply-chain risk. Keep it distinct from **11.62** strategic resilience/value continuity, **11.71** enterprise crisis command, and **11.81** service reliability/SRE. Continuity is the coordinated business/operational recovery plan, not a second self-healing engine or crisis-command system.
+
+### 118.4 Existing audit work reused; no duplicate pairwise work
+- Reused earlier pairwise and boundary analyses already present in this register:
+  - Section 35: file 12 / 11.21 against strategic resilience, crisis management, SRE and defense systems.
+  - Section 39: file 8 / 11.17 against other agent lifecycle/version/security topics.
+  - Section 44: file 8 / 11.17 and file 10 / 11.19 against instructions, policy, context, testing, permissions, runtime, tools, API, secrets and data-protection systems.
+  - Section 45: file 9 / 11.18 and file 11 / 11.20 against observability, self-healing, runtime isolation, cybersecurity and SRE.
+  - Section 55: skills/agent lifecycle boundary analysis including files 8, 10 and 11.
+- These earlier findings were referenced and reconciled; completed archive-file pairs were not rerun as new semantic pairwise investigations.
+
+### 118.5 Classification, approval and checkpoint
+- Text classification:
+  - File 8 ↔ source 11.17: full substantive duplicate; Markdown title presentation difference only.
+  - File 9 ↔ source 11.18: exact full-blob duplicate.
+  - File 10 ↔ source 11.19: exact full-blob duplicate.
+  - File 11 ↔ source 11.20: near-full duplicate with two minor editorial variants; preserve both variants.
+  - File 12 ↔ source 11.21: full substantive paragraph duplicate.
+  - No exact paragraph matches with the remaining source files, any decision file, or the continuity ledger; no exact paragraph overlap among the five archive targets.
+- All five archive targets explicitly state `مقترح للاعتماد المبدئي`. Their status remains proposals; matching source text, adjacent approved-in-principle decisions, or approved designs do not approve these five proposals and do not establish implementation.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 13–17, after checking the progress register's existing pairwise/cross-corpus findings and preserving any earlier completed comparisons.
