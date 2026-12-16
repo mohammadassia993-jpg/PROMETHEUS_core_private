@@ -2605,3 +2605,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 94.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 95. Corpus comparison batch — 11.79 against all 40 source files and 19 decision files (2026-12-16)
+
+### 95.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 72` / 11.79, SHA `d0800eb9ccc9d89d6918205852ce4331f41cdc9f`, 46 normalized paragraphs (minimum 55 characters).
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. This detects exact paragraph reuse only; semantic overlap is not inferred.
+
+### 95.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 95.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 95.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.79; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not semantic equivalence and not the full 82 × 59 global matrix.
+- Earlier semantic reconciliation in sections 43 and 81 remains authoritative: 11.79 owns enterprise data architecture/governance, domains, ownership, master/reference data, catalogues/metadata, schemas/contracts, lineage/flows, integration, databases/warehouses, quality coordination and data lifecycle. 11.31 owns source provenance/reliability; KRIS stage 10 owns research-source discovery, credibility and evidence/claim work; PUMS owns durable knowledge storage/lifecycle. These capabilities are connected but not interchangeable.
+- Decision records are concise approval/rationale artifacts and require status/provenance reconciliation, not inference from exact paragraph counts.
+
+### 95.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
