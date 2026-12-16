@@ -2247,3 +2247,72 @@ The key missing contracts are:
 - Exact-text overlap was limited to generic approval-status boilerplate in the tested source pairs; no substantive repeated paragraphs were found in this comparison.
 - Still open: canonical identifiers and contracts, reciprocal integration references, rights scope propagation, record-retention transition, withdrawal propagation, and continuity-ledger traceability.
 - No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
+
+
+## 85. Work log — grouped source verification of crisis command, continuity, resilience, service reliability and digital-asset control (2026-12-16)
+
+### 85.1 Batch scope and provenance
+Revalidated audit-register topics 3.37 and 3.38 against the retrieved complete source texts and current integration lists:
+- `main:PROMETHEUS_ARCHIVE/الملف 64` — 11.71 crisis management, SHA `8ca8ad7e217281bc8a3806c4edca594dd63cc897`.
+- `main:PROMETHEUS_ARCHIVE/الملف 12` — 11.21 operational continuity and disaster recovery, SHA `e98eab6dca179c510bce454450cc7b6f921e78ab`.
+- `main:PROMETHEUS_ARCHIVE/الملف 53` — 11.62 strategic resilience/value continuity, SHA `86b91208f8a3d2819a69809ddd09b81051c74509`.
+- `main:PROMETHEUS_ARCHIVE/الملف 74` — 11.81 service reliability and technical operations, SHA `629c4b88c95a9523ad57a5bade28d56221844825`.
+- `main:PROMETHEUS_ARCHIVE/الملف 44` — 11.53 cybersecurity and incident response, SHA `1bbc6f54a2a66395db7718b2a43c07ae7cf2ad73`.
+- `main:PROMETHEUS_ARCHIVE/الملف 46` — 11.55 enterprise risk, compliance and audit, SHA `69a694c84eaef4323f5032b95eaf788e741bd395`.
+- `main:PROMETHEUS_ARCHIVE/الملف 65` — 11.72 digital assets, accounts and platforms, SHA `690791e6239c51bec27059beb92a2cb2c09cf5dc`.
+- `main:PROMETHEUS_ARCHIVE/الملف 29` — 11.38 secrets and cryptographic material, SHA `0ffe393073a0f0f261a13b09e6830e68b0d5cbf3`.
+- `main:PROMETHEUS_ARCHIVE/الملف 24` — 11.33 agent identity assurance, SHA `5ca208a572b1376084a2770139562516fc4ef992`.
+- `main:PROMETHEUS_ARCHIVE/الملف 34` — 11.43 procurement, suppliers and resources, SHA `dfe9cec5e12ebcb96a58a9def36489ed3206dba9`.
+- Audit register on `audit/architecture-review-2026-11-25`, SHA `059018d72786f10b1249396122cd4ae67913e81f`, topics 3.37 and 3.38.
+- Main continuity ledger, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`.
+
+### 85.2 Crisis and resilience ownership boundaries
+The direct source review confirms distinct control planes:
+- **11.71 crisis command:** owns institutional crisis declaration/classification, severity, command structure, incident leadership, escalation, cross-unit coordination, emergency priorities/resources, crisis communications and post-crisis review.
+- **11.21 continuity and disaster recovery:** owns continuity plans, minimum operating modes, backup/recovery, RTO/RPO, recovery exercises, restoration of functions/data and provider failover.
+- **11.81 production service reliability:** owns live service reliability, operational health, SLI/SLO/SLA, service incidents, technical mitigation and restoration.
+- **11.53 cybersecurity response:** owns technical cyber defense, threat investigation, containment, eradication and cyber incident response.
+- **11.55 risk/compliance/audit:** owns enterprise risk, compliance, internal control and independent assurance; it must not become the operator of every specialist incident.
+- **11.62 strategic resilience:** owns long-horizon adaptation and institutional value continuity, not incident command or technical restoration.
+
+These boundaries are complementary. A service incident may trigger a crisis, a continuity plan or a cyber response, but those are distinct decisions and workstreams. One incident identifier and linked specialist records are preferable to parallel competing incident masters.
+
+### 85.3 Confirmed crisis/resilience integration gaps
+- 11.71's integration list explicitly names 11.21, 11.27, 11.28, 11.42, 11.53, 11.55, 11.60, 11.62 and 11.66, but does not explicitly name 11.81.
+- 11.81's integration list explicitly names 11.18, 11.21, 11.27, 11.28, 11.53, 11.65, 11.66, 11.78 and 11.80, but does not explicitly name 11.71.
+- 11.62 explicitly names 11.21 and 11.55, but its retrieved integration list does not explicitly name 11.71, 11.81 or 11.53.
+- 11.55 names 11.53 but does not explicitly name 11.71, 11.21, 11.62 or 11.81 in its integration list.
+- 11.53 names 11.21 and has extensive specialist integration, but does not explicitly name 11.71, 11.62 or 11.81 in the retrieved integration list.
+- 11.21's retrieved source does not expose a numbered integration list that reciprocally defines the crisis-command and production-reliability handoffs.
+- These are documentation/interface gaps, not proof of missing runtime capabilities. The handoff conditions, escalation thresholds, shared incident references, recovery authority and evidence of successful restoration still need explicit contracts.
+
+### 85.4 Digital asset vs procurement, identity, secrets and access
+- **11.72** owns the operational inventory and lifecycle of institutional digital assets, domains, accounts, platforms, administrative control, recovery methods, ownership evidence, renewal, transfer and decommissioning.
+- **11.43** owns procurement/supplier/resource records, acquisition, subscription, cost, commercial renewal and exit. It should link to the technical platform/account record rather than duplicate recovery paths and operational administrators.
+- **11.38** owns secret values, credentials, cryptographic keys/certificates and their lifecycle. 11.72 may reference a secret identifier or access method, but must never store secret values as asset metadata.
+- **11.33** owns agent identity authenticity and anti-impersonation. A platform/account record in 11.72 does not establish that an agent identity is authentic.
+- **11.19** remains the owner of authorization and permission decisions; 11.53 owns security monitoring and response; 11.75 preserves official records/evidence where required.
+- The asset inventory, identity record, secret value, permission grant, procurement record and documentary proof are different entities and must not be collapsed into a single digital-asset record.
+
+### 85.5 Confirmed digital-asset integration gaps
+- 11.72 explicitly lists 11.19, 11.21, 11.30, 11.36, 11.43, 11.52, 11.53, 11.54 and 11.65, but does not explicitly list 11.38 or 11.33 despite relying on secret management and identity assurance.
+- 11.38's integration list uses generic labels for agent identity, permissions, secrets, cyber security and continuity, without explicitly naming 11.72.
+- 11.33's integration list uses generic labels for agent registry, permissions, tools, secrets and audit evidence, without explicitly naming 11.72.
+- 11.43's integration list refers to assets, procurement, suppliers and related services generically, without naming 11.72 as the operational digital-account/platform inventory.
+- This confirms an incomplete reciprocal interface specification. A digital asset should reference the responsible owner/agent identity, secret-manager reference, permission policy, supplier/subscription record and evidence of control without copying their canonical records.
+
+### 85.6 Continuity traceability and approval-state preservation
+Exact searches of the current continuity ledger found no explicit references to 11.71, 11.21, 11.62, 11.81, 11.53, 11.55, 11.72, 11.38, 11.33 or 11.43, and no occurrences of the candidate references `crisis_id`, `incident_id`, `asset_id`, `account_id`, `platform_id`, `recovery_plan_id` or `service_id`. This is a traceability gap between these numbered source designs and the continuity architecture, not evidence that the underlying capabilities are absent.
+
+Approval states preserved from the retrieved source texts:
+- 11.71, 11.81 and 11.72 remain proposed for preliminary approval.
+- 11.21 remains proposed for preliminary approval.
+- 11.62, 11.53, 11.55, 11.38, 11.33 and 11.43 retain their source wording of preliminary design approval.
+- No status was upgraded and no operational readiness, incident exercise or recovery test was inferred from design documentation.
+
+### 85.7 Batch result and preservation
+- Confirmed: crisis command, business continuity, service reliability, cyber response, enterprise risk and strategic resilience are separate but coordinated responsibilities.
+- Confirmed: digital asset custody is separate from procurement, agent identity, secret values, authorization and evidence.
+- Confirmed: multiple reciprocal integration references and the continuity-ledger traceability links remain unspecified.
+- Still open: shared incident/event references, crisis escalation thresholds, recovery approval and proof, digital asset/account identifiers, secret and identity references, account-control verification, and the complete operational handoff contracts.
+- No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
