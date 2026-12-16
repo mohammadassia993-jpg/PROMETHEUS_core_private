@@ -3111,3 +3111,48 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 112.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next archive target must be selected after checking previous pairwise and cross-corpus results; do not repeat the completed source/decision sweep for file 2.
+
+
+## 113. Corpus comparison — archive file 3 against the 59 source/decision files and continuity ledger (2026-12-16)
+
+### 113.1 Target and verification
+- Target: `main:PROMETHEUS_ARCHIVE/الملف 3`, SHA `00d4b3c6aec2881daa62bc440db86a0872a3c368`, 1,556 characters, 48 lines and 12 normalized paragraphs at the 55-character threshold.
+- Current corpus inventory was independently checked from the recursive Git tree on `main`: 40 files under `docs/source/` and 19 under `docs/decisions/` (59 total).
+- Exact paragraph normalization: remove CR characters, split on blank lines, collapse whitespace, trim, and retain paragraphs of at least 55 characters.
+- Target SHA was not equal to any of the 59 current source/decision blob SHAs.
+
+### 113.2 Source group — 40/40 checked
+- All 40 current `docs/source/` files were fetched from `main` and compared.
+- `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md`: 11 of 12 eligible normalized paragraphs match archive file 3 exactly. The remaining paragraph is the same approval-status sentence with Markdown bold formatting difference, as separately documented in section 40.2.
+- The other 39 source files: zero exact normalized paragraph matches each.
+- Result: the section 12 file is a near-complete content duplicate of AF-002–AF-011 and the strategic scalability principle, with formatting/structure differences. Preserve both source paths and the archive's original owner-approval provenance; represent the shared requirements once in the future consolidated reference.
+
+### 113.3 Decision group — 19/19 checked
+- All 19 current `docs/decisions/` files were fetched from `main` and compared.
+- Zero exact normalized paragraph matches with archive file 3 in all 19 records.
+- These decision files are distinct section 11.33–11.52 approval records plus AF-001; they do not constitute formal decision records for AF-002–AF-011. Do not infer that the absence of exact matches means no semantic relationship.
+
+### 113.4 Continuity ledger — exact-text comparison
+- Compared archive file 3 against the current `main:PROMETHEUS_CONTINUITY_LEDGER.md`, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`, 158,363 characters and 3,450 lines.
+- Ledger yielded 215 normalized paragraphs at the same 55-character threshold; zero exact paragraph matches with the 12 target paragraphs.
+- This is an exact-text result only. The ledger contains later design approvals and elaborations that semantically intersect with several AF topics; those approvals must be assessed by their stated scope and must not automatically be treated as final approval of all AF-002–AF-011.
+
+### 113.5 Semantic/functional overlap map — findings requiring provenance-aware consolidation
+- **AF-002 — flexible responsibility levels:** distinguish its four flexible agent responsibility levels from the five autonomy levels described in source section 11.28 for diagnosis/repair. Similar “levels” terminology does not make these the same classification.
+- **AF-003 — central agent registry:** functionally overlaps source 11.20's central registry/catalog/discovery system, which expands the registry fields and lifecycle details. Preserve AF-003 as the high-level requirement and 11.20 as the detailed specification; source 11.20 itself labels its status as a proposal for preliminary approval.
+- **AF-004 — dynamic organization:** overlaps source 11.14's team formation, allocation and resource-management functions. Source 11.14 is marked as a proposal for preliminary approval; retain its detailed scope and do not infer final approval.
+- **AF-005 — skills/capability factory:** overlaps source 11.13's central skills library, skill acquisition, composition, testing and distribution. The December 13 PSES design approval in the continuity ledger adds a later system-level design; reconcile scopes and retain the separate approval status of each source.
+- **AF-006 — open extension system:** related to the PSES extension/skills architecture and the tool/API governance domains. Treat the open-extension principle and detailed skills, tools, connectors and API security controls as connected layers, not automatically identical components.
+- **AF-007 — technology radar:** related to the tool/skills intelligence and research direction recorded elsewhere, but no exact corresponding specification was established by this 59-file sweep. Keep its precise ownership and workflow open pending broader cross-archive comparison.
+- **AF-008 — self-evolution engine:** related to the December 13 QTCI controlled-improvement cycle in the continuity ledger. Distinguish controlled improvement of the system from source 11.28's operational diagnosis and self-healing/recovery.
+- **AF-009 — simulation laboratory:** overlaps the isolated testing/validation practices in source 11.13 and source 11.28. Treat the lab as a potentially shared environment/capability, not evidence that separate testing responsibilities are already fully specified.
+- **AF-010 — evolving knowledge memory:** overlaps source 11.32's separation and governance of context, memory and knowledge, and the PUMS memory design. Preserve the distinctions between persistent memory, active context and trusted knowledge.
+- **AF-011 — compatibility, upgrades and rollback:** overlaps source 11.17's agent versioning, compatibility, updates and rollback system. Source 11.17 is marked as a proposal for preliminary approval; preserve both the high-level AF requirement and detailed specification/provenance.
+- Archive file 3 states: `معتمدة مبدئياً بموافقة المستخدم بتاريخ 15 نوفمبر 2026`. Preserve this as **preliminary approval**, not final approval. Later December 13 approvals for PSES and QTCI apply only to their expressly stated scopes and do not, by themselves, convert every AF-002–AF-011 item into a final approved implementation specification.
+
+### 113.6 Classification and checkpoint
+- Confirmed: one near-complete duplicate relationship (archive file 3 ↔ source section 12); no exact paragraph matches with the other 39 source files, all 19 decision files, or the continuity ledger.
+- Confirmed semantic/functional overlaps: AF-003/11.20, AF-004/11.14, AF-005/11.13/PSES, AF-008/QTCI, AF-009/testing capabilities, AF-010/11.32/PUMS, AF-011/11.17. AF-002 vs 11.28 requires explicit distinction; AF-006 and AF-007 require further ownership reconciliation.
+- This is a target-to-corpus comparison, not a complete global semantic matrix among all 82 archive files, 59 source/decision files and the continuity ledger.
+- No archive, source, decision or continuity file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. Next: select archive file 4 only after checking existing pairwise/cross-corpus work to avoid repeating completed comparisons.
