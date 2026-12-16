@@ -2888,3 +2888,32 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
 - The 19 decision files remain to be checked for file 80.
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+
+## 105. Corpus comparison complete — archive file 80 against all 59 source and decision files (2026-12-16)
+
+### 105.1 Target identity and historical status
+- Target: exact source path `PROMETHEUS_ARCHIVE/الملف  80` (double space), SHA `808d9875fbd20f700c5a90e6f6a70dfccc241f80`, 3,401 characters and 14 normalized paragraphs at the minimum 55-character threshold.
+- File 80 is a historical progress/evidence record dated 9 December 2026, not the current `PROMETHEUS_AUDIT_PROGRESS.md`. Preserve the two records as separate items.
+- It reports then-current observations about a local server, Gemini, chat, session memory, orchestrator and agent task/assignment records, while also recording task 10 as failed and several unresolved checks. These are historical claims, not proof of present runtime status or current code behavior.
+
+### 105.2 Source group
+- All 40 current `docs/source/` files were checked in four batches (section 104).
+- Result: zero exact normalized paragraph matches in every source file.
+
+### 105.3 Decision group
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 105.4 Combined result, semantic classification and limits
+- 59/59 files in the current source + decision groups were compared against file 80; zero exact normalized paragraph matches at the 55-character threshold.
+- File 80 is historical implementation evidence and a checkpoint, not an architectural specification and not a duplicate of the current progress register.
+- Preserve its technical observations as leads for the later code inventory: local API/server and health endpoint, Gemini provider, chat endpoint, session memory, orchestrator, agent task/assignment records, and unresolved multi-chat/attachment support.
+- Its old proposed next steps do not automatically become current priorities or authorization. Reconcile them against the final approved architecture and the code actually present in the repository. Do not infer the old local server or database remains available from this document.
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+
+### 105.5 Preservation and checkpoint
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 80.
