@@ -4360,3 +4360,87 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 68–72; it does not close the global index or the full semantic map.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - Audit remains IN PROGRESS. Next batch: archive files 73–77, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
+
+
+## 131. Batch corpus audit — archive files 73–77 (11.80–11.82 plus two standalone architecture artifacts) against all source files, decisions and continuity ledger (2026-12-16)
+
+### 131.1 Scope, identity and provenance
+- Resumed from section 130. Batch targets: `PROMETHEUS_ARCHIVE/الملف 73` through `PROMETHEUS_ARCHIVE/الملف 77`.
+- **Important identity distinction:** files 73–75 are numbered architecture sections 11.80–11.82. Files 76 and 77 are standalone project artifacts; they are **not** numbered sections 11.83 or 11.84 in their content. Do not assign them invented section numbers.
+- Target blob SHAs and normalized substantive paragraph counts (minimum 55 characters):
+  - File 73 / 11.80 Software Engineering, Source Code, Development Repositories, Components & Software Lifecycle: SHA `41a1d541a972d98dc8416129e8ec99b0636d4ccb`; 44 paragraphs.
+  - File 74 / 11.81 Site Reliability Engineering, Platform Operations & Service Reliability: SHA `629c4b88c95a9523ad57a5bade28d56221844825`; 41 paragraphs.
+  - File 75 / 11.82 Enterprise Configuration Management, Configuration Items & Technical Dependencies: SHA `0d7b2f394d1a46e851aba70255d241464084584e`; 44 paragraphs.
+  - File 76 / standalone AI Tools & Skills Intelligence Library, Capability Factory & Internal Applications Ecosystem: SHA `1fa7e7238c661388cbc709579738cb95194f5bce`; 41 paragraphs.
+  - File 77 / standalone Intelligent Prompt Management, Analysis, Composition, Routing & Optimization System: SHA `f1360172cf242563ba7efaab38ade62efefce203`; 48 paragraphs.
+- Re-read the current `main` inventory: 40 files under `docs/source/` and 19 files under `docs/decisions/`. For file 73, the full 40-source/19-decision sweep is recorded in section 92 against the same unchanged target SHA. For file 74, the full sweep is recorded in sections 90–91 against the same unchanged target SHA. Those full sweeps are reused rather than repeated. Files 75–77 were each compared in this batch against all 40 source files and all 19 decision records.
+- The complete continuity ledger was fetched and compared against all five targets. Normalization: remove carriage returns, normalize whitespace, split on blank paragraphs, and retain paragraphs of at least 55 characters. The Markdown-clean pass additionally removes heading markers and bold markers. Within-batch and selected cross-archive pairs were compared using the same normalized substantive paragraph rule.
+- Continuity ledger SHA: `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`; 215 normalized substantive paragraphs.
+
+### 131.2 Exact-text results and source/decision lineage
+- No direct source counterpart exists in the current 40-file `docs/source/` inventory for sections 11.80, 11.81 or 11.82. Files 76 and 77 are standalone artifacts and have no direct source counterparts in that inventory.
+- **File 73 / 11.80:** section 92 records 40/40 source files and 19/19 decision files checked; zero exact normalized paragraph matches in every file. Its SHA remains unchanged.
+- **File 74 / 11.81:** sections 90–91 record 40/40 source files and 19/19 decision files checked; zero exact normalized paragraph matches in every file. Its SHA remains unchanged.
+- **Files 75–77:** each was compared against all 40 source files and all 19 decision records; exact normalized substantive paragraph matches were zero for every target.
+- The complete continuity ledger was compared against all five targets; exact normalized substantive paragraph matches were zero for each.
+- Within files 73–77, the only exact normalized paragraph shared is the generic preliminary-approval/status sentence shared by files 73 and 74. No substantive requirements paragraph is shared between any two targets.
+- Additional selected cross-archive exact comparisons:
+  - File 75 / 11.82 against files 73 / 11.80, 74 / 11.81, 58 / 11.65, 67 / 11.74 and 65 / 11.72: zero exact normalized substantive paragraph matches in all five pairs.
+  - File 76 against file 21 / 11.30, file 4 / 11.13, file 27 / 11.36, and files 48, 55 and 56: zero exact normalized substantive paragraph matches in all six pairs.
+  - File 77 against file 25 / 11.34, file 16 / 11.25, file 23 / 11.32, file 60 / 11.67 and file 70 / 11.77: zero exact normalized substantive paragraph matches in all five pairs.
+- These results are exact-text findings only. The semantic integration relationships below remain material even where no paragraph is duplicated.
+
+### 131.3 Semantic reconciliation and authoritative functional boundaries
+- **11.80 / file 73 — software engineering and source-code lifecycle**
+  - Owns the software engineering lifecycle and software asset/code records: source repositories, requirements, architecture implementation, coding standards, branches/merges, peer review, tests, defects, technical debt, refactoring, build artifacts, software versions, compatibility, release preparation, maintenance and retirement.
+  - Reuse sections 88 and 92: **11.36** owns component/supply-chain provenance, integrity, vulnerability, SBOM, licence and build-chain trust; **11.65** owns enterprise/technology architecture decisions; **11.26** owns technical change authorization and safe deployment; **11.17** owns agent release/version compatibility; **11.82** owns configuration items, baselines and drift; **11.35** enforces runtime containment; **11.38** owns secret values; **11.74** owns external service/provider dependencies; **11.81** owns post-launch production reliability.
+  - 11.80 builds and maintains software artifacts; it must consume 11.36's component approval/provenance evidence, obey 11.65 architecture and 11.26 change/release gates, and link each build to the configuration baseline and deployed service. It must not become a second supply-chain, architecture, configuration, secret or production-operations master.
+  - Section 88 identifies unresolved interface details: when component approval is checked (selection/build/release/runtime), how new vulnerabilities invalidate approval, how exceptions expire/revoke and how SBOM/provenance binds to the exact build/deployed artifact. These remain open contracts, not evidence that the controls are absent.
+- **11.81 / file 74 — SRE and production platform reliability**
+  - Owns post-launch production service reliability: service registry/criticality, SLI/SLO/SLA, error budgets, availability/performance/capacity, service dependencies, production incidents, monitoring/alerts, operational change coordination, service recovery, reliability testing and operating cost.
+  - Reuse sections 35, 45, 56, 64, 85 and 89–91: **11.80** owns software engineering/builds; **11.78** owns organizational change/adoption; **11.71** owns enterprise crisis command; **11.21** owns business continuity/DR; **11.27** owns system-wide observability; **11.28** owns diagnosis/self-healing; **11.53** owns cybersecurity incidents; **11.66** owns enterprise performance; **11.62** owns strategic resilience.
+  - 11.81 is the production service reliability/SRE authority. It is not the source-code lifecycle, enterprise crisis command, business-continuity master, general telemetry store, cyber incident authority or enterprise KPI master. When a service outage escalates into a crisis, link service_incident_id, crisis_id, continuity_event_id, telemetry_event_id, deployment_id and recovery evidence.
+  - Section 85/89 records unresolved reciprocal integration references: 11.71 does not explicitly name 11.81 and 11.81 does not explicitly name 11.71; 11.62, 11.55 and 11.53 also omit some reciprocal crisis/SRE links. Preserve these as documentation/interface gaps, not proof of missing runtime capability.
+- **11.82 / file 75 — configuration management and configuration-item control**
+  - Owns the authoritative record of actual technical/operational configuration items and their relationships: CI registry, configuration baselines, dependency maps, environment separation, configuration-as-code/infrastructure-as-code references, drift detection, configuration validation, controlled update history and recovery to a verified baseline.
+  - **11.65** owns architecture/design decisions; **11.80** owns source code/build artifacts; **11.81** owns live production service operations; **11.26** authorizes technical changes/releases; **11.36** assesses software component integrity; **11.74** owns external service/provider dependency records; **11.72** owns digital accounts/platform assets; **11.38** owns secret/key values.
+  - 11.82 answers “what is actually configured, what is the approved baseline, what depends on it, and where has drift occurred?” It does not own the asset, code, architecture, change approval, provider relationship or secret value. It provides linked configuration evidence to those systems rather than creating duplicate masters.
+  - The file explicitly states that a configuration is not correct merely because it works, nor correct merely because it is documented; actual state must be verified against an approved baseline. Configuration discovery must use authorized sources, and unknown elements must be reviewed before being added to the authoritative registry.
+- **File 76 / standalone AI Tools & Skills Intelligence Library and Capability Factory**
+  - Proposes a research/intelligence library that studies external tools, skills, extensions, MCP services and open-source projects; extracts capability requirements and patterns; compares functionality, source, licence, activity, dependencies, cost, hosting, security and permissions; and may use that research to design/build internal PROMETHEUS-owned applications/capabilities.
+  - Reconcile with the owner-approved design-level **PSES** in the continuity ledger: PSES governs standardized skills/extensions/tools/connectors, their source/licence/dependencies/permissions/tests/versions/compatibility and integration with UIE, MAOS, PUMS, Security & Trust and QTCI. **11.30** remains the tool-specific authoritative approval/catalogue/lifecycle; **11.36** owns software/dependency supply-chain trust; **11.13** owns specialization/skills requirements; **11.74** owns external service/provider dependencies; **11.80** owns engineering/source/build lifecycle.
+  - The defensible split is: file 76 is a proposed intelligence/research and internal-capability-factory function; PSES is the approved design-level governance/integration layer; 11.30 and 11.36 remain specialist authorities for tool suitability and component integrity. File 76 must not create a second tool/skill/connector catalogue or bypass source/licence/security/permission/test/version approval.
+  - The file's list of 42 tools is explicitly an initial reference list, not a verified inventory. The open question about building all 42 capabilities or grouping related capabilities into fewer internal applications remains unresolved. Do not treat it as approval to install all 42 tools, build 42 separate apps, purchase subscriptions or use paid APIs.
+  - The file also says the library/capability-factory proposal needs final owner approval. Its status must not be upgraded merely because PSES has a separate design approval.
+- **File 77 / standalone Intelligent Prompt Management architecture**
+  - Records a user-approved architectural direction for a central prompt-management system: natural-language request analysis, task classification, prompt selection, skill/agent/model selection, context preparation, prompt composition, evaluation/optimization, versioning, traceability and controlled learning from outcomes.
+  - Reconcile with the existing UIE architecture in the continuity ledger: UIE is the single central intelligence engine for all agents and already includes task analysis, Model Router, Context Manager, Provider Adapters, fallback, Security Gateway and Telemetry/Audit. The prompt-management capability should be an integrated prompt-specific subsystem/library within the central UIE flow, not a second independent orchestrator, model router or agent execution engine.
+  - **11.34** owns stable agent core instructions/configuration; **11.25** owns policy/instruction precedence; **11.32** assembles scoped task context; **11.19** grants permissions; **11.67** governs responsible-AI risk; **11.30/PSES** govern skills/tools; **11.17/11.26** govern versions and technical changes; **QTCI** evaluates quality. Prompt composition may specialize task instructions but cannot override core instructions, policy, permissions, privacy, security or owner approvals.
+  - The prompt manager may recommend and assemble prompts, skills, agents and models, but the approved architecture does not authorize self-modification of sensitive governance, identities, permissions, files or core data. Changes to approved prompts require versioning, measurable tests, review, rollback and owner approval where required.
+  - The archive file marks the architectural direction as approved by the user, while detailed engineering design, data models, UI, evaluation criteria and retention policies remain to be designed before implementation. The continuity ledger currently records UIE and prompt caching but has no explicit dedicated prompt-management component entry; record this as a continuity-ledger traceability gap, not as evidence that the archive approval is invalid.
+  
+### 131.4 Earlier audit work reused; no repeated investigations
+- File 73: reuse sections 88 and 92 for 11.80 versus 11.36 supply-chain trust and the complete 40-source/19-decision sweep.
+- File 74: reuse sections 89–91 for SRE, crisis/continuity integration gaps and the complete 40-source/19-decision sweep.
+- File 75: the selected exact pair checks against 11.80, 11.81, 11.65, 11.74 and 11.72 are new; use them to complement, not replace, the functional boundaries above.
+- File 76: reuse the PSES design approval in the continuity ledger and prior 11.30/11.13/11.36 governance findings; selected exact pair checks with files 21, 4, 27, 48, 55 and 56 were run in this batch.
+- File 77: reuse UIE central-engine architecture and the existing 11.25/11.32/11.34/11.67/QTCI governance boundaries; selected exact pair checks with files 25, 16, 23, 60 and 70 were run in this batch.
+
+### 131.5 Approval-state preservation
+- File 73 / 11.80 retains its status as a proposal for preliminary approval; no implementation authorization is recorded.
+- File 74 / 11.81 retains its status as a proposal for preliminary approval; no implementation authorization is recorded.
+- File 75 / 11.82 retains `القسم مقترح للاعتماد المبدئي ضمن التصميم المعماري، وفق قاعدة اعتماد التحسينات الإيجابية، على أن يخضع لاحقاً لمراجعة الفهرس والتكامل ومنع التكرار قبل تثبيت النسخة النهائية من الوثيقة`. It remains a proposal pending preliminary approval and final index/integration review.
+- File 76 retains `توجه استراتيجي مقترح — يحتاج إلى اعتماد المستخدم النهائي`. It is not approved; the 42-capability/build-all question remains open.
+- File 77 retains `توجه معماري معتمد من المستخدم، مع خضوع التغييرات والإصدارات الجديدة للحوكمة`. The architectural direction is recorded as approved, but detailed engineering design and implementation evidence are absent; this does not authorize code changes or deployment.
+- No status was upgraded, no implementation was inferred and no approval was granted by this audit.
+
+### 131.6 Classification and checkpoint
+- Text classification:
+  - Files 73–77 have no direct source counterparts in the current 40-file source inventory; no exact substantive paragraph matches were found with any source file.
+  - All 19 decision records have zero exact normalized substantive paragraph matches with each target. Full source/decision sweeps for files 73 and 74 are reused from sections 92 and 91.
+  - The continuity ledger has zero exact normalized substantive paragraph matches with all five targets.
+  - Within-batch exact paragraph overlap is limited to one generic proposal-status sentence shared by files 73 and 74; no substantive requirements duplication was found.
+  - File 76 is a proposal that intersects the approved design scope of PSES and the existing tool/skill governance systems; file 77 is an approved architecture direction that must be integrated into UIE without creating a second orchestrator/model router.
+- The cross-batch global paragraph index across all 82 archive files, all 40 source files and all 19 decisions remains OPEN as recorded in section 74.7. This batch establishes complete cross-corpus checks for files 73–77; it does not close the global index or the full semantic map.
+- No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
+- Audit remains IN PROGRESS. Next batch: archive files 78–82, after reviewing existing pairwise and cross-corpus findings to avoid repeated work.
