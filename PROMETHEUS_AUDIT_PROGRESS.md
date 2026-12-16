@@ -2860,3 +2860,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 ### 103.5 Preservation and checkpoint
 - No archive, source, decision, continuity or code file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. The next comparison target must be selected from the remaining archive targets after checking this register; do not repeat the completed 40 + 19 file sweep for file 79.
+
+
+
+## 104. Corpus comparison — archive file 80 against all 40 source files (2026-12-16)
+
+### 104.1 Target identity and historical status
+- Target: exact source path `PROMETHEUS_ARCHIVE/الملف  80` (double space), SHA `808d9875fbd20f700c5a90e6f6a70dfccc241f80`, 3,401 characters and 14 normalized paragraphs at the minimum 55-character threshold.
+- This is a historical progress/evidence record dated 9 December 2026, not the current `PROMETHEUS_AUDIT_PROGRESS.md`. Preserve the two files as separate records with separate purposes.
+- It reports a then-working local server at `127.0.0.1:8765`, a successful `/health` response, Gemini connectivity, chat send/receive, memory functions, and an orchestrator workflow; it also records task 10 as failed and multiple unresolved questions.
+- These are historical observations from that date, not proof that the same code, server, credentials, database or behavior exists or works now. The record itself says the exact orchestrator version was uncertain and some interface/multi-chat/file-upload checks were incomplete.
+
+### 104.2 Source group — completed four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 104.3 Semantic classification and implications
+- File 80 is primarily operational history and a checkpoint for a previous implementation attempt. It is not a duplicate of the current progress register and must not be used as a substitute for the architectural source documents.
+- Its technical observations are evidence leads for the later code inventory: local API/server, health endpoint, Gemini provider, chat endpoint, session memory, orchestrator, agent task/assignment records, and unresolved multi-chat/attachment support.
+- Its proposed work items and old next-step instructions are historical, not automatically current priorities or authorization to implement. Reconcile them against the final approved architecture and current repository code before any action.
+- Do not infer that the old local server or database remains available from this GitHub document alone.
+
+### 104.4 Limits and checkpoint
+- This is a one-target exact-text sweep, not the full 82 × 59 global matrix and not a semantic-equivalence result.
+- The 19 decision files remain to be checked for file 80.
+- No archive, source, decision, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
