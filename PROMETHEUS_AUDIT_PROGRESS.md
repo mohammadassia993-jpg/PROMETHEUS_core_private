@@ -2549,3 +2549,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 92.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 93. Corpus comparison batch — 11.78 against all 40 source files and 19 decision files (2026-12-16)
+
+### 93.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 71` / 11.78, SHA `18d09c8a4d3c165948ef932cf054218d995fc06e`, 39 normalized paragraphs (minimum 55 characters).
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. Count exact normalized paragraph matches. This is not semantic-equivalence analysis.
+
+### 93.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 93.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 93.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.78; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not a semantic equivalence result and not the full 82 × 59 global matrix.
+- Earlier focused review of 11.78 remains recorded in section 86: it owns organizational change and adoption; 11.26 owns technical change/release; 11.77 owns institutional approval decisions; 11.62 strategic resilience; 11.76 knowledge/responsibility continuity; 11.82 configuration baselines/dependencies; 11.65 enterprise architecture. The lack of exact paragraph matches does not remove these interfaces.
+- Decision records are concise approval/rationale artifacts and must be reconciled by provenance and approval scope, not judged solely by paragraph overlap.
+
+### 93.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
