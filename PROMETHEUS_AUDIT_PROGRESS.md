@@ -3195,3 +3195,46 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 - Existing archive pairwise results from section 55 are reused. This remains a target-to-corpus comparison, not a complete global semantic matrix among all archive files.
 - No archive, source, decision or continuity file was modified. Only this progress register was extended.
 - Audit remains IN PROGRESS. Next: select archive file 5 after checking its already-completed pairwise and cross-corpus work; do not repeat its source/review comparison from sections 14 and related entries.
+
+
+## 115. Corpus comparison — archive file 5 (11.14 Agent Allocation & Team Formation) against 59 source/decision files and continuity ledger (2026-12-16)
+
+### 115.1 Target and inventory
+- Target: `main:PROMETHEUS_ARCHIVE/الملف 5`, SHA `c2086d8bf9987a8150794a5e3b6b5ee323054e50`, 4,670 characters, 129 lines and 27 normalized paragraphs at the 55-character threshold.
+- Current `main` inventory: 40 `docs/source/` files and 19 `docs/decisions/` files.
+- Target SHA is not equal to any of the 59 source/decision blob SHAs.
+
+### 115.2 Source group — 40/40 checked
+- All 40 current source files were fetched and compared.
+- Direct corresponding source `docs/source/SECTION_11_14_AGENT_ALLOCATION_TEAM_FORMATION_RESOURCE_MANAGEMENT.md` has the same 27 substantive paragraphs as archive file 5. After normalizing Markdown heading markers (`#`) and bold markers (`**`), all 27/27 paragraphs match in both directions. Raw/blob SHAs differ due to Markdown presentation; no substantive paragraph was found unique to either copy.
+- The other 39 source files have zero exact normalized paragraph matches each.
+- Classification: **full substantive content duplicate with Markdown-formatting differences**. Preserve both original paths and provenance; represent the shared 11.14 requirements once in the future consolidated reference.
+
+### 115.3 Decision group — 19/19 checked
+- All 19 current `docs/decisions/` files were fetched and compared.
+- Zero exact normalized paragraph matches with archive file 5 in all 19 records.
+
+### 115.4 Continuity ledger — exact-text comparison
+- Compared archive file 5 with `main:PROMETHEUS_CONTINUITY_LEDGER.md`, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a).
+- Ledger yielded 214 normalized paragraphs at the 55-character threshold; zero exact paragraph matches with archive file 5.
+- The ledger contains a later design-approved MAOS stage 8. Its approved architecture includes PROMETHEUS ORCHESTRATOR, Task Planning & Delegation Engine, specialized agent groups, unified task/handoff contract, agent communication/collaboration, independent verification, state management, performance/quality, failure recovery and governance. Its status is “معتمدة تصميمياً من المالك، وليست منفذة برمجياً.”
+
+### 115.5 Semantic reconciliation and functional boundaries
+- Archive file 5 / 11.14 covers intelligent agent allocation using specialization/skills, approval/trust, performance, availability, permissions/tools, task sensitivity/priority, cost/time/resources and collaboration needs; dynamic temporary/permanent team formation; fair resource use and concurrency limits; prevention of duplicate/conflicting work; leadership boundaries; team lifecycle; failure reassignment/recovery; and team-performance measures.
+- **AF-004 / dynamic organization:** same broad functional domain as 11.14; the latter supplies detailed team and resource-management requirements.
+- **MAOS stage 8:** approved later architecture overlaps the central planning, delegation, team/specialist selection, task handoff, monitoring and failure-recovery responsibilities. It does not by itself prove every detailed 11.14 control has been explicitly incorporated. Preserve and reconcile the distinctive details from 11.14—resource fairness/concurrency, duplicate-execution prevention, leader/manager authority boundaries, team lifecycle, reassignment/checkpoint recovery and team metrics—against MAOS before consolidating.
+- **11.15 / archive file 6:** leadership roles, authority, responsibility and escalation; complementary to 11.14's team-leadership boundaries, not a duplicate allocation engine.
+- **11.16 / archive file 7:** agent/team communication and collaboration protocol; complementary interface.
+- **11.23 / archive file 14:** formal task/commitment contract, deliverables, acceptance and evidence; complementary contract layer.
+- **11.22 / archive file 13:** resource consumption, costs, budgets, ceilings and stop conditions; complementary resource economics and cost-control layer.
+- **11.43 / archive file 34:** procurement and acquisition of resources; distinct from allocating already available resources.
+- **11.44 / archive file 35:** project portfolio priorities, budgets, dependencies and project-level resources; distinct from agent/team allocation.
+- Existing pairwise findings in sections 54, 55 and 64 are reused; no previously completed archive-file pair was repeated for this semantic map.
+
+### 115.6 Approval state, classification and checkpoint
+- Archive file 5 states: `الحالة: مقترح للاعتماد المبدئي.` Preserve as a proposal; do not treat it as approved merely because MAOS stage 8 is later design-approved. MAOS approval applies to its expressly documented architecture and limits.
+- Confirmed: one full substantive duplicate pair (archive file 5 ↔ source 11.14) with Markdown-formatting differences; zero exact paragraph matches with the other 39 source files, all 19 decision files and the continuity ledger.
+- Semantic classification: overlapping/connected design with MAOS and AF-004; distinct detailed resource, team lifecycle and control requirements must be reconciled, not discarded.
+- This remains a target-to-corpus comparison, not a complete global semantic matrix among all archive files.
+- No archive, source, decision or continuity file was modified. Only this progress register was extended.
+- Audit remains IN PROGRESS. Next: select archive file 6 after checking prior pairwise/cross-corpus work; its source/review pair and relationships to 11.14 must not be repeated.
