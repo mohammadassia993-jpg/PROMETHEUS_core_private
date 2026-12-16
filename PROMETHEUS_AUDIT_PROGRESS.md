@@ -2117,3 +2117,63 @@ The continuity ledger was searched for the exact identifiers 11.22, 11.42, 11.50
 - Confirmed: budget-role overlap between 11.22/11.42; overlapping payment/invoice procedures between 11.42/11.50; complementary supplier/service ownership between 11.43/11.74; and one-way or missing explicit interface references.
 - Still open: canonical data contracts and identifiers, official invoice ownership, detailed payment execution split, supplier-payment lifecycle, contract/legal interface, and explicit linkage into the continuity architecture.
 - No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
+
+
+## 83. Work log — grouped source verification of legal governance, contracts, records management and evidence integrity (2026-12-16)
+
+### 83.1 Batch scope and provenance
+Revalidated audit-register topics 3.14–3.16 against the complete retrieved source texts:
+- `main:PROMETHEUS_ARCHIVE/الملف 32` — 11.41 legal/regulatory governance, SHA `ad754fcd52fdfa4f1a317bacad7392e516ed0a83`.
+- `main:PROMETHEUS_ARCHIVE/الملف 42` — 11.51 contracts and agreements, SHA `5ae4109275a0cfc46cfa7dd615ceafcf93160ead`.
+- `main:PROMETHEUS_ARCHIVE/الملف 68` — 11.75 enterprise documents and records, SHA `3a6bee5f947ea249173418b9326a780e578c51aa`.
+- `main:PROMETHEUS_ARCHIVE/الملف 15` — 11.24 evidence governance, SHA `53e6b0b876960478eebdbe02d0e617131da86889`.
+- Audit register on `audit/architecture-review-2026-11-25`, SHA `059018d72786f10b1249396122cd4ae67913e81f`, topics 3.14, 3.15 and 3.16.
+- Main continuity ledger, SHA `193685d21e95c6cd3e9e628e9d9e8a419e75b63a`.
+
+### 83.2 Exact-text comparison
+After whitespace normalization, the pairwise comparison of paragraphs at least 55 characters long found:
+- 11.41 vs 11.51: zero exact shared paragraphs.
+- 11.51 vs 11.75: zero exact shared paragraphs.
+- 11.41 vs 11.75: zero exact shared paragraphs.
+- 11.24 vs 11.75: zero exact shared paragraphs.
+
+This rules out exact repeated paragraphs in these tested pairs only; it does not rule out semantic overlap. The functional overlap between 11.41 and 11.51 is directly confirmed by their scopes and numbered responsibilities.
+
+### 83.3 Confirmed contract-ownership collision — 11.41 vs 11.51
+- 11.41.12 explicitly creates centralized contract management and a contract record; 11.41.13 defines a contract lifecycle; 11.41.14–15 cover unauthorized commitments and contractual obligations; 11.41.23 covers disputes and claims.
+- 11.51 separately defines a central contract register and the complete lifecycle of drafting, review, approval, signature, obligations, amendments, renewal, termination and disputes.
+- 11.41's integration list refers generically to a customer/contracts system but does not name 11.51. 11.51's integration list names 11.43, 11.50 and 11.42 but does not name 11.41.
+- This is a confirmed substantive duplication of contract-master/lifecycle responsibilities, despite zero verbatim paragraph duplication.
+- The recommended separation remains: 11.41 owns legal/regulatory requirements, applicability, compliance interpretation, legal risk and legal review gates; 11.51 owns the canonical contract record, versions, parties, terms, signatures, contract obligations, amendments and contract-specific disputes. 11.41 should link to the contract record rather than maintain a second contract lifecycle.
+- This separation is a recommendation in the audit register, not an approved source change. Contract signing, acceptance, waiver or amendment remain subject to the authorized human approval and legal review appropriate to the matter.
+
+### 83.4 Document custody vs contract lifecycle — 11.75 vs 11.51
+- 11.75 explicitly manages the institutional document/record identity, version, custody, integrity, access, retention, archive and authorized destruction.
+- 11.75 explicitly says its contract-document integration preserves approved copies, amendments, appendices, approvals and correspondence **without replacing** the specialist contract-management system.
+- 11.51 owns the contract as a legal/commercial relationship: parties, terms, obligations, lifecycle state, renewal, amendment, termination and contract disputes. It may keep contract-related documents and archives, but the canonical institutional document record and retention/custody controls belong in 11.75.
+- 11.75 explicitly names 11.51 in its integration list. 11.51 does not explicitly name 11.75 in its integration list, although it describes archiving and version management. This is a one-way interface/documentation gap.
+- A single `contract_id` should link to one or more `document_id` and `document_version_id` records; these are candidate identifiers only, not an approved schema.
+
+### 83.5 Evidence validity vs document integrity — 11.24 vs 11.75
+- 11.24 distinguishes claim, evidence, observation, inference, verification and approval. It evaluates source provenance, transformations, suitability, authenticity, integrity, uncertainty, contradictions and whether evidence supports a specific claim.
+- 11.75 preserves the underlying document or record, its versions, custody events, access history, retention period and disposition.
+- A file's hash/custody integrity does not prove that its content is true or that it supports a claim. Conversely, an evidence assessment does not replace preservation of the original file and its custody history.
+- 11.75 explicitly names 11.24 in its integration list. 11.24's integration list does not explicitly name 11.75, despite describing evidence preservation and integrity. This is a confirmed one-way reference gap.
+- The appropriate relationship is one evidence record referring to the original document/version when one exists; non-file evidence such as runtime events or API results should be linked by source/event identifiers rather than forced into duplicate document storage.
+
+### 83.6 Legal hold, retention and legal authority
+- 11.75 provides a technical Legal Hold mechanism and says destruction remains suspended until the hold is lifted by the authorized party.
+- 11.41 determines applicable legal/regulatory obligations and legal-risk requirements; 11.51 records contract disputes and continuing contractual obligations; 11.75 applies the preservation hold to the affected records.
+- The source texts do not yet define the complete request/approval/release contract for Legal Hold, the authoritative retention schedule by jurisdiction and record class, or the evidence needed to prove that a hold was properly released.
+- A technical archive control must not independently decide that a legal hold is required or may be lifted. The decision authority and execution responsibility need an explicit, auditable interface.
+
+### 83.7 Continuity traceability and approval states
+- Exact searches in the current continuity ledger found no explicit references to 11.41, 11.51, 11.75 or 11.24, and no occurrences of the candidate identifiers `contract_id`, `document_id` or `evidence_id`. This is a traceability gap between these numbered source designs and the continuity architecture, not proof that the underlying functions are absent.
+- 11.41 and 11.51 retain their source wording of preliminary design approval.
+- 11.75 and 11.24 retain their source wording of proposals for preliminary approval.
+- No source status was upgraded and no implementation was inferred.
+
+### 83.8 Batch result and preservation
+- Confirmed: contract master/lifecycle duplication between 11.41 and 11.51; complementary document custody and contract lifecycle between 11.75 and 11.51; complementary evidence validity and document integrity between 11.24 and 11.75; and one-way or missing explicit interface references.
+- Still open: the final canonical contract/obligation/document/evidence identifiers; Legal Hold authority and workflow; retention rules by jurisdiction and record type; handling of non-file evidence; and explicit continuity-ledger links.
+- No archive source, audit-register file, continuity-ledger file, decision record or review file was changed. Only this progress register is being extended. Audit remains IN PROGRESS.
