@@ -2633,3 +2633,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 95.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 96. Corpus comparison batch — 11.65 against all 40 source files and 19 decision files (2026-12-16)
+
+### 96.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 58` / 11.65, SHA `0a4a6cbfbafdb3a02fee90aa60d01152847f5982`, 76 normalized paragraphs (minimum 55 characters).
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. This detects exact paragraph reuse only; semantic overlap is not inferred.
+
+### 96.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 96.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 96.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.65; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not semantic equivalence and not the full 82 × 59 global matrix.
+- Earlier focused work in sections 87 and 88 remains relevant: 11.65 owns enterprise/technical architecture, cross-system design coherence and architecture governance; 11.80 owns software engineering/code lifecycle; 11.36 owns software-component supply-chain trust. These are complementary authorities with linked design/build evidence, not duplicate masters.
+- Decision records are concise approval/rationale artifacts and require provenance/status reconciliation rather than conclusions from paragraph overlap alone.
+
+### 96.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
