@@ -2577,3 +2577,31 @@ Compared the 44 normalized paragraphs of 11.80 against the following complete ar
 
 ### 93.5 Preservation
 - No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
+
+
+## 94. Corpus comparison batch — 11.71 against all 40 source files and 19 decision files (2026-12-16)
+
+### 94.1 Comparison target and method
+- Target: `PROMETHEUS_ARCHIVE/الملف 64` / 11.71, SHA `8ca8ad7e217281bc8a3806c4edca594dd63cc897`, 42 normalized paragraphs (minimum 55 characters).
+- Exact comparison: remove carriage returns, split paragraphs, collapse whitespace and trim. This detects exact paragraph reuse only; semantic overlap is not inferred from the result.
+
+### 94.2 Source group — four batches
+- Batch 1: Foundation Part 1 and sections 11.13–11.21 (10 files): zero exact paragraph matches in every file.
+- Batch 2: sections 11.22–11.31 (10 files): zero exact paragraph matches in every file.
+- Batch 3: sections 11.32–11.39 and 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 4: sections 11.43–11.47, 11.49–11.52 and section 12 (10 files): zero exact paragraph matches in every file.
+- Total: 40/40 current `docs/source/` files checked; zero exact normalized paragraph matches.
+
+### 94.3 Decision group — two batches
+- Batch 1: AF-001 and decisions 11.33–11.39, 11.41–11.42 (10 files): zero exact paragraph matches in every file.
+- Batch 2: decisions 11.43–11.47 and 11.49–11.52 (9 files): zero exact paragraph matches in every file.
+- Total: 19/19 current `docs/decisions/` files checked; zero exact normalized paragraph matches.
+
+### 94.4 Combined result and limits
+- 59/59 files in the current source + decision groups were compared against 11.71; zero exact normalized paragraph matches at the 55-character threshold.
+- This is a one-target exact-text sweep, not a semantic equivalence result and not the full 82 × 59 global matrix.
+- Section 85 already records the semantic crisis/resilience boundaries and integration asymmetries: 11.71 owns enterprise crisis command, emergency coordination, containment, stakeholder communications and strategic recovery; 11.21 owns business continuity/DR and recovery objectives; 11.81 owns production service reliability; 11.53 owns cyber incident response; 11.55 owns enterprise risk/compliance/independent assurance; 11.62 owns long-horizon strategic resilience. Do not treat these connected but distinct authorities as duplicates.
+- The 19 decision files are concise approval/rationale records; approval scope and provenance require semantic reconciliation, not exact paragraph matching alone.
+
+### 94.5 Preservation
+- No source, decision, archive, continuity or code file was modified. Only this progress register was extended. Audit remains IN PROGRESS.
