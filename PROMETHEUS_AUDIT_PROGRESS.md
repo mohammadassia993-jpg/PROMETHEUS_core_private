@@ -4575,3 +4575,41 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - Exact stop point: begin the next batch at section 11 (enterprise governance and workforce). Continue on `audit/unified-programming-draft`; keep `main` unchanged and retain the unresolved global semantic crosswalk and source-status caveats.
 - Validation: `git diff --check` passes; all 245 cited repository path references resolve; a structural check confirms sections 1–10 are populated and 11–14 remain placeholders; a diff scan found no matches for common credential patterns. The remote `main` tip still matches the recorded base SHA. Dedicated secret-scanning and coordinated validation tools were unavailable.
 - No merge or implementation authorization is implied. PR #1 remains open for review.
+
+
+## 135. Unified programming requirements draft — final content batch (2026-12-17)
+
+### 135.1 Completed sections and appendices
+- Populated sections 11–14 in `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md`; sections 1–14 are now populated for owner review. The draft header now states that the corpus-wide semantic crosswalk and final owner review remain open.
+- Section 11 records the non-identical 11.57 records (archive files 48/55), the non-identical 11.58 records (files 49/56), the different approval status of file 56, and separate ownership boundaries for privacy governance 11.40 and privacy operations 11.54.
+- Section 12 classifies file 3 and files 76–82 using their recorded statuses; file 80 is explicitly historical, and files 79, 81 and 82 retain their unapproved/proposal/draft states.
+- Section 13 indexes all 19 decision files: AF-001 plus 18 section decisions. It preserves design-only approval boundaries and does not infer decision coverage for 11.40, 11.54, or the duplicate 11.57/11.58 archive records.
+- Section 14.1 contains the 32 exact archive/source pairs, moved from §1.3 to avoid duplicate pair tables. Section 14.2 indexes the 50 archive documents not in those exact pairs; §14.3 indexes the eight unpaired `docs/source/` records and refers to §13 for the decision records.
+
+### 135.2 Validation and source integrity
+- Structural validation confirms 14 numbered sections, 32 exact-copy pairs, 50 unique archive entries, eight unpaired source entries, and 19 decision records.
+- All 32 archive/source pairs were re-compared after whitespace normalization; all cited archive, source, and decision paths resolve.
+- `git diff --check` passes. No original archive/source/decision/continuity file was edited, and no canonical selection, renumbering, deletion, or implementation authorization was made.
+- The broad cross-corpus semantic/ownership crosswalk remains open as recorded in §132.5; completing draft sections 1–14 does not mark the overall audit complete.
+
+### 135.3 Exact checkpoint and next action
+- Draft sections 1–14 are populated on `audit/unified-programming-draft`; the PR remains open and unmerged for owner review and approval.
+- The next step is owner review of this synthesis and its preserved source statuses/conflicts. Do not merge to `main` or begin implementation without the applicable explicit approval.
+
+
+## 136. جرد الكود الحالي وحالة التنفيذ البرمجي
+
+### 136.1 Scope and method
+- Independently inventoried tracked paths at all six remote branch tips and searched the blobs reachable through branch history. The six branch-tip trees contain 755 tracked path entries in total; 600 unique historical blobs were inspected.
+- Branch-tip file counts: `main` 147; `audit/unified-programming-draft` 148; `audit/architecture-review-2026-11-25` 103; `document/verbatim-collection-2026-11-22` 103; `recovery/archive-import-2026-11-22` 103; `recovery/restore-original-78-files` 151.
+- At the inspected tips, all tracked files are Markdown or extensionless archive documents. No executable-bit files, recognized application-source extensions, or binary blobs were found. This is a repository-state inventory, not a claim about untracked files or external/local deployments.
+
+### 136.2 Historical code artifact found
+- Git history contains one code-bearing file: `2. github/workflows/full_audit_scan.yml`, added in commit `a35452c` and deleted in commit `aa656fe` (the recorded `main` base). It is absent from every current branch-tip tree.
+- That 99-line workflow-shaped YAML file embeds Python which enumerates the archive/source/decision corpus, hashes files, gathers duplicate-line examples, writes `AUDIT_SUMMARY_FOR_AI.md`, then stages, commits and pushes that report. It is an audit utility, not a PROMETHEUS application or chat implementation. Its path is nested under `2. github/`, not the repository-root `.github/workflows/` directory, and it is not present as an active workflow at current branch tips.
+- The history scan found no committed standalone chat/web application source or code files. Code-structure searches in reachable text blobs found the embedded audit script; the remaining code-like hit was prose in a recovery note, not executable source.
+
+### 136.3 Chat-interface claim and implementation status
+- `PROMETHEUS_ARCHIVE/الملف  80` is a dated progress snapshot (2026-12-09) that says the chat was working and describes server, chat, memory and agent-coordination state, while also listing unresolved implementation questions. Those statements are historical claims, not source code, a current runtime check, or evidence that a chat application exists in the repository now.
+- Repository conclusion: no ready-to-run PROMETHEUS application or primitive chat app is tracked on the current branches; one historical audit-scanning script existed and was removed before the current base. Current implementation state is therefore **not verifiable from committed application code in this repository**. No feature or runtime capability is marked implemented on the basis of archived claims.
+- This inventory changed no source or historical file. `main` remains unchanged; the draft and inventory are for owner review only. The broader architecture/corpus audit remains IN PROGRESS.

@@ -3,7 +3,7 @@
 > **Status:** Unified review draft; not a final approved implementation specification.
 > **Purpose:** Consolidate source-backed architecture and requirements while retaining unique content, provenance, item-level status, and unresolved differences.
 > **Source snapshot:** `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.
-> **This batch:** Sections 1–10 populated; sections 11–14 remain placeholders for later review batches.
+> **This batch:** Sections 1–14 populated as a review draft; the corpus-wide semantic crosswalk and final owner review remain open.
 
 ## Governing rules
 
@@ -27,44 +27,7 @@ The analyzed `main` snapshot comprises 82 files in `PROMETHEUS_ARCHIVE/`, 40 in 
 
 ### 1.3 Exact full-document copies represented once
 
-The following archive/source pairs were found to have the same complete text after whitespace normalization. Use one synthesized content entry for each pair, but retain both paths as provenance. The source path is the convenient citation for the content; it does not erase the archive origin.
-
-| Archive path | Matching source path |
-|---|---|
-| `PROMETHEUS_ARCHIVE/الملف 1` | `docs/source/FOUNDATION_AND_AGENT_FACTORY_PART1.md` |
-| `PROMETHEUS_ARCHIVE/الملف 9` | `docs/source/SECTION_11_18_AGENT_HEALTH_RELIABILITY_INCIDENT_ISOLATION.md` |
-| `PROMETHEUS_ARCHIVE/الملف 10` | `docs/source/SECTION_11_19_AGENT_PERMISSIONS_DELEGATION_ACCESS_CONTROL.md` |
-| `PROMETHEUS_ARCHIVE/الملف 12` | `docs/source/SECTION_11_21_BUSINESS_CONTINUITY_DISASTER_RECOVERY_OPERATIONAL_INDEPENDENCE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 13` | `docs/source/SECTION_11_22_AGENT_RESOURCE_ECONOMICS_BUDGET_GOVERNANCE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 14` | `docs/source/SECTION_11_23_AGENT_TASK_CONTRACTS_DELIVERABLES_COMMITMENTS.md` |
-| `PROMETHEUS_ARCHIVE/الملف 15` | `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md` |
-| `PROMETHEUS_ARCHIVE/الملف 16` | `docs/source/SECTION_11_25_POLICY_GOVERNANCE_INSTRUCTION_HIERARCHY_CONFLICT_RESOLUTION.md` |
-| `PROMETHEUS_ARCHIVE/الملف 17` | `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md` |
-| `PROMETHEUS_ARCHIVE/الملف 18` | `docs/source/SECTION_11_27_SYSTEM_WIDE_OBSERVABILITY_TELEMETRY_MONITORING_EARLY_WARNING.md` |
-| `PROMETHEUS_ARCHIVE/الملف 19` | `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md` |
-| `PROMETHEUS_ARCHIVE/الملف 20` | `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md` |
-| `PROMETHEUS_ARCHIVE/الملف 21` | `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 22` | `docs/source/SECTION_11_31_DATA_SOURCES_GOVERNANCE_QUALITY_RELIABILITY.md` |
-| `PROMETHEUS_ARCHIVE/الملف 23` | `docs/source/SECTION_11_32_AGENT_CONTEXT_ENGINEERING_MANAGEMENT_ISOLATION.md` |
-| `PROMETHEUS_ARCHIVE/الملف 24` | `docs/source/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_INTEGRITY_ANTI_IMPERSONATION.md` |
-| `PROMETHEUS_ARCHIVE/الملف 25` | `docs/source/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_BEHAVIORAL_INTEGRITY.md` |
-| `PROMETHEUS_ARCHIVE/الملف 26` | `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md` |
-| `PROMETHEUS_ARCHIVE/الملف 27` | `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md` |
-| `PROMETHEUS_ARCHIVE/الملف 28` | `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 29` | `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md` |
-| `PROMETHEUS_ARCHIVE/الملف 30` | `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md` |
-| `PROMETHEUS_ARCHIVE/الملف 33` | `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md` |
-| `PROMETHEUS_ARCHIVE/الملف 34` | `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 35` | `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md` |
-| `PROMETHEUS_ARCHIVE/الملف 36` | `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 37` | `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md` |
-| `PROMETHEUS_ARCHIVE/الملف 38` | `docs/source/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_SUPPORT_EXPERIENCE.md` |
-| `PROMETHEUS_ARCHIVE/الملف 40` | `docs/source/SECTION_11_49_MARKETING_SALES_CUSTOMER_ACQUISITION_REVENUE_GROWTH.md` |
-| `PROMETHEUS_ARCHIVE/الملف 41` | `docs/source/SECTION_11_50_REVENUE_PAYMENTS_COLLECTIONS_SUBSCRIPTIONS_REFUNDS_RECONCILIATION.md` |
-| `PROMETHEUS_ARCHIVE/الملف 42` | `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md` |
-| `PROMETHEUS_ARCHIVE/الملف 43` | `docs/source/SECTION_11_52_INTELLECTUAL_PROPERTY_CREATIVE_ASSETS_INNOVATIONS_LICENSING_USAGE_RIGHTS.md` |
-
-These are content copies, not grounds to delete or alter either source. The same text can still contain distinct provenance or approval history.
+The 32 exact full-document archive/source pairs found after whitespace normalization are indexed once in Appendix 14.1. Each pair is represented once in the synthesis while both paths and their provenance remain recorded; exact textual identity does not erase source-specific approval history. No source is deleted, renamed, or designated canonical by this index.
 
 ### 1.4 Reconciliation and citation method
 
@@ -524,18 +487,214 @@ Keep strategy, market, competitive, corporate-opportunity, investment, experimen
 
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 54` (11.63); `PROMETHEUS_ARCHIVE/الملف 66` (11.73); `PROMETHEUS_ARCHIVE/الملف 70` (11.77 decision intelligence); `PROMETHEUS_ARCHIVE/الملف  79` and `PROMETHEUS_ARCHIVE/الملف  82` (separate opportunity/digital-intelligence proposals; preserve exact path spelling and item-level status); `PROMETHEUS_AUDIT_PROGRESS.md`, §§27, 41, 132.
 
-## 11. Placeholder — enterprise governance and workforce
+## 11. Preserved special cases, overlap, and unresolved source conflicts
 
-_To be populated in a later batch._
+### 11.1 Duplicate section identifier 11.57 — archive files 48 and 55
 
-## 12. Placeholder — standalone strategic and historical archive artifacts
+Both files identify themselves as section 11.57 and cover the innovation, research and development, technology exploration, and capability-incubation lifecycle. They are **not exact copies**: direct normalized paragraph comparison found zero shared substantive paragraphs, while their functional scope substantially overlaps. Preserve both records, titles, approval labels, path, and provenance; do not merge, delete, renumber, or select a canonical specification in this draft.
 
-_To be populated in a later batch, preserving item-level approval and historical status._
+| Record | Preserved status | Distinctive content to retain |
+|---|---|---|
+| `PROMETHEUS_ARCHIVE/الملف 48` — Innovation, R&D, technology exploration and capability incubation | Approved in principle under the general design-approval rule; detailed design remains reviewable. | Innovation portfolio and research governance; technical maturity/TRL; research ethics and reproducibility; technical independence; capability incubation; post-approval monitoring; transition gates; expanded mandatory tests. |
+| `PROMETHEUS_ARCHIVE/الملف 55` — Innovation, R&D, technology exploration and commercialization | Approved in principle under the general design-approval rule; preserve the source’s own approval wording. | Central innovation register; explicit separation of research from business feasibility; anti-duplication and anti-manipulation controls; result/status lifecycle; commercialization and transition paths. It contains a self-reference to “11.57” in its own integration list and different mappings for earlier 11.05–11.11 systems; retain these as unresolved source-reference anomalies, not instructions to edit either source. |
 
-## 13. Placeholder — decision register
+The shared functional boundary is portfolio-to-experiment: 11.57 owns the R&D portfolio and transition of discoveries; archive file 66 (11.73) owns individual controlled experiments, field validation, evidence, and feasibility outcomes. 11.63 owns external competitive intelligence, 11.24 evidence provenance, 11.31 source reliability, 11.44 projects, 11.48 products/services, 11.52 intellectual property, and 11.77 formal decisions. Link these records; do not create a second experiment, evidence, product, or project master.
 
-_To be populated with all 19 decision records, exact decision status, scope, source link, and implementation boundary._
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 48`; `PROMETHEUS_ARCHIVE/الملف 55`; `PROMETHEUS_ARCHIVE/الملف 66`; `PROMETHEUS_AUDIT_PROGRESS.md`, §§23.1, 79, 126–127.
 
-## 14. Placeholder — duplication, differences, open conflicts, and approval record
+### 11.2 Duplicate section identifier 11.58 — archive files 49 and 56
 
-_To be populated after the remaining cross-corpus semantic review and owner review. No source deletion, renumbering, canonical selection, or implementation authorization is implied._
+Both files identify themselves as section 11.58 and cover strategic partnerships and alliances. They are **not exact copies**: direct normalized paragraph comparison found zero shared substantive paragraphs, with partially overlapping functional scope. Preserve both and do not silently reconcile their different approval states.
+
+| Record | Preserved status | Distinctive content to retain |
+|---|---|---|
+| `PROMETHEUS_ARCHIVE/الملف 49` — Strategic partnerships, alliances, institutional relations and external collaboration | Approved in principle under the general design-approval rule; this does not prove that a partnership or external contact occurred. | Partner classifications; institutional relations; open-source communities; data exchange; partner security; shared knowledge/IP; confidentiality and conflicts; continuity and safe exit. |
+| `PROMETHEUS_ARCHIVE/الملف 56` — Strategic partnerships, alliances and institutional collaboration | Detailed proposal compatible with the general approval rule, but the file explicitly remains a proposal and is **not approved**. | Due diligence; negotiation; approval gates; partner intelligence; strategic-partner management; dedicated evidence/documentation register. |
+
+Keep strategic relationship ownership distinct from procurement/vendor qualification (11.43), legal applicability (11.41), contracts and binding obligations (11.51), intellectual property (11.52), technical provider dependencies (11.74), sales (11.49), R&D (11.57), and logistics (11.60). A partnership proposal does not authorize spending, signature, data disclosure, API access, IP transfer, or external commitments.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 49`; `PROMETHEUS_ARCHIVE/الملف 56`; `PROMETHEUS_AUDIT_PROGRESS.md`, §§23.2, 79, 126–127.
+
+### 11.3 Keep privacy governance 11.40 separate from privacy operations 11.54
+
+These are separate archive systems with related responsibilities, not duplicate documents or interchangeable authorities. Both retain their recorded preliminary design approval and remain subject to review and implementation gates.
+
+| System | Owner and scope | Boundary |
+|---|---|---|
+| 11.40 — `PROMETHEUS_ARCHIVE/الملف 31` | Privacy governance: purposes and legal basis; consent quality, scope and withdrawal; controller/processor roles; notices; privacy decisions and impact; data-subject rights and governance of decisions affecting people. | Owns privacy-policy and governance decisions. It does not replace data classification (11.39), general legal applicability (11.41), or the technical execution of privacy controls. |
+| 11.54 — `PROMETHEUS_ARCHIVE/الملف 45` | Operational and technical personal-data protection: minimization, pseudonymization, rights-request workflows, retention/deletion execution, DPIA operations, AI-data processing safeguards, leakage prevention, and breach handling. | Implements and evidences approved privacy requirements. It does not independently decide legal basis, invent consent, or replace the governing 11.40 privacy decision. |
+
+11.39 retains the broader data classification, lifecycle and DLP role; 11.40 governs privacy/legal bases and people’s rights; 11.54 implements personal-data safeguards and request workflows; 11.41 governs wider legal/regulatory applicability. The audit’s proposed reconciliation is one traceable processing-activity/consent/rights-request record with linked technical controls, not three competing privacy databases. This is a responsibility map, not authorization to create a new implementation or to edit either source.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 31`; `PROMETHEUS_ARCHIVE/الملف 45`; `PROMETHEUS_ARCHIVE/الملف 30` (11.39); `PROMETHEUS_ARCHIVE/الملف 32` (11.41); `PROMETHEUS_AUDIT_PROGRESS.md`, §§76, 80, 95, 98.
+
+### 11.4 Status, numbering, and provenance rules
+
+- Preserve exact section numbers, path spelling, source labels, dates, and approval scope. Similarity or common ownership does not prove exact duplication; only the pairs in §14.1 are classified as exact full-document copies.
+- Preserve the distinct 11.57/11.58 statuses above. Do not upgrade file 56 to approved, or treat design approval of files 48/49/55 as permission to spend, publish, contract, deploy, or contact partners.
+- Preserve numbering anomalies and cross-reference errors in their source documents. In particular, do not resolve the conflicting section assignments in files 48 and 55, or the self-referencing 11.57 entry in file 55, by changing original material.
+- The source-level global semantic/ownership crosswalk, remaining numbering anomalies, provenance lineage, and owner decisions remain open in the progress register. This section records evidence and boundaries; it is not the final conflict ruling.
+
+## 12. Foundational and strategic artifacts — file 3 and files 76–82
+
+These artifacts are not interchangeable with detailed subsystem specifications. Preserve each exact item-level status and distinguish approved strategic direction, proposal, review draft, and dated historical observation. None proves current implementation or authorizes a sensitive action.
+
+| Source | Recorded classification and unique contribution | Approval / execution boundary |
+|---|---|---|
+| `PROMETHEUS_ARCHIVE/الملف 3` — section 12 and AF-002–AF-011 | Flexible responsibility levels, central agent registry, dynamic teams, skills/capabilities factory, open extensions, technology radar, self-evolution proposals, isolated simulation, evolving memory, and compatibility/rollback. | Section 12 is recorded as preliminarily approved with user consent on 2026-11-15. It approves a scalable design direction, not implementation, self-modification, permission elevation, or production deployment. Its overlap with `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md` is not a full-document exact copy. |
+| `PROMETHEUS_ARCHIVE/الملف 76` — AI Tools & Skills Intelligence Library / Capability Factory | Proposed research/intelligence function to evaluate external tools and skills, extract capabilities, and build owned internal applications where justified; the source lists an initial capability set and an incomplete set of tool references. | `توجه استراتيجي مقترح — يحتاج إلى اعتماد المستخدم النهائي`. Not approved; the “42 capabilities/build all?” question remains open. Must not create a parallel tool/skill/connector registry or bypass 11.13, 11.30, 11.36, engineering, license, security, permission and test controls. |
+| `PROMETHEUS_ARCHIVE/الملف 77` — Intelligent Prompt Management, Analysis, Composition, Routing & Optimization | Prompt/request lifecycle: analyze natural-language requests, select prompt/skills/agents/models, assemble instructions and context, route tasks, evaluate outcomes and govern prompt versions. | `توجه معماري معتمد من المستخدم، مع خضوع التغييرات والإصدارات الجديدة للحوكمة`. Direction approved; detailed engineering and implementation evidence absent. Integrate with UIE and governing policy/context/skills/agent systems; do not create a second central model router or policy authority. |
+| `PROMETHEUS_ARCHIVE/الملف 78` — Advanced Intelligence Ecosystem and controlled evolution | High-level ecosystem direction for intelligence specializations, research, planning, engineering, creative/business/scientific/multimodal capability, governed collaboration and controlled evolution. | Strategic direction approved within the project vision; implementation, agent activation, permissions and sensitive changes remain separately gated. It does not authorize one orchestrator per agent, uncontrolled self-modification or parallel core systems. |
+| `PROMETHEUS_ARCHIVE/الملف  79` — Corporate Intelligence & Business Opportunity Research | Proposed corporate/market/business-model analysis across success and failure patterns, opportunity discovery, competitive advantage and scalable business hypotheses. | `مقترح — غير معتمد (PROPOSED — NOT APPROVED)`. Not an approved subsystem or execution authority; feed validated findings into existing source, evidence, research, experiment and decision systems. |
+| `PROMETHEUS_ARCHIVE/الملف  80` — PROMETHEUS CORE progress/continuity snapshot | Dated snapshot (2026-12-09) containing then-current claims about server/connectivity, chat, Gemini, memory, agent coordination and task state, including unresolved questions. | Historical record only. Its statement that chat was working is not current runtime evidence, repository code, or proof of a functioning implementation. Revalidate every operational claim against current code/runtime before relying on it. |
+| `PROMETHEUS_ARCHIVE/الملف  81` — Agent Specializations, Departments & Operational Tracks | Review taxonomy defining proposed specializations, departments, tracks, roles, skills, tools and workflows, including a proposed 16-specialty structure. | `غير معتمدة نهائياً`; version 1.0 foundational discussion/review draft. Not an approved org chart or permission to create/activate agents or modify the core. |
+| `PROMETHEUS_ARCHIVE/الملف  82` — Digital Intelligence, Universal Access & Device Control | Review proposal spanning investment/opportunity research, lawful web research, social-platform intelligence, application/device interaction, and controlled user-delegated access. | `مسودة تأسيسية للمراجعة`; not an approved subsystem or account/device authorization. Preserve distinct scopes from file 79; access, privacy, credentials, permissions, connectors, publication, purchases, investment and external actions require their applicable approvals. |
+
+**Sources:** The archive paths shown above; `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md`; `PROMETHEUS_AUDIT_PROGRESS.md`, §§62, 71, 131–132. Files 79–82 use the exact double-space paths shown above.
+
+## 13. Decision register — all 19 design-approval records
+
+The following are the 19 files in `docs/decisions/` on the recorded `main` baseline: AF-001 and 18 section-specific records. Each entry records design status and scope only. Unless a source states otherwise, approval in principle is not implementation approval, deployment permission, spending authority, permission change, external communication, publication, data deletion/transfer, contract execution, or proof that a capability exists. Retain the full decision file as authoritative; this table is an index, not a replacement.
+
+| Decision record | Status as recorded | Approved architectural scope |
+|---|---|---|
+| `docs/decisions/AF-001_DYNAMIC_AGENT_CREATION.md` | Approved in principle by the user. | Dynamic discovery/creation of a needed agent with defined specialization and responsibility, least privilege, isolated testing and evaluation; no production task before tests pass and permissions are separately approved. |
+| `docs/decisions/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_APPROVED_IN_PRINCIPLE.md` | Approved in principle at architectural/design level (recorded 2026-11-20). | Agent identity assurance, integrity and anti-impersonation; identity verification remains separate from authorization. |
+| `docs/decisions/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_APPROVED_IN_PRINCIPLE.md` | Approved in principle at architectural/design level (recorded 2026-11-20). | Governed core instructions and behavioral configuration, integrity, controlled versions and change boundaries. |
+| `docs/decisions/SECTION_11_35_AGENT_RUNTIME_ISOLATION_APPROVED_IN_PRINCIPLE.md` | Approved in principle under the general design-approval rule. | Risk-proportionate runtime boundaries and containment; isolation controls require independent authorization and cannot be weakened by the agent they constrain. |
+| `docs/decisions/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_GOVERNANCE_APPROVED_IN_PRINCIPLE.md` | Approved in principle; explicitly open to architectural review/refinement. | Component registry, provenance/integrity, vulnerability and dependency analysis, SBOM, licensing, updates/rollback, build integrity, compromise response and tests. |
+| `docs/decisions/SECTION_11_37_API_INTEGRATION_SECURITY_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Verifiable identity and scope for integrations, controlled data exchange, monitoring, resilient failure handling and restriction/shutdown; production connections need documented authority and testing. |
+| `docs/decisions/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Provider-neutral secret/key lifecycle, minimal identity-bound access, no plaintext secret exposure, rotation/revocation/recovery, auditability and independent control of critical key operations. |
+| `docs/decisions/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Data classification/ownership, purpose limitation, minimization, access, DLP, isolation, masking, retention/deletion, transfer assessment, lifecycle, incident controls and measurable tests. Approval does not establish legal compliance. |
+| `docs/decisions/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Jurisdiction/applicability and obligation registers; legal, regulatory, licensing, contract and sectoral compliance; evidence, human legal review, pre-launch gates, and prevention of unauthorized commitments. |
+| `docs/decisions/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Financial governance and accounting, revenue/expense/cash-flow records, reconciliation and separation of duties. No authority to move or commit funds or connect live financial providers. |
+| `docs/decisions/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to review/refinement. | Needs, procurement, vendors, physical/digital assets, inventory and resource lifecycle with separation of request, evaluation, approval, receipt, invoice review, payment and reconciliation. |
+| `docs/decisions/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING_APPROVED_IN_PRINCIPLE.md` | Approved in principle; open to architectural review/refinement. | Project/program/portfolio structure, prioritization, dependencies and scheduling; no implementation, spending, publication or binding commitment. |
+| `docs/decisions/SECTION_11_45_ENTERPRISE_KNOWLEDGE_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | Enterprise knowledge, lessons, project memory and decision knowledge; technical storage/linkage and execution details require design and tests. |
+| `docs/decisions/SECTION_11_46_ENTERPRISE_OPERATIONS_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | Enterprise operations, SOPs and workflow direction; does not authorize operating external workflows, spending or sensitive data changes. |
+| `docs/decisions/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | Customer records, service catalogues, requests, communications, support, complaints, delivery/acceptance, service levels, privacy and continuity; no external customer messaging or commitments without separate approval. |
+| `docs/decisions/SECTION_11_49_MARKETING_SALES_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | Marketing, sales, acquisition and revenue-growth architecture; no campaign, external message, ad spend, discount, contract, payment or publication authority. |
+| `docs/decisions/SECTION_11_50_REVENUE_PAYMENTS_APPROVED_IN_PRINCIPLE.md` | Approved in principle, as stated in the submitted source section. | Revenue, payment, collection, subscription, refund and reconciliation architecture; no account/provider activation or live financial operation. |
+| `docs/decisions/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | Contract/commercial agreement lifecycle, customer rights and institutional obligations; no signing, guarantee, settlement, waiver or delegation of legal/financial authority. |
+| `docs/decisions/SECTION_11_52_INTELLECTUAL_PROPERTY_APPROVED_IN_PRINCIPLE.md` | Approved in principle. | IP, creative assets, innovations, licensing and usage-rights architecture; no registration, transfer, license grant, sale, publication of confidential assets, or legal claim. |
+
+There are no decision files in this register for 11.40 or 11.54, nor for the duplicate 11.57/11.58 archive records; do not infer decision coverage from a neighboring section or upgrade an archive’s source label. Decision 11.33–11.52 gaps are intentional in the source numbering. All 19 decisions remain design-level; the source record and any later explicit execution approval govern.
+
+## 14. Appendices — exact-copy pairs, unique-item index, and reconciliation boundaries
+
+### 14.1 Exact archive/source full-document pairs
+
+These 32 pairs have matching complete text after whitespace normalization. Preserve both source paths and provenance while representing the content once. A pair does not imply authority to delete, move, rename, or canonize either original.
+
+| Archive path | Matching `docs/source/` path |
+|---|---|
+| `PROMETHEUS_ARCHIVE/الملف 1` | `docs/source/FOUNDATION_AND_AGENT_FACTORY_PART1.md` |
+| `PROMETHEUS_ARCHIVE/الملف 9` | `docs/source/SECTION_11_18_AGENT_HEALTH_RELIABILITY_INCIDENT_ISOLATION.md` |
+| `PROMETHEUS_ARCHIVE/الملف 10` | `docs/source/SECTION_11_19_AGENT_PERMISSIONS_DELEGATION_ACCESS_CONTROL.md` |
+| `PROMETHEUS_ARCHIVE/الملف 12` | `docs/source/SECTION_11_21_BUSINESS_CONTINUITY_DISASTER_RECOVERY_OPERATIONAL_INDEPENDENCE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 13` | `docs/source/SECTION_11_22_AGENT_RESOURCE_ECONOMICS_BUDGET_GOVERNANCE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 14` | `docs/source/SECTION_11_23_AGENT_TASK_CONTRACTS_DELIVERABLES_COMMITMENTS.md` |
+| `PROMETHEUS_ARCHIVE/الملف 15` | `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md` |
+| `PROMETHEUS_ARCHIVE/الملف 16` | `docs/source/SECTION_11_25_POLICY_GOVERNANCE_INSTRUCTION_HIERARCHY_CONFLICT_RESOLUTION.md` |
+| `PROMETHEUS_ARCHIVE/الملف 17` | `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md` |
+| `PROMETHEUS_ARCHIVE/الملف 18` | `docs/source/SECTION_11_27_SYSTEM_WIDE_OBSERVABILITY_TELEMETRY_MONITORING_EARLY_WARNING.md` |
+| `PROMETHEUS_ARCHIVE/الملف 19` | `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md` |
+| `PROMETHEUS_ARCHIVE/الملف 20` | `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md` |
+| `PROMETHEUS_ARCHIVE/الملف 21` | `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 22` | `docs/source/SECTION_11_31_DATA_SOURCES_GOVERNANCE_QUALITY_RELIABILITY.md` |
+| `PROMETHEUS_ARCHIVE/الملف 23` | `docs/source/SECTION_11_32_AGENT_CONTEXT_ENGINEERING_MANAGEMENT_ISOLATION.md` |
+| `PROMETHEUS_ARCHIVE/الملف 24` | `docs/source/SECTION_11_33_AGENT_IDENTITY_ASSURANCE_INTEGRITY_ANTI_IMPERSONATION.md` |
+| `PROMETHEUS_ARCHIVE/الملف 25` | `docs/source/SECTION_11_34_AGENT_CORE_INSTRUCTIONS_CONFIGURATION_GOVERNANCE_BEHAVIORAL_INTEGRITY.md` |
+| `PROMETHEUS_ARCHIVE/الملف 26` | `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md` |
+| `PROMETHEUS_ARCHIVE/الملف 27` | `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md` |
+| `PROMETHEUS_ARCHIVE/الملف 28` | `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 29` | `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md` |
+| `PROMETHEUS_ARCHIVE/الملف 30` | `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md` |
+| `PROMETHEUS_ARCHIVE/الملف 33` | `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md` |
+| `PROMETHEUS_ARCHIVE/الملف 34` | `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 35` | `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md` |
+| `PROMETHEUS_ARCHIVE/الملف 36` | `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 37` | `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md` |
+| `PROMETHEUS_ARCHIVE/الملف 38` | `docs/source/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_SUPPORT_EXPERIENCE.md` |
+| `PROMETHEUS_ARCHIVE/الملف 40` | `docs/source/SECTION_11_49_MARKETING_SALES_CUSTOMER_ACQUISITION_REVENUE_GROWTH.md` |
+| `PROMETHEUS_ARCHIVE/الملف 41` | `docs/source/SECTION_11_50_REVENUE_PAYMENTS_COLLECTIONS_SUBSCRIPTIONS_REFUNDS_RECONCILIATION.md` |
+| `PROMETHEUS_ARCHIVE/الملف 42` | `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md` |
+| `PROMETHEUS_ARCHIVE/الملف 43` | `docs/source/SECTION_11_52_INTELLECTUAL_PROPERTY_CREATIVE_ASSETS_INNOVATIONS_LICENSING_USAGE_RIGHTS.md` |
+
+### 14.2 Unique archive-item index
+
+The following 50 archive documents are not members of the 32 exact-copy pairs above. This is a discovery/index aid, not a claim that every semantic overlap has been resolved. Item-level statuses remain those in the source; §§11–12 record the special classifications and exact anomalous paths.
+
+| Archive path | Item / section identity | Index description |
+|---|---|---|
+| `PROMETHEUS_ARCHIVE/الملف 2` | AF-001 | Dynamic agent creation decision source; see §13. |
+| `PROMETHEUS_ARCHIVE/الملف 3` | Section 12; AF-002–AF-011 | Continuous evolution, scalability and agent-factory principles; see §12. |
+| `PROMETHEUS_ARCHIVE/الملف 4` | 11.13 | Specialization and skills system. |
+| `PROMETHEUS_ARCHIVE/الملف 5` | 11.14 | Agent allocation, team formation and resource management. |
+| `PROMETHEUS_ARCHIVE/الملف 6` | 11.15 | Leadership, responsibility hierarchy and escalation. |
+| `PROMETHEUS_ARCHIVE/الملف 7` | 11.16 | Agent communication, collaboration and information exchange. |
+| `PROMETHEUS_ARCHIVE/الملف 8` | 11.17 | Agent versioning, updates, compatibility and rollback. |
+| `PROMETHEUS_ARCHIVE/الملف 11` | 11.20 | Central agent registry, catalogue and discovery. |
+| `PROMETHEUS_ARCHIVE/الملف 31` | 11.40 | Privacy governance, consent and user/customer rights; see §11.3. |
+| `PROMETHEUS_ARCHIVE/الملف 32` | 11.41 | Legal, regulatory, contractual compliance and obligations. |
+| `PROMETHEUS_ARCHIVE/الملف 39` | 11.48 | Product and service lifecycle. |
+| `PROMETHEUS_ARCHIVE/الملف 44` | 11.53 | Enterprise cybersecurity and threat/incident response. |
+| `PROMETHEUS_ARCHIVE/الملف 45` | 11.54 | Operational privacy and personal-data protection; see §11.3. |
+| `PROMETHEUS_ARCHIVE/الملف 46` | 11.55 | Enterprise risk, compliance, internal control and audit. |
+| `PROMETHEUS_ARCHIVE/الملف 47` | 11.56 | Enterprise quality, continual improvement and operational excellence. |
+| `PROMETHEUS_ARCHIVE/الملف 48` | 11.57, record A | Innovation, R&D, technical exploration and capability incubation; see §11.1. |
+| `PROMETHEUS_ARCHIVE/الملف 49` | 11.58, record A | Strategic partnerships, alliances and institutional relations; see §11.2. |
+| `PROMETHEUS_ARCHIVE/الملف 50` | 11.59 | Global expansion, international market entry and localization. |
+| `PROMETHEUS_ARCHIVE/الملف 51` | 11.60 | Supply chain, logistics, distribution and international fulfillment. |
+| `PROMETHEUS_ARCHIVE/الملف 52` | 11.61 | Sustainability, environmental/social responsibility, governance and impact. |
+| `PROMETHEUS_ARCHIVE/الملف 53` | 11.62 | Institutional value continuity and strategic resilience. |
+| `PROMETHEUS_ARCHIVE/الملف 54` | 11.63 | Competitive excellence, market intelligence and competitive strategy. |
+| `PROMETHEUS_ARCHIVE/الملف 55` | 11.57, record B | Distinct innovation/R&D and commercialization record; see §11.1. |
+| `PROMETHEUS_ARCHIVE/الملف 56` | 11.58, record B | Distinct detailed partnership proposal; see §11.2. |
+| `PROMETHEUS_ARCHIVE/الملف 57` | 11.64 | Human capital, workforce, organizational structure and development. |
+| `PROMETHEUS_ARCHIVE/الملف 58` | 11.65 | Enterprise architecture, technical architecture and integration design governance. |
+| `PROMETHEUS_ARCHIVE/الملف 59` | 11.66 | Enterprise performance, goals, value and strategic outcomes. |
+| `PROMETHEUS_ARCHIVE/الملف 60` | 11.67 | Responsible AI, model risk, transparency and human oversight. |
+| `PROMETHEUS_ARCHIVE/الملف 61` | 11.68 | User experience, accessibility and inclusive design. |
+| `PROMETHEUS_ARCHIVE/الملف 62` | 11.69 | Digital content and multichannel publishing lifecycle. |
+| `PROMETHEUS_ARCHIVE/الملف 63` | 11.70 | Customer relationship management and commercial relationship lifecycle. |
+| `PROMETHEUS_ARCHIVE/الملف 64` | 11.71 | Enterprise crisis management, emergency response and strategic recovery. |
+| `PROMETHEUS_ARCHIVE/الملف 65` | 11.72 | Digital assets, accounts, platforms and institutional digital identity. |
+| `PROMETHEUS_ARCHIVE/الملف 66` | 11.73 | Controlled experiments, field validation and feasibility evidence. |
+| `PROMETHEUS_ARCHIVE/الملف 67` | 11.74 | External services, contractual dependencies and provider operations. |
+| `PROMETHEUS_ARCHIVE/الملف 68` | 11.75 | Institutional documents, records, retention and controlled destruction. |
+| `PROMETHEUS_ARCHIVE/الملف 69` | 11.76 | Knowledge transfer, succession and continuity of responsibilities. |
+| `PROMETHEUS_ARCHIVE/الملف 70` | 11.77 | Institutional decisions, decision intelligence and scenario analysis. |
+| `PROMETHEUS_ARCHIVE/الملف 71` | 11.78 | Organizational change, transformation and adoption of capabilities. |
+| `PROMETHEUS_ARCHIVE/الملف 72` | 11.79 | Enterprise data governance, architecture and lifecycle management. |
+| `PROMETHEUS_ARCHIVE/الملف 73` | 11.80 | Software engineering, source code and software lifecycle. |
+| `PROMETHEUS_ARCHIVE/الملف 74` | 11.81 | Site/platform reliability and technical operations. |
+| `PROMETHEUS_ARCHIVE/الملف 75` | 11.82 | Enterprise configuration items, baselines and dependency management. |
+| `PROMETHEUS_ARCHIVE/الملف 76` | Standalone strategic artifact | AI tools/skills intelligence library and internal capability factory; status in §12. |
+| `PROMETHEUS_ARCHIVE/الملف 77` | Standalone architecture artifact | Prompt management, analysis, composition, routing and optimization; status in §12. |
+| `PROMETHEUS_ARCHIVE/الملف 78` | Standalone strategic artifact | Advanced intelligence ecosystem and controlled autonomous evolution; status in §12. |
+| `PROMETHEUS_ARCHIVE/الملف  79` | Standalone proposal | Corporate intelligence and business-opportunity research; not approved, see §12. |
+| `PROMETHEUS_ARCHIVE/الملف  80` | Historical snapshot | Dated PROMETHEUS CORE progress/continuity claims; not current runtime evidence, see §12. |
+| `PROMETHEUS_ARCHIVE/الملف  81` | Foundational review draft | Agent specialization/department/track taxonomy; not finally approved, see §12. |
+| `PROMETHEUS_ARCHIVE/الملف  82` | Foundational review draft | Digital intelligence and controlled web/social/app/device access; see §12. |
+
+### 14.3 Unique `docs/source/` records and other distinct sources
+
+Eight of the 40 baseline `docs/source/` files are not included in an exact-copy pair in §14.1. Their full content and individual status remain in the cited source file:
+
+| Unique source path | System / contribution |
+|---|---|
+| `docs/source/SECTION_11_13_SPECIALIZATION_AND_SKILLS_SYSTEM.md` | 11.13 specialization and skills. |
+| `docs/source/SECTION_11_14_AGENT_ALLOCATION_TEAM_FORMATION_RESOURCE_MANAGEMENT.md` | 11.14 allocation, teams and resources. |
+| `docs/source/SECTION_11_15_LEADERSHIP_RESPONSIBILITY_ESCALATION_SYSTEM.md` | 11.15 leadership and escalation. |
+| `docs/source/SECTION_11_16_AGENT_COMMUNICATION_COLLABORATION_INFORMATION_EXCHANGE.md` | 11.16 communication and collaboration. |
+| `docs/source/SECTION_11_17_AGENT_VERSIONING_UPDATES_COMPATIBILITY_ROLLBACK.md` | 11.17 versions and rollback. |
+| `docs/source/SECTION_11_20_CENTRAL_AGENT_REGISTRY_CATALOG_DISCOVERY.md` | 11.20 agent registry and discovery. |
+| `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md` | 11.41 legal and regulatory compliance. |
+| `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md` | Section 12 continuous evolution and scaling; retain its relationship to, but distinction from, archive file 3. |
+
+The 19 unique decision records are indexed in §13. `PROMETHEUS_CONTINUITY_LEDGER.md` remains a separate decision-bearing historical source cited throughout this draft. Cross-branch audit/recovery records remain catalogued in `PROMETHEUS_AUDIT_PROGRESS.md`; they are not silently folded into the 142-file `main` baseline.
+
+### 14.4 Reconciliation and approval boundary
+
+The pair table, unique-item index, and special-case register preserve provenance and known distinctions; they do not certify that the full cross-corpus semantic/ownership crosswalk is closed. Source-level disagreements, numbering anomalies, unresolved status lineages, and remaining review work stay open in the progress register. Do not delete, move, rewrite, renumber, merge, or canonize source material; do not treat this review draft or any design approval as authorization to implement, deploy, spend, publish, change permissions, or take an external action.
