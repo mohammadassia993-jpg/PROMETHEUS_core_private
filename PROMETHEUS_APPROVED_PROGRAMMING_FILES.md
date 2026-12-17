@@ -1,8 +1,8 @@
 # PROMETHEUS — Unified Programming Requirements (Review Draft)
 
-> **Status:** Unified review draft; not a final approved implementation specification.  
-> **Purpose:** Consolidate source-backed architecture and requirements while retaining unique content, provenance, item-level status, and unresolved differences.  
-> **Source snapshot:** `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.  
+> **Status:** Unified review draft; not a final approved implementation specification.
+> **Purpose:** Consolidate source-backed architecture and requirements while retaining unique content, provenance, item-level status, and unresolved differences.
+> **Source snapshot:** `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.
 > **This batch:** Sections 1–5 populated; sections 6–14 are placeholders for later review batches.
 
 ## Governing rules
@@ -186,7 +186,7 @@ UIE owns the central model-routing path; MAOS owns planning and coordination; PU
 
 Maintain a central capability/skill catalogue with descriptions, supported tasks, qualified agents, proficiency and test evidence, required tools/permissions, version, update date, and acquisition provenance. Discover skill gaps; acquire, compose, test, evaluate, and distribute skills; retain versions and rollback. Dynamic discovery or creation of a specialization does not authorize production use: isolate and test it, assess security, and approve its permissions first. Do not claim a capability without practical evidence.
 
-**Status:** The source records preliminary approval (2026-11-15); this is not blanket authorization to instantiate agents or enable capabilities.  
+**Status:** The source records preliminary approval (2026-11-15); this is not blanket authorization to instantiate agents or enable capabilities.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 4`; `docs/source/SECTION_11_13_SPECIALIZATION_AND_SKILLS_SYSTEM.md`; `PROMETHEUS_ARCHIVE/الملف 3` (AF-005).
 
 ### 4.2 Allocation, teams, leadership, and escalation — 11.14–11.15
@@ -195,14 +195,14 @@ Allocate by task fit, verified skill and reliability, availability, permissions,
 
 Leaders may coordinate and delegate only within granted authority. Maintain accountability, escalation triggers, conflict handling, succession/continuity, and review of leadership decisions. Escalate sensitive decisions, missing authority, high risk, unresolved disagreement, and material uncertainty. Prevent resource monopolization and administrative bottlenecks; performance measures support review, not unreviewable automated judgments.
 
-**Status:** Both source documents label the design as proposed for preliminary approval.  
+**Status:** Both source documents label the design as proposed for preliminary approval.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 5`; `docs/source/SECTION_11_14_AGENT_ALLOCATION_TEAM_FORMATION_RESOURCE_MANAGEMENT.md`; `PROMETHEUS_ARCHIVE/الملف 6`; `docs/source/SECTION_11_15_LEADERSHIP_RESPONSIBILITY_ESCALATION_SYSTEM.md`.
 
 ### 4.3 Agent communication and collaboration — 11.16
 
 Use attributable messages with verifiable origin, task/project scope, type, correlation, delivery state, and audit trail. Support controlled context/knowledge exchange and collaboration while enforcing permissions, data classification, and isolation. Provide reliable delivery and processing, duplicate/loop prevention, conflict handling, and escalation. Protocol evolution must remain versioned, testable, and compatible with the governed integration boundary.
 
-**Status:** Proposed for preliminary approval.  
+**Status:** Proposed for preliminary approval.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 7`; `docs/source/SECTION_11_16_AGENT_COMMUNICATION_COLLABORATION_INFORMATION_EXCHANGE.md`.
 
 ### 4.4 Versioning, health, and registry — 11.17–11.20
@@ -212,7 +212,7 @@ Use attributable messages with verifiable origin, task/project scope, type, corr
 - **Permissions and delegation (11.19):** Use least privilege and explicit scope/purpose; verify delegation chains, approvals, expiry/revocation, and audit trail. The archive file and source file are exact content copies.
 - **Central agent registry (11.20):** Keep a governed record of agent identity, role, capabilities, version, dependencies, status/health, permissions, provenance, evaluation, and lifecycle; discovery must not imply authorization.
 
-**Status:** 11.17 and 11.18 are proposed for preliminary approval. 11.19 and 11.20 are likewise proposal-labeled in their source documents.  
+**Status:** 11.17 and 11.18 are proposed for preliminary approval. 11.19 and 11.20 are likewise proposal-labeled in their source documents.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 8`; `docs/source/SECTION_11_17_AGENT_VERSIONING_UPDATES_COMPATIBILITY_ROLLBACK.md`; `PROMETHEUS_ARCHIVE/الملف 9` and `docs/source/SECTION_11_18_AGENT_HEALTH_RELIABILITY_INCIDENT_ISOLATION.md` (exact pair); `PROMETHEUS_ARCHIVE/الملف 10` and `docs/source/SECTION_11_19_AGENT_PERMISSIONS_DELEGATION_ACCESS_CONTROL.md` (exact pair); `PROMETHEUS_ARCHIVE/الملف 11`; `docs/source/SECTION_11_20_CENTRAL_AGENT_REGISTRY_CATALOG_DISCOVERY.md`.
 
 ### 4.5 Continuity, resource governance, and task contracts — 11.21–11.23
@@ -221,7 +221,7 @@ Use attributable messages with verifiable origin, task/project scope, type, corr
 - **Resource economics (11.22):** Meter model/API, compute, storage, network, and other resource consumption; establish scoped budgets/quotas; check availability and authorization before work; allocate fairly; detect waste; estimate cost; alert or stop at limits. Zero cost is the default in the continuity ledger, and paid use requires authorization.
 - **Task contracts (11.23):** Give each task a unique ID, accountable owner, scope, inputs, outputs, dependencies, acceptance criteria, deadlines/status, evidence, and permissions. Track changes, handoffs, blockers, retries/idempotency, reassignment, deliverable ownership, assumptions, and completion evidence. Do not report success without satisfying acceptance criteria.
 
-**Status:** The source sections record these as proposed for preliminary approval.  
+**Status:** The source sections record these as proposed for preliminary approval.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 12` and `docs/source/SECTION_11_21_BUSINESS_CONTINUITY_DISASTER_RECOVERY_OPERATIONAL_INDEPENDENCE.md` (exact pair); `PROMETHEUS_ARCHIVE/الملف 13` and `docs/source/SECTION_11_22_AGENT_RESOURCE_ECONOMICS_BUDGET_GOVERNANCE.md` (exact pair); `PROMETHEUS_ARCHIVE/الملف 14` and `docs/source/SECTION_11_23_AGENT_TASK_CONTRACTS_DELIVERABLES_COMMITMENTS.md` (exact pair); `PROMETHEUS_CONTINUITY_LEDGER.md`, §§5, 8, 11.
 
 ## 5. Data, evidence, context, and institutional knowledge
@@ -232,7 +232,7 @@ Keep evidence distinct from a claim, observation, inference, or decision. Record
 
 Verify relevance, authenticity, completeness, and reliability proportionately to impact; use independent corroboration where appropriate; do not manufacture consensus from sources repeating one origin. Preserve conflicting evidence and dissent, state uncertainty, record tool/provider limitations, and allow correction or withdrawal without erasing history. Protect evidence from unauthorized alteration or deletion and apply privacy/retention limits.
 
-**Status:** Proposed for preliminary approval.  
+**Status:** Proposed for preliminary approval.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 15` and `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md` (exact pair); `PROMETHEUS_CONTINUITY_LEDGER.md`, §§5, 10, 14.
 
 ### 5.2 Source and data quality — 11.31 and 11.79
@@ -241,7 +241,7 @@ Maintain a traceable catalogue of data sources and governed enterprise data asse
 
 Detect stale, incomplete, conflicting, misleading, or potentially contaminated information; explain acceptance, rejection, or uncertainty. Preserve lineage from source through transformations to downstream evidence, analysis, and decisions. Restrict personal, confidential, or licensed information to authorized purposes. Keep source records, enterprise data assets, evidence items, context elements, and approved knowledge as linked but distinct records.
 
-**Status:** 11.31 is explicitly proposal-labeled. 11.79 is included as a later source/system boundary and awaits its scheduled full section in a later batch.  
+**Status:** 11.31 is explicitly proposal-labeled. 11.79 is included as a later source/system boundary and awaits its scheduled full section in a later batch.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 22` and `docs/source/SECTION_11_31_DATA_SOURCES_GOVERNANCE_QUALITY_RELIABILITY.md` (exact pair); `PROMETHEUS_ARCHIVE/الملف 72` (11.79); `PROMETHEUS_CONTINUITY_LEDGER.md`, §§4, 9, 12.
 
 ### 5.3 Agent context and isolation — 11.32
@@ -250,14 +250,14 @@ Context is a task-scoped, selected working set—not durable memory or approved 
 
 When compressing or handing off context, preserve material decisions, constraints, security warnings, dependencies, evidence references, and unresolved questions. Do not allow summarization or relevance ranking to silently drop a binding constraint. Track context freshness, expiry, updates, withdrawals, recipients, and access. Removing an item from active context does not imply deletion of its governed source or evidence record.
 
-**Status:** Proposed for preliminary approval.  
+**Status:** Proposed for preliminary approval.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 23` and `docs/source/SECTION_11_32_AGENT_CONTEXT_ENGINEERING_MANAGEMENT_ISOLATION.md` (exact pair); `PROMETHEUS_CONTINUITY_LEDGER.md`, §§7, 12.
 
 ### 5.4 Approved institutional knowledge — 11.45
 
 Treat institutional knowledge and lessons as reviewed, governed knowledge objects with provenance, evidence, owner, approval/status, version, scope, validity, and links to source documents, projects, and decisions. A raw project record or source document is not automatically an approved lesson. Knowledge may inform future context and decisions but must not replace its supporting sources or create a parallel memory store.
 
-**Status:** Decision 11.45 is approved in principle at design level only; storage, implementation, deployment, spending, and sensitive operations require their applicable approvals and later technical design.  
+**Status:** Decision 11.45 is approved in principle at design level only; storage, implementation, deployment, spending, and sensitive operations require their applicable approvals and later technical design.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 36` and `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md` (exact pair); `docs/decisions/SECTION_11_45_ENTERPRISE_KNOWLEDGE_APPROVED_IN_PRINCIPLE.md`; `PROMETHEUS_CONTINUITY_LEDGER.md`, §§2–5, 12.
 
 ## 6. Placeholders — next batches
