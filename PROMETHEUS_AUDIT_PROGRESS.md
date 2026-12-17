@@ -4525,3 +4525,24 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - The corpus-wide cross-batch exact-paragraph index for all 82 archive files against one another and the full semantic map across all audit topics remain OPEN as stated in section 74.7. The per-file 40-source/19-decision sweeps are complete for all 82 targets, but that does not mean the complete 82×82 archive pairwise matrix or the global semantic crosswalk has been completed.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - All 82 archive targets have now received their individual corpus sweep or a verified reuse of an already completed sweep. Audit remains IN PROGRESS; next phase is the cross-batch global exact-paragraph index and full semantic/ownership crosswalk, followed by final archive review and owner approval. Do not begin code changes or create `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` before those steps and explicit owner approval.
+
+
+## 133. Unified programming requirements draft — first batch (2026-12-17)
+
+### 133.1 Authorization and branch boundary
+- The owner approved a 14-section structure and authorized a review-draft branch/PR, with no modification or deletion of original files on `main`.
+- Created branch `audit/unified-programming-draft` from `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.
+- Added `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` as a review draft. Sections 1–5 are populated; sections 6–14 remain explicitly marked as placeholders.
+- Updated only this progress register and the new draft on the feature branch. No archive, source, decision, ledger, or other original file was changed.
+
+### 133.2 First-batch scope and provenance
+- The draft records the 142-file `main` corpus boundary and pins citations to the base commit.
+- It includes the full list of 32 exact archive/source full-document pairs found under whitespace normalization. The content is represented once in the synthesis while both original paths are retained for provenance.
+- Populated sections cover purpose/provenance; the foundational architecture and UIE, MAOS, PUMS, PSES, QTCI; governance and authority boundaries; agents/teams and sections 11.13–11.23; and data/evidence/context/knowledge, including sections 11.24, 11.31, 11.32, 11.45 and the 11.79 boundary.
+- Each subsection cites source paths. Exact-copy status and item-level approval status are stated where verified; proposals, historical material, and design approvals are not represented as implementation authorization.
+
+### 133.3 Caveats and exact stop point
+- The global semantic/ownership crosswalk remains open as stated in section 132.5. This first batch is a traceable synthesis, not a claim that every unique semantic requirement or contradiction across all 142 files has been resolved.
+- The ledger’s “archive under review/not finally approved” and pre-implementation gate remain recorded alongside the progress register’s corpus approval rule; these statuses are not silently conflated.
+- The next work item is to populate placeholder section 6 (operations, engineering, runtime, and reliability) from its underlying archive/source/decision records, preserving unique additions and all status distinctions; then continue sections 7–14 in sequence. Do not revise `main` source material. Any merge or implementation requires the applicable separate owner approval.
+- Validation/PR status at checkpoint: local change review, secret scan, PR creation, and repository CI/review have not yet been completed.
