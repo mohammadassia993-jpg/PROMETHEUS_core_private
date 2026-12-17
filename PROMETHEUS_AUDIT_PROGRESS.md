@@ -4548,3 +4548,30 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - Validation completed: the duplicate-pair mapping was verified against repository contents after whitespace normalization; all cited paths exist; all 14 numbered sections are present; sections 6–14 are placeholders; `git diff --check` passes; and a basic credential-pattern scan found no matches. No dedicated secret-scanning or coordinated validation tool was available in this session.
 - Opened pull request #1 from `audit/unified-programming-draft` to `main`: https://github.com/mohammadassia993-jpg/PROMETHEUS_core_private/pull/1. It is for review only and has not been merged. Repository CI/review remains pending.
 - Exact stop point: first-batch content is committed and pushed; next populate section 6 from the operations, engineering, runtime, and reliability source set. Keep `main` originals untouched and continue to disclose that the global semantic crosswalk remains open.
+
+
+## 134. Unified programming requirements draft — second batch (2026-12-17)
+
+### 134.1 Branch and scope
+- Continued the existing review draft on `audit/unified-programming-draft` for open PR #1 to `main`; the PR is open and is not marked as a GitHub draft.
+- Updated only `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` and this progress register on the review branch. `main` remains the unchanged base at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`; no source, archive, decision, continuity-ledger, or implementation file was modified.
+- This entry supersedes the forward-looking stop point in §133.3: sections 6–10 are now populated; sections 11–14 remain placeholders for later batches.
+
+### 134.2 Completed synthesis
+- Populated §6 with source-linked requirements for software engineering boundaries, change/release governance, tool and supply-chain lifecycle, runtime isolation, integrations and secrets, observability and operational workflows, and diagnosis/recovery/continuity.
+- Populated §7 with requirements-based verification and evidence, isolated adversarial/resilience testing, security and privacy controls, risk and incident records, and release/operational acceptance gates.
+- Populated §8 with product/service lifecycle, portfolio and project management, operational workflow/SOP boundaries, customer service, UX/accessibility, and content/publishing lifecycle.
+- Populated §9 with financial/accounting controls, revenue and payment reconciliation, procurement and asset lifecycle, marketing/sales, legal obligations, contracts, intellectual property, and explicit financial-authority boundaries.
+- Populated §10 with innovation/R&D, partnerships, competitive intelligence, regional expansion, strategic resilience, continuous evolution/scaling, and research/strategy record boundaries.
+- Citations were drawn from the existing `docs/source/`, `docs/decisions/`, `PROMETHEUS_ARCHIVE/`, and continuity/progress records. Requirements are synthesized without treating a proposed or design-approved capability as implemented or as authorization for spending, external action, publication, market entry, or deployment.
+
+### 134.3 Preserved statuses and open work
+- The source status of each system remains controlling: for example, 11.26–11.30 retain their source proposal labels where stated; 11.35–11.39 and the cited 11.41–11.52 design records retain their approval-in-principle boundaries. These labels do not imply implementation evidence or operational authority.
+- Preserved both archive records for 11.57 (files 48 and 55) and both records for 11.58 (files 49 and 56). Neither pair was renumbered, merged, or declared canonical; reconciliation remains for §14. Preserved item-level statuses and exact double-space paths for archive files 79–82.
+- The cross-corpus semantic/ownership crosswalk and final archive review remain open under §132.5. This batch does not complete the audit or populate the remaining decision/conflict registers.
+
+### 134.4 Exact checkpoint and next action
+- Current draft state: sections 1–10 populated; sections 11–14 remain explicit placeholders.
+- Exact stop point: begin the next batch at section 11 (enterprise governance and workforce). Continue on `audit/unified-programming-draft`; keep `main` unchanged and retain the unresolved global semantic crosswalk and source-status caveats.
+- Validation: `git diff --check` passes; all 245 cited repository path references resolve; a structural check confirms sections 1–10 are populated and 11–14 remain placeholders; a diff scan found no matches for common credential patterns. The remote `main` tip still matches the recorded base SHA. Dedicated secret-scanning and coordinated validation tools were unavailable.
+- No merge or implementation authorization is implied. PR #1 remains open for review.

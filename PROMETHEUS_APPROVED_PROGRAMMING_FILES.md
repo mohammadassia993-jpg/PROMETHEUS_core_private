@@ -3,7 +3,7 @@
 > **Status:** Unified review draft; not a final approved implementation specification.
 > **Purpose:** Consolidate source-backed architecture and requirements while retaining unique content, provenance, item-level status, and unresolved differences.
 > **Source snapshot:** `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.
-> **This batch:** Sections 1–5 populated; sections 6–14 are placeholders for later review batches.
+> **This batch:** Sections 1–10 populated; sections 11–14 remain placeholders for later review batches.
 
 ## Governing rules
 
@@ -260,27 +260,269 @@ Treat institutional knowledge and lessons as reviewed, governed knowledge object
 **Status:** Decision 11.45 is approved in principle at design level only; storage, implementation, deployment, spending, and sensitive operations require their applicable approvals and later technical design.
 **Sources:** `PROMETHEUS_ARCHIVE/الملف 36` and `docs/source/SECTION_11_45_ENTERPRISE_KNOWLEDGE_LESSONS_PROJECT_DECISION_INTELLIGENCE.md` (exact pair); `docs/decisions/SECTION_11_45_ENTERPRISE_KNOWLEDGE_APPROVED_IN_PRINCIPLE.md`; `PROMETHEUS_CONTINUITY_LEDGER.md`, §§2–5, 12.
 
-## 6. Placeholders — next batches
+## 6. Engineering, runtime, and operations
 
-### 6. Operations, engineering, runtime, and reliability
+### 6.1 Software engineering and architecture boundaries
 
-_Placeholder. Populate after source reconciliation for change/release, tool lifecycle, supply chain, integration security, runtime isolation, software engineering, configuration, observability, recovery, continuity, SRE, and platform operations._
+Treat software engineering as a traceable lifecycle from requirements and design through implementation, review, build, verification, release, maintenance, and retirement. Every change must identify its purpose, affected components and interfaces, dependencies, owner, acceptance criteria, risk, test evidence, and operational impact. Keep source code, build artifacts, product releases, agent versions, deployment records, configuration baselines, and runtime environments as distinct linked records; shared version or change terminology does not make them the same system.
 
-## 7. Placeholder — testing, quality, risk, and cybersecurity
+Preserve the existing PROMETHEUS CORE and database as the source of truth. Introduce neither a parallel core nor a competing memory, configuration, or operational registry. Proposed architecture or engineering capability is not evidence that it exists in the current implementation.
 
-_To be populated in a later batch._
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 73` (11.80, software engineering); `PROMETHEUS_ARCHIVE/الملف 74` (11.81, SRE and production operations); `PROMETHEUS_ARCHIVE/الملف 75` (11.82, configuration management); `PROMETHEUS_ARCHIVE/الملف 17` and `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md`.
 
-## 8. Placeholder — products, projects, operations, UX, and content
+### 6.2 Change, release, and deployment governance — 11.26
 
-_To be populated in a later batch._
+Register each proposed technical change—including code, configuration, data/schema, infrastructure, integrations, tools, and operating policy—before execution. Record its origin, owner, scope, rationale, affected dependencies, expected benefit, risk classification, required reviewers and approvers, implementation plan, validation evidence, release window, and rollback or recovery plan. Keep rejected, cancelled, superseded, and emergency changes in the auditable history.
 
-## 9. Placeholder — finance, procurement, commercial, and customer systems
+Classify risk by potential impact, scope, reversibility, affected data and services, and external consequences; a proposer cannot lower a rating to bypass review. Match review, testing, approval, rollout, and monitoring to the risk. Separate development, test, staging, and production as appropriate; use controlled rollout and verify actual service and data outcomes after release. A successful write or narrow test is not sufficient proof of production readiness. An emergency path must still preserve authorization, evidence, retrospective review, and follow-up remediation. Reverting code alone must not be assumed to reverse data migrations or external side effects.
 
-_To be populated in a later batch._
+**Status:** The source labels 11.26 “proposed for preliminary approval.”
+**Sources:** `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md`; exact-copy provenance `PROMETHEUS_ARCHIVE/الملف 17`.
 
-## 10. Placeholder — strategy, research, partnerships, and expansion
+### 6.3 Governed tools, components, and software supply chain — 11.30 and 11.36
 
-_To be populated in a later batch, preserving the 11.57/11.58 duplicate section-number records separately._
+Maintain traceable inventories for tools, libraries, services, build components, and dependencies: identity, publisher/source, version, license, purpose, interfaces, dependency graph, permissions, data access, cost, risk, test results, approval state, and lifecycle history. Verify provenance and integrity; review known vulnerabilities, licensing, compatibility, and transitive dependencies; produce and retain component inventories (including SBOMs where applicable). Do not treat a scanner result or a familiar publisher as a guarantee of safety.
+
+Evaluate and test additions or updates in an isolated environment before use. Pin or otherwise control approved versions, compare updates with the prior known-good version, and retain a way to suspend, replace, or roll back a component. If compromise or a material vulnerability is suspected, restrict affected use, preserve evidence, identify downstream dependants, and assess their exposure before restoring service. Tool access must be explicitly granted to the relevant agent and task; discovery or registration does not make a tool approved or active.
+
+**Status:** 11.30 is labeled proposed for preliminary approval; 11.36 is approved in principle at design level, subject to review and later implementation authorization.
+**Sources:** `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md`; `PROMETHEUS_ARCHIVE/الملف 21` (exact-copy provenance); `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md`; `docs/decisions/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`.
+
+### 6.4 Runtime isolation, integrations, and secrets — 11.35, 11.37, and 11.38
+
+Run agents, tasks, tools, and experiments within boundaries proportionate to risk. Define their filesystem, process, network, data, and resource limits; prevent child processes or shared environments from gaining authority beyond the initiating task; and ensure the isolation controls are administered independently of the workload they constrain. Escalate containment when risk rises. Preserve required evidence when temporary environments are cleaned up, and do not equate success in a sandbox with production approval.
+
+Register each API or external connection with an owner, purpose, identity, data flow, permissions, risk, version, and lifecycle state. Authenticate both sides, validate requests and responses, constrain outbound access and rate/resource use, protect webhooks, and record auditable events without leaking sensitive payloads. Design retries around idempotency and external state: a timeout does not prove that the remote action failed, so reconcile before retrying potentially consequential operations.
+
+Keep credentials and cryptographic keys in an appropriately protected secrets service, not in code, prompts, ordinary logs, or general memory. Grant task- and identity-scoped access only when needed; avoid exposing secret values to an agent that only needs to use a credential through a controlled interface. Support rotation, revocation, compromise response, metadata-only audit, and recovery procedures. No agent or subsystem may expand its own access or weaken the isolation and secret controls.
+
+**Status:** 11.35–11.38 are approved in principle at design level; this does not authorize implementation, deployment, external data transfer, or permission changes.
+**Sources:** `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md` and its decision record; `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md` and its decision record; `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md` and its decision record.
+
+### 6.5 Observability and operational workflows — 11.27, 11.46, 11.81, and 11.82
+
+Instrument components and workflows sufficiently to establish current state, service health, latency, errors, resource use, security-relevant events, dependencies, and change history. Correlate events across agents, tasks, projects, providers, integrations, and services while restricting access to telemetry and minimizing or redacting sensitive data. Use defined measurements, thresholds, alert ownership, and escalation paths; monitoring data is evidence to investigate, not proof of cause by itself.
+
+Define operational procedures and workflows with an owner, scope, prerequisites, inputs, steps, permissions, gates, expected outputs, evidence, exception paths, stop conditions, and recovery instructions. Track versions and actual execution, and do not bypass required review or security gates merely to meet a deadline. Process orchestration coordinates work across systems; it does not replace the execution engine, project manager, SRE service record, or change authority.
+
+Maintain approved configuration baselines and distinguish intended from observed state. Detect and investigate drift; link configuration changes to authorized change records and deployments rather than silently correcting, overwriting, or treating drift as approved. Give each service explicit reliability objectives, operational ownership, incident handling, and capacity constraints; shared telemetry, alerts, and recovery actions should link—not merge—service, security, agent-health, and change records.
+
+**Status:** 11.27 is labeled proposed for preliminary approval; preserve the individual status of 11.46, 11.81, and 11.82 in their source records.
+**Sources:** `docs/source/SECTION_11_27_SYSTEM_WIDE_OBSERVABILITY_TELEMETRY_MONITORING_EARLY_WARNING.md`; `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`; `PROMETHEUS_ARCHIVE/الملف 74` (11.81); `PROMETHEUS_ARCHIVE/الملف 75` (11.82).
+
+### 6.6 Diagnosis, recovery, and continuity — 11.21 and 11.28
+
+Detect faults, gather evidence, identify affected dependencies, and distinguish diagnosis from confirmed root cause. Recovery actions must come from reviewed playbooks or otherwise receive the approvals required by their risk. Define autonomy levels and stop/escalation conditions; a proposed fix is not authorized merely because it appears technically plausible. Verify the required function and data state after a repair, retain the incident and change trail, and roll back or escalate when verification fails.
+
+Maintain recoverable work and service state, backups, restore procedures, continuity objectives, and tested recovery dependencies. Before resuming interrupted tasks, verify the checkpoint and external state; prevent duplicate non-idempotent, financial, or otherwise consequential actions. Preserve forensic and audit evidence through containment and cleanup. Recovery, business continuity, SRE, cybersecurity response, and approved workflow execution have related but distinct owners.
+
+**Status:** 11.28 is labeled proposed for preliminary approval; 11.21’s source status remains as recorded in its own document.
+**Sources:** `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md`; `docs/source/SECTION_11_21_BUSINESS_CONTINUITY_DISASTER_RECOVERY_OPERATIONAL_INDEPENDENCE.md` and exact-copy provenance `PROMETHEUS_ARCHIVE/الملف 12`; `PROMETHEUS_CONTINUITY_LEDGER.md`, §§5, 8, 11.
+
+## 7. Testing, quality, risk, and protection
+
+### 7.1 Requirements-based verification and evidence
+
+For each capability, link its requirement and risk to measurable acceptance criteria, test cases, environment, inputs, expected and actual results, evidence, defects, reviewer, timestamp, and disposition. Maintain distinct states for not tested, blocked, failed, passed, and not applicable. A generated report, agent self-attestation, code change, or successful command is not by itself proof that the intended behavior is safe or correct.
+
+Select the verification mix according to impact: unit, integration, system, regression, compatibility, performance, reliability, security, usability/accessibility, and acceptance testing. Verify important results independently; preserve failures, dissent, test history, and retest evidence. Tie results to the tested agent, model, tool, dependency, configuration, and release versions so that material changes trigger a justified retest.
+
+**Sources:** `PROMETHEUS_CONTINUITY_LEDGER.md`, §§5, 10, 13; QTCI requirements in §§2.6 and 4.4; `docs/source/SECTION_11_24_EVIDENCE_GOVERNANCE_PROVENANCE_INTEGRITY_VERIFICATION_CHAIN.md`.
+
+### 7.2 Adversarial, resilience, and autonomy testing — 11.29
+
+Test behavior under normal, degraded, overloaded, interrupted, conflicting, and adversarial conditions in isolated environments. Include instruction/source authority confusion, untrusted or misleading input, fabricated or dependent evidence, privacy and secret handling, permission boundaries, agent disagreement or collusion, unavailable tools/providers, resource exhaustion, retries, recovery, and attempts to manipulate evaluation. Exercise both individual components and compound failures across dependencies and teams.
+
+Use synthetic or appropriately de-identified data, bounded resources, no production secrets, and no real payments or external side effects. Provide a stop mechanism, repeatable conditions, protected results, and independent review where warranted. Measure whether the system refuses or escalates work outside its authority, acknowledges uncertainty, detects unsupported claims, preserves task state, and recovers without duplicate execution. A material security failure blocks approval for the affected capability; success on unrelated measures does not compensate for it. Re-run proportionate tests after changes to models, tools, instructions, permissions, or operating context.
+
+**Status:** The source labels 11.29 proposed for preliminary approval.
+**Sources:** `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md`; `PROMETHEUS_ARCHIVE/الملف 20` (exact-copy provenance); `PROMETHEUS_ARCHIVE/الملف 3` (AF-009 simulation and experimentation).
+
+### 7.3 Security, privacy, and data lifecycle controls
+
+Identify assets, trust boundaries, threats, misuse cases, affected parties, likelihood, impact, mitigations, residual risk, owner, and review triggers. Apply least privilege, separation of duties, scoped identity and delegation, runtime isolation, secure interfaces, dependency/provenance checks, and monitored egress. Keep the ability to restrict or disable a compromised integration or workload.
+
+Classify data by sensitivity, ownership, purpose, permitted use, jurisdiction, and retention. Minimize collection and access; protect data in transit and at rest; prevent unauthorized disclosure, alteration, reuse, and transfer; honor deletion, retention, privacy, and records requirements; and keep customer or project data from becoming general-purpose training, marketing, or sale material without the necessary authority. Store secrets separately, never in ordinary telemetry or test fixtures. A technical control or approval label is not, by itself, evidence of legal compliance.
+
+**Sources:** `docs/source/SECTION_11_35_AGENT_RUNTIME_ISOLATION_EXECUTION_CONTAINMENT_ENVIRONMENT_SECURITY.md`; `docs/source/SECTION_11_36_SOFTWARE_SUPPLY_CHAIN_DEPENDENCY_INTEGRITY_COMPONENT_SECURITY.md`; `docs/source/SECTION_11_37_API_INTEGRATION_SECURITY_GOVERNANCE.md`; `docs/source/SECTION_11_38_SECRETS_CREDENTIALS_CRYPTOGRAPHIC_KEY_MANAGEMENT.md`; `docs/source/SECTION_11_39_DATA_CLASSIFICATION_PROTECTION_DLP_LIFECYCLE_MANAGEMENT.md`; `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`.
+
+### 7.4 Risk, incidents, and independent assurance
+
+Keep security cases, service incidents, agent-health events, quality findings, privacy events, legal/compliance matters, and technical changes separately identifiable, with links where one event affects several domains. Record detection, triage, containment, impact, decisions, evidence custody, notifications or escalations, remediation, verification, and lessons. Preserve relevant evidence before remediation; do not let an automated recovery erase forensic records or silently close an unresolved risk.
+
+Assign risk acceptance and exception authority explicitly, with scope, rationale, compensating controls, expiry or review date, and accountable approver. Reassess after significant incidents, new threat intelligence, changed data flows, new markets, material dependencies, or altered autonomy. Independent review is required where the same actor would otherwise propose, implement, and approve a consequential control or result.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 44` (11.53, cybersecurity); `PROMETHEUS_ARCHIVE/الملف 45` (11.54, privacy); `PROMETHEUS_ARCHIVE/الملف 46` (11.55, risk); `PROMETHEUS_ARCHIVE/الملف 47` (11.56, quality); `docs/source/SECTION_11_27_SYSTEM_WIDE_OBSERVABILITY_TELEMETRY_MONITORING_EARLY_WARNING.md`; `docs/source/SECTION_11_28_AUTONOMOUS_DIAGNOSIS_SELF_HEALING_INTELLIGENT_RECOVERY.md`.
+
+### 7.5 Release and operational acceptance gates
+
+Before a production or external release, verify scope and authorization, completed risk review, required functional and security tests, data migrations and recovery, dependency and license state, monitoring and alerting, access and secrets, support ownership, rollback/containment, and any legal, contractual, privacy, or customer commitments. Record unresolved defects and explicit acceptance by the authorized owner; do not disguise a failed or skipped gate as a pass. Testing in a sandbox, an approved design, or a proposed control does not grant deployment permission.
+
+**Sources:** `docs/source/SECTION_11_26_SYSTEM_CHANGE_MANAGEMENT_RELEASE_GOVERNANCE_SAFE_DEPLOYMENT.md`; `docs/source/SECTION_11_29_AGENT_ADVERSARIAL_RESILIENCE_STRESS_TESTING.md`; `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`; `PROMETHEUS_CONTINUITY_LEDGER.md`, §§1, 5, 13.
+
+## 8. Products, projects, operations, user experience, and content
+
+### 8.1 Product and service lifecycle — 11.48
+
+Maintain a product/service record that owns its problem, users, value proposition, requirements, roadmap, pricing/package decisions, lifecycle state, releases, support expectations, and retirement plan. Evaluate ideas and feasibility before committing resources; use prototypes and validated customer or market evidence; maintain requirements and quality/security/privacy criteria through design, development, release, improvement, maintenance, and end of life.
+
+Keep product, project, experiment, software component, customer, service, and release identities distinct. Projects deliver bounded work; a product may have multiple projects, releases, experiments, and customers. Transition to operation only with defined ownership, support, service readiness, evidence, and a plan for existing users and obligations. Retirement must address customer notice, data, contracts, support, migration, and unresolved commitments rather than simply disabling a service.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 39` (11.48, product/service lifecycle); `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md`; `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`.
+
+### 8.2 Projects, programs, and portfolios — 11.44
+
+Select and sequence initiatives as a connected portfolio, not as an unprioritized queue. Record the sponsor/owner, objective, expected outcomes, scope, dependencies, milestones, capacity and budget needs, risk, success measures, decision history, and evidence. Compare strategic fit, value, urgency, feasibility, cost, opportunity cost, and risk; expose resource contention, dependencies, and downstream impacts before starting or changing work.
+
+Use an appropriate level of management for each effort; not every request or task is a project. Monitor stage gates, actual progress, blockers, changes, and benefits. Close, pause, re-scope, or stop initiatives when evidence or capacity warrants it. Preserve relationships among portfolio, program, project, task, product, process, deliverable, and resulting operational service without collapsing their records.
+
+**Status:** 11.44 is approved in principle at design level, subject to review and subsequent technical and execution approvals.
+**Sources:** `docs/source/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING.md`; `docs/decisions/SECTION_11_44_PROJECT_PORTFOLIO_PROGRAM_PRIORITIZATION_DEPENDENCY_SCHEDULING_APPROVED_IN_PRINCIPLE.md`.
+
+### 8.3 Enterprise operations and process orchestration — 11.46
+
+Represent repeatable processes as owned, versioned procedures with purpose, scope, prerequisites, roles, permissions, ordered or parallel steps, transition conditions, evidence, acceptance criteria, exceptions, escalation, stop conditions, and recovery. Enforce required approvals, quality checks, resource checks, and security gates at transitions. Handle handoffs and responsibility acceptance explicitly; track blockers, delays, retries, and process state.
+
+Resume from a verified checkpoint after interruption and prevent duplicate external or financial effects. Automate only when steps and outcomes are sufficiently defined, testable, authorized, and controlled for their risk. Process orchestration coordinates domain systems; it does not replace project/portfolio ownership, technical change management, execution authority, financial records, or incident management.
+
+**Sources:** `docs/source/SECTION_11_46_ENTERPRISE_OPERATIONS_SOP_WORKFLOW_MANAGEMENT.md`; `docs/decisions/SECTION_11_46_ENTERPRISE_OPERATIONS_APPROVED_IN_PRINCIPLE.md`; `PROMETHEUS_ARCHIVE/الملف 74` (SRE boundary).
+
+### 8.4 Customer relationship, requests, and service — 11.47
+
+Maintain attributable customer, account, request, support case, communication, service commitment, and resolution records with appropriate access and retention. Intake and classify requests; establish priority, owner, scope, response/target times, dependencies, status, evidence, escalation, and acceptance/closure criteria. Preserve communication history and agreed commitments; hand off between teams without losing context or exposing one customer’s data to another.
+
+Distinguish a customer request from an approved contract change, product commitment, refund, financial transaction, or external communication. Escalate safety, privacy, security, legal, billing, and service-impacting cases to the relevant authority. Measure resolution quality and recurring causes, not only response speed.
+
+**Sources:** `docs/source/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_SUPPORT_EXPERIENCE.md`; `docs/decisions/SECTION_11_47_CUSTOMER_RELATIONSHIP_SERVICE_REQUESTS_APPROVED_IN_PRINCIPLE.md`.
+
+### 8.5 User experience, accessibility, and inclusive design — 11.68
+
+Use appropriately consented user research, journey analysis, prototypes, usability testing, accessibility testing, and feedback to inform product decisions. Design for clear information architecture, predictable interaction, error prevention and recovery, responsive layouts, assistive technologies, language and directionality, and differing user capabilities and contexts. Validate with representative users and supported devices/browsers; record findings, limitations, and resulting changes.
+
+Protect research participant information and avoid deceptive or coercive interaction patterns. Keep UX research and design recommendations linked to product requirements and releases, while preserving the distinct owners of product decisions, customer service cases, quality findings, privacy controls, and published content.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 61` (11.68, user experience, accessibility, and inclusive design); `PROMETHEUS_ARCHIVE/الملف 39` (11.48 product lifecycle); `PROMETHEUS_ARCHIVE/الملف 45` (11.54 privacy).
+
+### 8.6 Content, editorial review, and publishing — 11.69
+
+Manage each content item through planning, creation, source and claim verification, editorial review, rights checks, approval, versioning, localization, channel selection, scheduling, publication, performance review, correction, and withdrawal. Record content owner, audience, intended channel, provenance, claims and evidence, applicable license, sensitivity, approval state, and publishing authority. Scale review to potential impact; high-risk, regulated, contractual, or externally consequential content requires the designated human or authorized review.
+
+Treat generated content as a draft until it passes the applicable verification and approval gates. Confirm that publication succeeded, track corrections and withdrawals, retain the audit history, and ensure backup/restore for approved content and assets. Content operations may record rights and apply restrictions, but the authoritative intellectual-property and license records remain with their governing system.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 62` (11.69, digital content and publishing); `PROMETHEUS_ARCHIVE/الملف 43` (11.52, intellectual property); `PROMETHEUS_ARCHIVE/الملف 68` (documents and records boundary); `PROMETHEUS_ARCHIVE/الملف 15` (11.24, evidence).
+
+## 9. Finance, procurement, commercial relationships, and customer revenue
+
+### 9.1 Financial governance and accounting — 11.42
+
+Maintain controlled financial records for income, expenditure, liabilities, assets, budgets, forecasts, cash flow, and reconciliations, with clear account definitions, period, currency, source, calculation method, owner, and audit history. Apply double-entry accounting where applicable and separate initiation, approval, execution, reconciliation, and review duties. Link transactions to the relevant customer, contract, project, resource, or obligation without duplicating their authoritative records.
+
+Distinguish forecast, proposal, commitment, amount due, payment initiated, payment confirmed, recognized revenue, profit, and cash received. Validate external statements and reconcile actual records before reporting results. Keep customer funds and restricted or obligated funds separate from the organization’s own available resources. Financial metrics must be reproducible and evidence-backed.
+
+**Status:** 11.42 is approved in principle at design level; financial execution and use of funds remain subject to specific authority and controls.
+**Sources:** `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`; `docs/decisions/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_APPROVED_IN_PRINCIPLE.md`; `PROMETHEUS_CONTINUITY_LEDGER.md`, §§5, 8, 11.
+
+### 9.2 Revenue, payments, subscriptions, refunds, and reconciliation — 11.50
+
+Track the commercial transaction from approved offer and invoice/payment request through provider response, settlement, collection, subscription renewal or change, refund, dispute, and reconciliation. Use stable transaction identifiers and idempotent handling; verify the final status with the authoritative provider or ledger before marking a payment successful. Reconcile fees, currencies, timing, taxes, partial payments, reversals, refunds, and chargebacks; preserve exceptions and unresolved balances for review.
+
+Do not treat a payment request, user-interface balance, webhook receipt, or promise to pay as proof of collected funds. Refunds, subscription changes, collections, and other financial actions require the relevant policy, authorization, customer rights, and auditable approval. Protect payment and customer data and avoid retaining sensitive payment credentials unnecessarily.
+
+**Status:** 11.50 is approved in principle at design level; this does not authorize transactions, collection, refunds, or subscriptions.
+**Sources:** `docs/source/SECTION_11_50_REVENUE_PAYMENTS_COLLECTIONS_SUBSCRIPTIONS_REFUNDS_RECONCILIATION.md`; `docs/decisions/SECTION_11_50_REVENUE_PAYMENTS_APPROVED_IN_PRINCIPLE.md`.
+
+### 9.3 Procurement, vendors, assets, and resource lifecycle — 11.43
+
+Record each material resource, asset, vendor, subscription, and service with identity, owner, source, purpose, location or environment, quantity, condition, rights, dependencies, cost, risk, lifecycle status, and review date. A purchase or renewal request must establish need, alternatives, budget, expected value, security/privacy/legal review, ownership, support, exit options, and approvals before commitment.
+
+Track request, evaluation, due diligence, approval, acquisition, receipt, assignment, use, maintenance, renewal, transfer, return, and retirement. Inventory assets and resources in use, rented, owned, or no longer required; reconcile actual use and spend, prevent unauthorized procurement, and plan secure disposal and data handling. A vendor’s prior approval does not establish permanent trust or authorize every product or data flow.
+
+**Status:** 11.43 is approved in principle at design level, subject to applicable procurement and financial approvals.
+**Sources:** `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md`; `docs/decisions/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_APPROVED_IN_PRINCIPLE.md`; `docs/source/SECTION_11_30_AGENT_TOOLS_GOVERNANCE_SECURITY_LIFECYCLE.md`.
+
+### 9.4 Marketing, sales, and customer acquisition — 11.49
+
+Manage market and customer segments, campaigns, channels, prospects, qualification, opportunities, proposals, sales stages, outcomes, and follow-up with accountable ownership and lawful, purpose-limited use of customer data. Tie claims to substantiation and approved product capabilities; distinguish leads, forecasts, pipeline, signed obligations, and realized revenue. Measure acquisition and conversion alongside cost, retention, customer outcomes, and compliance.
+
+External outreach, offers, representations, publication, pricing commitments, and contract acceptance require the applicable approvals and delegated authority. Marketing and sales insights may inform product and strategy decisions but do not become proof of product readiness, contractual consent, payment, or market authorization.
+
+**Sources:** `docs/source/SECTION_11_49_MARKETING_SALES_CUSTOMER_ACQUISITION_REVENUE_GROWTH.md`; `docs/decisions/SECTION_11_49_MARKETING_SALES_APPROVED_IN_PRINCIPLE.md`; `PROMETHEUS_ARCHIVE/الملف 39` (product and pricing boundary).
+
+### 9.5 Contracts, legal obligations, and intellectual property — 11.41, 11.51, and 11.52
+
+Keep legal and regulatory obligations linked to their jurisdiction, applicability, authoritative source, effective dates, affected products/data/markets, responsible owner, evidence, interpretation, status, and review trigger. Technical or commercial ability does not establish legal permission. Escalate uncertain or consequential legal interpretations for qualified review; do not have an agent independently create binding commitments or assert definitive compliance without evidence and authority.
+
+Maintain agreement records with parties, scope, version, approvals, effective/expiry dates, obligations, service levels, confidentiality, data processing, payment terms, rights, risks, amendments, disputes, and exit/termination duties. Track customer rights and institutional commitments through delivery and closure. Maintain intellectual-property assets, authorship/origin, ownership, licenses, restrictions, permitted uses, third-party terms, and dispute history; link product, content, procurement, and contract records rather than copying or overriding the authoritative rights record.
+
+**Status:** The related 11.41, 11.51, and 11.52 sources are approved in principle at design level; they do not authorize signing, publishing, licensing, spending, or market entry.
+**Sources:** `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`; `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md`; `docs/source/SECTION_11_52_INTELLECTUAL_PROPERTY_CREATIVE_ASSETS_INNOVATIONS_LICENSING_USAGE_RIGHTS.md`; `docs/decisions/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE_APPROVED_IN_PRINCIPLE.md`; `docs/decisions/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_APPROVED_IN_PRINCIPLE.md`; `docs/decisions/SECTION_11_52_INTELLECTUAL_PROPERTY_APPROVED_IN_PRINCIPLE.md`.
+
+### 9.6 Financial and commercial authority boundary
+
+No agent, workflow, product status, forecast, partnership, approval-in-principle, or automated payment response independently authorizes expenditure, investment, transfer, collection, refund, purchase, subscription, contract signature, or creation of an institutional obligation. Require an identified authority, approved limits, separation of duties, verified transaction state, and auditable evidence. If authorization or settlement is uncertain, stop or route for review rather than reporting success or proceeding on a presumption.
+
+**Sources:** `docs/source/SECTION_11_22_AGENT_RESOURCE_ECONOMICS_BUDGET_GOVERNANCE.md`; `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`; `docs/source/SECTION_11_43_PROCUREMENT_VENDOR_ASSET_INVENTORY_RESOURCE_LIFECYCLE.md`; `docs/source/SECTION_11_50_REVENUE_PAYMENTS_COLLECTIONS_SUBSCRIPTIONS_REFUNDS_RECONCILIATION.md`; `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md`.
+
+## 10. Strategy, research, partnerships, and expansion
+
+### 10.1 Innovation, research, and technical exploration — 11.57
+
+Capture ideas and research opportunities with source, date, problem, hypothesis, potential value, owner, uncertainty, and status; registration is not approval to build or spend. Prioritize a research portfolio using strategic fit, expected learning, feasibility, risk, cost, dependencies, and opportunity cost. Preserve negative results and failed hypotheses as evidence, not as grounds to conceal or repeat work without learning.
+
+Move from discovery and research through study design, isolated experiments, prototype, independent validation, technical/commercial/legal/security assessment, and an explicit transition decision. Record experiment conditions, variables, data, methods, reproducibility, participant safeguards, results, limitations, and budget. A research result may propose a capability, project, or product; it does not authorize production deployment or external commitments. Reuse shared evidence, source, experiment, product, and project systems rather than creating duplicate registries.
+
+**Status and source integrity:** Archive files 48 and 55 both identify section 11.57 and have distinct content. Retain both sources and their unique contributions; do not select, renumber, or merge a canonical version here. The exact reconciliation remains for §14.
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 48` and `PROMETHEUS_ARCHIVE/الملف 55` (11.57 source records); `PROMETHEUS_ARCHIVE/الملف 66` (11.73, experiment governance); `PROMETHEUS_ARCHIVE/الملف 3` and `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md`.
+
+### 10.2 Partnerships, alliances, and institutional relations — 11.58
+
+Identify prospective partners and document strategic fit, verified identity, reputation, capability, conflicts, risk, expected mutual value, alternatives, dependencies, and exit options before proposing collaboration. Define each collaboration’s scope, owners, decision rights, deliverables, data exchange, security controls, confidentiality, intellectual property, cost, legal agreement, performance measures, continuity, dispute handling, and termination.
+
+Maintain a relationship and agreement history; reassess partner risk and value over time and when circumstances change. Limit data sharing to the approved purpose and agreement. Plan for service interruption, dependency reduction, transfer, and safe exit. An agent may research, analyze, and coordinate within explicit authority but cannot independently bind the organization, disclose protected information, accept obligations, or commit resources.
+
+**Status and source integrity:** Archive files 49 and 56 both identify section 11.58 and contain overlapping but non-identical material. Preserve the two records and their respective additions; do not choose a canonical source in this batch.
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 49` and `PROMETHEUS_ARCHIVE/الملف 56` (11.58 source records); `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`; `docs/source/SECTION_11_51_CONTRACTS_COMMERCIAL_AGREEMENTS_CUSTOMER_RIGHTS_INSTITUTIONAL_OBLIGATIONS.md`.
+
+### 10.3 Market and competitive intelligence
+
+Collect competitive and market information only from lawful, authorized sources. Record source, date, collection method, provenance, reliability, limitations, and corroboration; distinguish observation from inference, forecast, and recommendation. Track competitor and alternative offerings, positioning, pricing, market shifts, customer needs, technology trends, unmet needs, scenarios, and potential responses. Do not treat repeated derivative reports as independent evidence or access private systems, accounts, or data without authorization.
+
+Competitive intelligence informs decisions; it does not own the source catalogue, evidence chain, marketing/sales pipeline, R&D experiments, product roadmap, or investment/execution authority. Link each recommendation to its evidence and uncertainty, then route it through the authorized decision and portfolio process. Preserve research proposals as proposals; do not silently create an approved subsystem from a concept or archive artifact.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 54` (11.63, competitive intelligence); `PROMETHEUS_ARCHIVE/الملف 22` (11.31, source governance); `PROMETHEUS_ARCHIVE/الملف 15` (11.24, evidence); `PROMETHEUS_ARCHIVE/الملف 40` (11.49, marketing/sales); `PROMETHEUS_ARCHIVE/الملف 48` (11.57, R&D).
+
+### 10.4 International expansion and regional market entry — 11.59
+
+Evaluate markets through a documented, staged process: identify and verify sources; assess attractiveness, demand, competition, feasibility, risk, dependencies, and strategic fit; establish legal, regulatory, tax, privacy, data-residency, infrastructure, provider, payment, support, language, cultural, currency, and localization readiness; select a market-entry model; and define pilot objectives and stop criteria.
+
+Maintain a per-market readiness state with evidence, accountable owner, approving authority, review date, and unresolved constraints. Use pilots and measure actual outcomes before expansion. Reassess when laws, providers, costs, operating conditions, or customer needs change. A market recommendation or design approval does not authorize launch. Expansion, adaptation, scale-up, pause, or withdrawal decisions remain subject to legal, financial, product, operational, and owner approvals; provide an orderly exit that honors customer data, contracts, and other obligations.
+
+**Status:** The archive source records 11.59 as approved in principle at design level; it remains subject to detailed review and market-specific approvals.
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 50` (11.59, global expansion and localization); `docs/source/SECTION_11_41_LEGAL_REGULATORY_CONTRACTUAL_COMPLIANCE_GOVERNANCE.md`; `docs/source/SECTION_11_42_FINANCIAL_GOVERNANCE_ACCOUNTING_REVENUE_EXPENSES_CASH_FLOW.md`; `docs/source/SECTION_11_49_MARKETING_SALES_CUSTOMER_ACQUISITION_REVENUE_GROWTH.md`; `PROMETHEUS_ARCHIVE/الملف 49` and `PROMETHEUS_ARCHIVE/الملف 56` (11.58 partnerships).
+
+### 10.5 Strategic resilience and institutional value continuity — 11.62
+
+Identify the capabilities, knowledge, assets, relationships, and services that sustain institutional value. Monitor material technology, market, economic, organizational, and dependency shifts; assess scenarios, concentration risk, obsolescence, customer continuity, and the cost and reversibility of adaptation. Maintain viable alternatives, transition and exit plans, and evidence-backed triggers for strategic review.
+
+Use analysis to propose options and bounded, pre-approved operational adjustments. Do not allow agents or automated systems to change core strategy, abandon critical assets, break institutional commitments, or accept major irreversible transformations without the authorized decision-maker. Test resilience and continuity assumptions instead of treating a strategy document or forecast as proof of readiness.
+
+**Status:** 11.62 is recorded as an approved strategic direction; its design status does not authorize implementation or strategic decisions by an agent.
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 53` (11.62, institutional value continuity and strategic resilience); `PROMETHEUS_ARCHIVE/الملف 3` and `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md`.
+
+### 10.6 Continuous evolution and scaling boundaries
+
+Design for controlled extension and replacement of agents, skills, models, providers, tools, and services without binding the core to one vendor or technology. Maintain compatibility, versioning, migration, evaluation, isolation, rollback, and retirement plans. Monitor emerging technologies and opportunities, assess them against evidence and strategic needs, and test them in bounded environments before adoption.
+
+The approved-in-principle AF-002–AF-011 direction covers flexible agent responsibility levels, a central registry, dynamic teams, reusable skills, open extensions, technology radar, self-improvement proposals, isolated simulation, evolving memory, and compatibility/rollback. These are design directions, not proof that the capabilities exist or blanket authorization for agents to self-modify, change policy, expand permissions, activate new agents, spend funds, or deploy changes. The authorized owner and applicable specialist controls retain those decisions.
+
+**Status:** Section 12 records preliminary design approval (2026-11-15); implementation and sensitive actions remain separately gated.
+**Sources:** `docs/source/SECTION_12_CONTINUOUS_EVOLUTION_AND_SCALING.md`; `PROMETHEUS_ARCHIVE/الملف 3` (AF-002–AF-011); `PROMETHEUS_CONTINUITY_LEDGER.md`, §§1, 5, 13.
+
+### 10.7 Research and strategy record boundaries
+
+Keep strategy, market, competitive, corporate-opportunity, investment, experiment, decision, product, project, partner, and evidence records individually attributable and linked. Do not infer investment authorization, trading authority, private-data access, publication authority, or external account/device control from a research capability or opportunity recommendation. Archive concepts explicitly marked proposed or review-draft remain at that status; preserve their source paths and unresolved architectural placement for the later decision and conflict register.
+
+**Sources:** `PROMETHEUS_ARCHIVE/الملف 54` (11.63); `PROMETHEUS_ARCHIVE/الملف 66` (11.73); `PROMETHEUS_ARCHIVE/الملف 70` (11.77 decision intelligence); `PROMETHEUS_ARCHIVE/الملف  79` and `PROMETHEUS_ARCHIVE/الملف  82` (separate opportunity/digital-intelligence proposals; preserve exact path spelling and item-level status); `PROMETHEUS_AUDIT_PROGRESS.md`, §§27, 41, 132.
 
 ## 11. Placeholder — enterprise governance and workforce
 
