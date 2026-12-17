@@ -4525,3 +4525,91 @@ Do not repeat prior pairwise investigations; reuse the following recorded findin
 - The corpus-wide cross-batch exact-paragraph index for all 82 archive files against one another and the full semantic map across all audit topics remain OPEN as stated in section 74.7. The per-file 40-source/19-decision sweeps are complete for all 82 targets, but that does not mean the complete 82×82 archive pairwise matrix or the global semantic crosswalk has been completed.
 - No archive, source, decision, continuity or code file was modified. Only this owner-authorized progress register was extended.
 - All 82 archive targets have now received their individual corpus sweep or a verified reuse of an already completed sweep. Audit remains IN PROGRESS; next phase is the cross-batch global exact-paragraph index and full semantic/ownership crosswalk, followed by final archive review and owner approval. Do not begin code changes or create `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` before those steps and explicit owner approval.
+
+
+## 133. Unified programming requirements draft — first batch (2026-12-17)
+
+### 133.1 Authorization and branch boundary
+- The owner approved a 14-section structure and authorized a review-draft branch/PR, with no modification or deletion of original files on `main`.
+- Created branch `audit/unified-programming-draft` from `main` at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`.
+- Added `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` as a review draft. Sections 1–5 are populated; sections 6–14 remain explicitly marked as placeholders.
+- Updated only this progress register and the new draft on the feature branch. No archive, source, decision, ledger, or other original file was changed.
+
+### 133.2 First-batch scope and provenance
+- The draft records the 142-file `main` corpus boundary and pins citations to the base commit.
+- It includes the full list of 32 exact archive/source full-document pairs found under whitespace normalization. The content is represented once in the synthesis while both original paths are retained for provenance.
+- Populated sections cover purpose/provenance; the foundational architecture and UIE, MAOS, PUMS, PSES, QTCI; governance and authority boundaries; agents/teams and sections 11.13–11.23; and data/evidence/context/knowledge, including sections 11.24, 11.31, 11.32, 11.45 and the 11.79 boundary.
+- Each subsection cites source paths. Exact-copy status and item-level approval status are stated where verified; proposals, historical material, and design approvals are not represented as implementation authorization.
+
+### 133.3 Caveats and exact stop point
+- The global semantic/ownership crosswalk remains open as stated in section 132.5. This first batch is a traceable synthesis, not a claim that every unique semantic requirement or contradiction across all 142 files has been resolved.
+- The ledger’s “archive under review/not finally approved” and pre-implementation gate remain recorded alongside the progress register’s corpus approval rule; these statuses are not silently conflated.
+- The next work item is to populate placeholder section 6 (operations, engineering, runtime, and reliability) from its underlying archive/source/decision records, preserving unique additions and all status distinctions; then continue sections 7–14 in sequence. Do not revise `main` source material. Any merge or implementation requires the applicable separate owner approval.
+- Validation completed: the duplicate-pair mapping was verified against repository contents after whitespace normalization; all cited paths exist; all 14 numbered sections are present; sections 6–14 are placeholders; `git diff --check` passes; and a basic credential-pattern scan found no matches. No dedicated secret-scanning or coordinated validation tool was available in this session.
+- Opened pull request #1 from `audit/unified-programming-draft` to `main`: https://github.com/mohammadassia993-jpg/PROMETHEUS_core_private/pull/1. It is for review only and has not been merged. Repository CI/review remains pending.
+- Exact stop point: first-batch content is committed and pushed; next populate section 6 from the operations, engineering, runtime, and reliability source set. Keep `main` originals untouched and continue to disclose that the global semantic crosswalk remains open.
+
+
+## 134. Unified programming requirements draft — second batch (2026-12-17)
+
+### 134.1 Branch and scope
+- Continued the existing review draft on `audit/unified-programming-draft` for open PR #1 to `main`; the PR is open and is not marked as a GitHub draft.
+- Updated only `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md` and this progress register on the review branch. `main` remains the unchanged base at `aa656feec6e0df8d52f35b19c64b6e7f2cd9d8b6`; no source, archive, decision, continuity-ledger, or implementation file was modified.
+- This entry supersedes the forward-looking stop point in §133.3: sections 6–10 are now populated; sections 11–14 remain placeholders for later batches.
+
+### 134.2 Completed synthesis
+- Populated §6 with source-linked requirements for software engineering boundaries, change/release governance, tool and supply-chain lifecycle, runtime isolation, integrations and secrets, observability and operational workflows, and diagnosis/recovery/continuity.
+- Populated §7 with requirements-based verification and evidence, isolated adversarial/resilience testing, security and privacy controls, risk and incident records, and release/operational acceptance gates.
+- Populated §8 with product/service lifecycle, portfolio and project management, operational workflow/SOP boundaries, customer service, UX/accessibility, and content/publishing lifecycle.
+- Populated §9 with financial/accounting controls, revenue and payment reconciliation, procurement and asset lifecycle, marketing/sales, legal obligations, contracts, intellectual property, and explicit financial-authority boundaries.
+- Populated §10 with innovation/R&D, partnerships, competitive intelligence, regional expansion, strategic resilience, continuous evolution/scaling, and research/strategy record boundaries.
+- Citations were drawn from the existing `docs/source/`, `docs/decisions/`, `PROMETHEUS_ARCHIVE/`, and continuity/progress records. Requirements are synthesized without treating a proposed or design-approved capability as implemented or as authorization for spending, external action, publication, market entry, or deployment.
+
+### 134.3 Preserved statuses and open work
+- The source status of each system remains controlling: for example, 11.26–11.30 retain their source proposal labels where stated; 11.35–11.39 and the cited 11.41–11.52 design records retain their approval-in-principle boundaries. These labels do not imply implementation evidence or operational authority.
+- Preserved both archive records for 11.57 (files 48 and 55) and both records for 11.58 (files 49 and 56). Neither pair was renumbered, merged, or declared canonical; reconciliation remains for §14. Preserved item-level statuses and exact double-space paths for archive files 79–82.
+- The cross-corpus semantic/ownership crosswalk and final archive review remain open under §132.5. This batch does not complete the audit or populate the remaining decision/conflict registers.
+
+### 134.4 Exact checkpoint and next action
+- Current draft state: sections 1–10 populated; sections 11–14 remain explicit placeholders.
+- Exact stop point: begin the next batch at section 11 (enterprise governance and workforce). Continue on `audit/unified-programming-draft`; keep `main` unchanged and retain the unresolved global semantic crosswalk and source-status caveats.
+- Validation: `git diff --check` passes; all 245 cited repository path references resolve; a structural check confirms sections 1–10 are populated and 11–14 remain placeholders; a diff scan found no matches for common credential patterns. The remote `main` tip still matches the recorded base SHA. Dedicated secret-scanning and coordinated validation tools were unavailable.
+- No merge or implementation authorization is implied. PR #1 remains open for review.
+
+
+## 135. Unified programming requirements draft — final content batch (2026-12-17)
+
+### 135.1 Completed sections and appendices
+- Populated sections 11–14 in `PROMETHEUS_APPROVED_PROGRAMMING_FILES.md`; sections 1–14 are now populated for owner review. The draft header now states that the corpus-wide semantic crosswalk and final owner review remain open.
+- Section 11 records the non-identical 11.57 records (archive files 48/55), the non-identical 11.58 records (files 49/56), the different approval status of file 56, and separate ownership boundaries for privacy governance 11.40 and privacy operations 11.54.
+- Section 12 classifies file 3 and files 76–82 using their recorded statuses; file 80 is explicitly historical, and files 79, 81 and 82 retain their unapproved/proposal/draft states.
+- Section 13 indexes all 19 decision files: AF-001 plus 18 section decisions. It preserves design-only approval boundaries and does not infer decision coverage for 11.40, 11.54, or the duplicate 11.57/11.58 archive records.
+- Section 14.1 contains the 32 exact archive/source pairs, moved from §1.3 to avoid duplicate pair tables. Section 14.2 indexes the 50 archive documents not in those exact pairs; §14.3 indexes the eight unpaired `docs/source/` records and refers to §13 for the decision records.
+
+### 135.2 Validation and source integrity
+- Structural validation confirms 14 numbered sections, 32 exact-copy pairs, 50 unique archive entries, eight unpaired source entries, and 19 decision records.
+- All 32 archive/source pairs were re-compared after whitespace normalization; all cited archive, source, and decision paths resolve.
+- `git diff --check` passes. No original archive/source/decision/continuity file was edited, and no canonical selection, renumbering, deletion, or implementation authorization was made.
+- The broad cross-corpus semantic/ownership crosswalk remains open as recorded in §132.5; completing draft sections 1–14 does not mark the overall audit complete.
+
+### 135.3 Exact checkpoint and next action
+- Draft sections 1–14 are populated on `audit/unified-programming-draft`; the PR remains open and unmerged for owner review and approval.
+- The next step is owner review of this synthesis and its preserved source statuses/conflicts. Do not merge to `main` or begin implementation without the applicable explicit approval.
+
+
+## 136. جرد الكود الحالي وحالة التنفيذ البرمجي
+
+### 136.1 Scope and method
+- Independently inventoried tracked paths at all six remote branch tips and searched the blobs reachable through branch history. The six branch-tip trees contain 755 tracked path entries in total; 600 unique historical blobs were inspected.
+- Branch-tip file counts: `main` 147; `audit/unified-programming-draft` 148; `audit/architecture-review-2026-11-25` 103; `document/verbatim-collection-2026-11-22` 103; `recovery/archive-import-2026-11-22` 103; `recovery/restore-original-78-files` 151.
+- At the inspected tips, all tracked files are Markdown or extensionless archive documents. No executable-bit files, recognized application-source extensions, or binary blobs were found. This is a repository-state inventory, not a claim about untracked files or external/local deployments.
+
+### 136.2 Historical code artifact found
+- Git history contains one code-bearing file: `2. github/workflows/full_audit_scan.yml`, added in commit `a35452c` and deleted in commit `aa656fe` (the recorded `main` base). It is absent from every current branch-tip tree.
+- That 99-line workflow-shaped YAML file embeds Python which enumerates the archive/source/decision corpus, hashes files, gathers duplicate-line examples, writes `AUDIT_SUMMARY_FOR_AI.md`, then stages, commits and pushes that report. It is an audit utility, not a PROMETHEUS application or chat implementation. Its path is nested under `2. github/`, not the repository-root `.github/workflows/` directory, and it is not present as an active workflow at current branch tips.
+- The history scan found no committed standalone chat/web application source or code files. Code-structure searches in reachable text blobs found the embedded audit script; the remaining code-like hit was prose in a recovery note, not executable source.
+
+### 136.3 Chat-interface claim and implementation status
+- `PROMETHEUS_ARCHIVE/الملف  80` is a dated progress snapshot (2026-12-09) that says the chat was working and describes server, chat, memory and agent-coordination state, while also listing unresolved implementation questions. Those statements are historical claims, not source code, a current runtime check, or evidence that a chat application exists in the repository now.
+- Repository conclusion: no ready-to-run PROMETHEUS application or primitive chat app is tracked on the current branches; one historical audit-scanning script existed and was removed before the current base. Current implementation state is therefore **not verifiable from committed application code in this repository**. No feature or runtime capability is marked implemented on the basis of archived claims.
+- This inventory changed no source or historical file. `main` remains unchanged; the draft and inventory are for owner review only. The broader architecture/corpus audit remains IN PROGRESS.
