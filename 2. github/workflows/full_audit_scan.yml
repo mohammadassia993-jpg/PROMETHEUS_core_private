@@ -1,0 +1,99 @@
+name: Unified PROMETHEUS Audit Scan
+on:
+  workflow_dispatch:
+jobs:
+  audit_scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan Unified Corpus
+        run: |
+          python3 - << 'EOF'
+          import os, hashlib, re
+
+          def normalize(text):
+              text = re.sub(r'[^\w\s]', '', text)
+              return ' '.join(text.split()).strip()
+
+          sources = {
+              'PROMETHEUS_ARCHIVE': 'PROMETHEUS_ARCHIVE',
+              'docs/source': 'docs/source',
+              'docs/decisions': 'docs/decisions'
+          }
+          
+          all_files = []
+          counts = {}
+
+          for label, folder in sources.items():
+              c = 0
+              if os.path.exists(folder):
+                  for root, _, files in os.walk(folder):
+                      for file in sorted(files):
+                          all_files.append(os.path.join(root, file))
+                          c += 1
+              counts[label] = c
+
+          ledger = 'PROMETHEUS_CONTINUITY_LEDGER.md'
+          if os.path.exists(ledger):
+              all_files.append(ledger)
+              counts[ledger] = 1
+          else:
+              counts[ledger] = 0
+
+          file_hashes = {}
+          exact_dup_files = []
+          seen_items = {}
+          dup_items = []
+
+          for path in all_files:
+              try:
+                  with open(path, 'r', encoding='utf-8', errors='ignore') as fp:
+                      content = fp.read()
+                  h = hashlib.sha256(content.encode('utf-8')).hexdigest()
+                  if h in file_hashes:
+                      exact_dup_files.append((path, file_hashes[h]))
+                  else:
+                      file_hashes[h] = path
+
+                  for line in content.splitlines():
+                      clean = normalize(line)
+                      if len(clean) > 40:
+                          if clean in seen_items and seen_items[clean] != path:
+                              dup_items.append((clean[:85], seen_items[clean], path))
+                          else:
+                              seen_items[clean] = path
+              except Exception:
+                  pass
+
+          with open('AUDIT_SUMMARY_FOR_AI.md', 'w', encoding='utf-8') as out:
+              out.write("# تقرير الفحص الموحد لبيانات منظومة PROMETHEUS\n\n")
+              out.write("## 1. جرد الكتلة الموحدة للمنظومة\n")
+              for k, v in counts.items():
+                  out.write(f"- **{k}:** {v} ملف\n")
+              out.write(f"- **المجموع الكلي المفحوص معاً:** {len(all_files)} ملف\n\n")
+
+              out.write("## 2. نتائج كشف التكرار في الكتلة الموحدة\n")
+              out.write(f"- **الملفات المتطابقة بالكامل:** {len(exact_dup_files)}\n")
+              for d1, d2 in exact_dup_files:
+                  out.write(f"  - `{d1}` مطابق تماماً لـ `{d2}`\n")
+              
+              out.write(f"- **إجمالي البنود/الفقرات المكررة عبر الملفات:** {len(dup_items)}\n\n")
+              out.write("### عينة من البنود المكررة المكتشفة (أول 35 بنداً):\n")
+              for txt, p1, p2 in dup_items[:35]:
+                  out.write(f"- **{txt}...** -> مكرر بين `{p1}` و `{p2}`\n")
+
+              out.write("\n## 3. آخر 50 سطراً من سجل تقدم التدقيق (نقطة التوقف)\n```text\n")
+              if os.path.exists('PROMETHEUS_AUDIT_PROGRESS.md'):
+                  with open('PROMETHEUS_AUDIT_PROGRESS.md', 'r', encoding='utf-8', errors='ignore') as prog:
+                      lines = prog.readlines()
+                      out.writelines(lines[-50:])
+              out.write("\n```\n")
+          EOF
+
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add AUDIT_SUMMARY_FOR_AI.md
+          git commit -m "Unified corpus audit scan"
+          git push
