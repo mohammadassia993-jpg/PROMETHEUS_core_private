@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101723">
+    <meta name="description" content="واجهة PROMETHEUS المحلية لإدارة التوجيه والوسائط والخزنة والحوكمة.">
+    <title>PROMETHEUS | واجهة القيادة</title>
+    <link rel="icon" href="data:,">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="PROMETHEUS - الرئيسية">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>
+            <strong>PROMETHEUS</strong>
+            <small>مركز القيادة المحلي</small>
+          </span>
+        </a>
+        <div class="topbar-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>العمل محلي على هذا الجهاز</span>
+        </div>
+        <button id="kill-switch" class="button button-danger kill-button" type="button" aria-pressed="false">
+          <span aria-hidden="true">⏻</span>
+          <span id="kill-switch-label">تفعيل الإيقاف الفوري</span>
+        </button>
+      </header>
+
+      <main id="home" class="page-content">
+        <section class="welcome-row" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">مساحة عمل خاصة · لا توجد خدمات خارجية مفعّلة</p>
+            <h1 id="page-title">واجهة القيادة</h1>
+            <p class="welcome-copy">وجّه أفكارك، نظّم ملفاتك، وأدر مفاتيحك من مكان واحد — مع إبقاء بياناتك على جهازك.</p>
+          </div>
+          <div class="owner-badge">
+            <span class="owner-avatar" aria-hidden="true">م</span>
+              <span><strong>تحكم محلي</strong><small>لهذه الجلسة</small></span>
+          </div>
+        </section>
+
+        <section id="governance" class="governance-card panel" aria-labelledby="governance-title">
+          <div class="panel-heading">
+            <div class="heading-icon governance-icon" aria-hidden="true">◆</div>
+            <div>
+              <p class="eyebrow">بوابة الحوكمة والأمان</p>
+              <h2 id="governance-title">أنت صاحب القرار</h2>
+            </div>
+            <span id="governance-status" class="status-pill">العمليات مفعّلة</span>
+          </div>
+          <p class="governance-copy">لا يتصل هذا النموذج بمزوّدي الذكاء الاصطناعي ولا يرسل ملفاتك. يوقف المفتاح التفاعل داخل هذه الواجهة ويقفل الخزنة؛ وهو تحكم محلي لا يفرض صلاحيات على الجهاز أو خدمات خارجية.</p>
+          <div class="governance-foot">
+            <span><span class="status-dot" aria-hidden="true"></span> لا توجد مهام بعيدة قيد التشغيل</span>
+            <span id="pwa-status">جاهز للاستخدام دون اتصال</span>
+          </div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel conversation-panel" aria-labelledby="conversation-title">
+            <div class="panel-heading">
+              <div class="heading-icon conversation-icon" aria-hidden="true">✦</div>
+              <div>
+                <p class="eyebrow">المساحة الرئيسية</p>
+                <h2 id="conversation-title">المحادثة والتوجيه</h2>
+              </div>
+              <span class="local-tag">محلي</span>
+            </div>
+            <div id="conversation-log" class="conversation-log" aria-live="polite" aria-label="سجل المحادثة">
+              <div class="welcome-message">
+                <span class="assistant-avatar" aria-hidden="true">P</span>
+                <p>مرحباً بك. اكتب توجيهاً أو أضف نصاً إلى مدير الوسائط. رسائلك تبقى في هذه الجلسة ولا تُرسل إلى أي خدمة.</p>
+              </div>
+            </div>
+            <form id="prompt-form" class="prompt-form">
+              <label class="sr-only" for="prompt-input">اكتب توجيهاً</label>
+              <textarea id="prompt-input" rows="2" placeholder="اكتب توجيهاً أو فكرة..." maxlength="5000" required></textarea>
+              <div class="prompt-footer">
+                <span class="field-hint">حتى ٥٠٠٠ حرف · محلي فقط</span>
+                <button class="button button-primary" type="submit"><span>إضافة التوجيه</span><span aria-hidden="true">←</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel media-panel" aria-labelledby="media-title">
+            <div class="panel-heading">
+              <div class="heading-icon media-icon" aria-hidden="true">▧</div>
+              <div>
+                <p class="eyebrow">إدارة الملفات والوسائط</p>
+                <h2 id="media-title">مكتبة الجلسة</h2>
+              </div>
+              <span id="media-count" class="count-pill">٠ عناصر</span>
+            </div>
+            <form id="text-item-form" class="text-item-form">
+              <label for="text-item-input">أضف نصاً إلى المكتبة</label>
+              <textarea id="text-item-input" rows="2" maxlength="20000" placeholder="الصق نصاً أو ملاحظة هنا..."></textarea>
+              <button class="button button-secondary" type="submit">إضافة النص</button>
+            </form>
+            <label id="upload-zone" class="upload-zone" for="file-input">
+              <span class="upload-symbol" aria-hidden="true">↑</span>
+              <span><strong>اسحب الملفات هنا أو اختر من جهازك</strong><small>صور، فيديو، مستندات وملفات نصية · لا يتم رفعها إلى الإنترنت</small></span>
+              <input id="file-input" type="file" multiple>
+            </label>
+            <div class="media-toolbar" aria-label="إجراءات المكتبة">
+              <button id="share-items" class="button button-quiet" type="button">مشاركة المحدد</button>
+              <button id="copy-items" class="button button-quiet" type="button">نسخ الكل</button>
+              <button id="delete-selected" class="button button-quiet" type="button">حذف المحدد</button>
+              <button id="delete-all" class="button button-quiet danger-text" type="button">حذف الكل</button>
+            </div>
+            <div id="media-list" class="media-list" aria-live="polite">
+              <div class="empty-state"><span aria-hidden="true">▱</span><p>مكتبتك فارغة حالياً</p><small>أضف نصاً أو اختر ملفات لتظهر هنا</small></div>
+            </div>
+            <p class="privacy-note">الملفات محفوظة في ذاكرة الجلسة فقط، وتُزال عند إغلاق الصفحة.</p>
+          </section>
+
+          <section id="vault" class="panel vault-panel" aria-labelledby="vault-title">
+            <div class="panel-heading">
+              <div class="heading-icon vault-icon" aria-hidden="true">⌑</div>
+              <div>
+                <p class="eyebrow">القسم 3 · بند 11.38</p>
+                <h2 id="vault-title">خزنة الأسرار المحلية</h2>
+              </div>
+              <span id="vault-badge" class="lock-pill">مقفلة</span>
+            </div>
+            <p class="vault-intro">تُشفّر المفاتيح في المتصفح باستخدام كلمة رئيسية لا تغادر جهازك. لا تحفظ كلمة المرور ولا يمكن استعادة الخزنة عند فقدها.</p>
+            <form id="vault-unlock-form" class="vault-unlock-form">
+              <label for="master-password">كلمة المرور الرئيسية</label>
+              <div class="inline-input">
+                <input id="master-password" type="password" autocomplete="current-password" minlength="12" placeholder="١٢ حرفاً على الأقل عند الإعداد" required>
+                <button id="vault-unlock" class="button button-primary" type="submit">فتح / إعداد</button>
+              </div>
+              <small id="vault-message" class="field-hint" aria-live="polite">الخزنة غير مهيأة. أنشئ كلمة رئيسية قوية واحفظها بأمان.</small>
+            </form>
+            <div id="vault-content" class="vault-content" hidden>
+              <div class="vault-toolbar">
+                <strong>مفاتيحك المشفّرة</strong>
+                <button id="vault-lock" class="button button-quiet" type="button">قفل الخزنة</button>
+              </div>
+              <div id="credential-list" class="credential-list"></div>
+              <form id="credential-form" class="credential-form">
+                <label for="credential-provider">المزوّد</label>
+                <select id="credential-provider">
+                  <option value="Gemini">Google Gemini</option>
+                  <option value="OpenAI">OpenAI</option>
+                  <option value="GitHub Token">GitHub Token</option>
+                  <option value="Custom">مفتاح آخر</option>
+                </select>
+                <label for="credential-label">اسم تعريفي</label>
+                <input id="credential-label" type="text" maxlength="60" placeholder="مثال: مفتاح التطوير" required>
+                <label for="credential-secret">قيمة المفتاح</label>
+                <input id="credential-secret" type="password" autocomplete="new-password" maxlength="4096" placeholder="لن تظهر القيمة في القائمة" required>
+                <button class="button button-secondary" type="submit">حفظ مشفّر محلياً</button>
+              </form>
+            </div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>PROMETHEUS CORE · واجهة أولية محلية</span><span>لا تضع أسراراً على جهاز مشترك</span></footer>
+      </main>
+      <div id="app-notice" class="app-notice" role="status" aria-live="polite" hidden></div>
+    </div>
+    <script src="./js/vault.js" defer></script>
+    <script src="./js/core.js" defer></script>
+  </body>
+</html>
