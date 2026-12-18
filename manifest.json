@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "PROMETHEUS — واجهة القيادة",
+  "short_name": "PROMETHEUS",
+  "description": "مساحة قيادة عربية محلية لإدارة التوجيه والوسائط والحوكمة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101723",
+  "theme_color": "#101723"
+}
