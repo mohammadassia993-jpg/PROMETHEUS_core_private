@@ -158,6 +158,8 @@
                 <select id="credential-provider">
                   <option value="Gemini">Google Gemini</option>
                   <option value="OpenAI">OpenAI</option>
+                  <option value="GitHub">GitHub</option>
+                  <option value="Google">Google APIs</option>
                   <option value="GitHub Token">GitHub Token</option>
                   <option value="Custom">مفتاح آخر</option>
                 </select>
@@ -170,6 +172,71 @@
             </div>
           </section>
         </div>
+        <section id="evolution-connectors" class="panel evolution-panel" aria-labelledby="evolution-title">
+          <div class="panel-heading">
+            <div class="heading-icon evolution-icon" aria-hidden="true">⌘</div>
+            <div>
+              <p class="eyebrow">مراجعة بشرية · اتصالات محدودة</p>
+              <h2 id="evolution-title">التطوير الذاتي والموصلات</h2>
+            </div>
+            <span class="local-tag">بموافقتك فقط</span>
+          </div>
+          <div class="evolution-tabs" role="tablist" aria-label="أقسام التطوير والموصلات">
+            <button id="pses-tab" class="button button-quiet is-active" type="button" role="tab" aria-selected="true" aria-controls="pses-panel">التطوير الذاتي (PSES)</button>
+            <button id="connectors-tab" class="button button-quiet" type="button" role="tab" aria-selected="false" aria-controls="connectors-panel" tabindex="-1">الموصلات</button>
+          </div>
+          <div id="pses-panel" class="evolution-tab-panel" role="tabpanel" aria-labelledby="pses-tab">
+            <div class="evolution-toolbar">
+              <p id="pses-status" class="field-hint" aria-live="polite">محرك التطوير يعمل؛ لا تُفعّل المقترحات تلقائياً.</p>
+              <button id="pses-stop" class="button button-danger" type="button">إيقاف المحرك</button>
+            </div>
+            <p class="privacy-note">تظهر هنا مخرجات الوكلاء التي تختار إرسالها للمراجعة. الاعتماد لا ينفّذ الشيفرة؛ الرفع إلى GitHub خطوة منفصلة تتطلب موافقة صريحة.</p>
+            <div id="pses-proposals" class="pses-proposals" aria-live="polite"></div>
+          </div>
+          <div id="connectors-panel" class="evolution-tab-panel" role="tabpanel" aria-labelledby="connectors-tab" hidden>
+            <div class="connector-grid">
+              <form id="external-link-form" class="connector-card">
+                <h3>تحليل رابط خارجي</h3>
+                <label for="external-link">رابط HTTPS عام</label>
+                <input id="external-link" type="url" inputmode="url" placeholder="https://example.com/article" required>
+                <label class="consent-option">
+                  <input id="link-consent" type="checkbox">
+                  <span>أوافق على جلب محتوى هذا الرابط (بحد أقصى ٥١٢ كيلوبايت). سيُدرج كنص غير موثوق في التوجيه، ولن يصل إلى الوكلاء إلا بعد موافقتي على المهمة.</span>
+                </label>
+                <button class="button button-secondary" type="submit">جلب ومراجعة المحتوى</button>
+                <p id="external-link-status" class="field-hint" aria-live="polite">لا تُرسل بيانات اعتماد مع طلب الرابط.</p>
+              </form>
+              <form id="github-upload-form" class="connector-card">
+                <h3>رفع مهارة معتمدة إلى GitHub</h3>
+                <label for="github-credential">رمز GitHub من الخزنة</label>
+                <select id="github-credential" required><option value="">افتح الخزنة واختر GitHub</option></select>
+                <label for="github-owner">مالك المستودع</label>
+                <input id="github-owner" autocomplete="off" required>
+                <label for="github-repo">المستودع</label>
+                <input id="github-repo" autocomplete="off" required>
+                <label for="github-branch">فرع مراجعة موجود (feat/...)</label>
+                <input id="github-branch" value="feat/skill-review" pattern="feat/[A-Za-z0-9._/-]+" required>
+                <label for="github-proposal">المهارة المعتمدة</label>
+                <select id="github-proposal" required><option value="">لا توجد مهارات معتمدة</option></select>
+                <label for="github-path">مسار ملف جديد داخل skills/ أو js/</label>
+                <input id="github-path" value="skills/approved-skill.md" pattern="(skills|js)/[A-Za-z0-9._/-]+" required>
+                <button class="button button-secondary" type="submit">مراجعة الرفع</button>
+                <p class="field-hint">لا يُنشأ الفرع تلقائياً. يلزم وجود فرع مراجعة؛ لا يمكن استبدال ملف موجود.</p>
+              </form>
+              <form id="google-read-form" class="connector-card">
+                <h3>قراءة خدمات Google</h3>
+                <label for="google-credential">رمز Google من الخزنة</label>
+                <select id="google-credential" required><option value="">افتح الخزنة واختر Google</option></select>
+                <label for="google-api-path">مسار API نسبي (قراءة GET فقط)</label>
+                <input id="google-api-path" type="text" placeholder="/drive/v3/files" required>
+                <label for="google-query">معاملات الاستعلام بصيغة JSON (اختياري)</label>
+                <input id="google-query" type="text" placeholder='{"pageSize":10}'>
+                <button class="button button-secondary" type="submit">قراءة البيانات</button>
+                <pre id="google-read-result" class="connector-result" aria-live="polite">لن تُرسل نتيجة القراءة إلى الوكلاء.</pre>
+              </form>
+            </div>
+          </div>
+        </section>
         <section id="pums" class="panel pums-panel" aria-labelledby="pums-title">
           <div class="panel-heading">
             <div class="heading-icon pums-icon" aria-hidden="true">⌕</div>
@@ -192,6 +259,8 @@
     <script src="./js/uie.js" defer></script>
     <script src="./js/maos.js" defer></script>
     <script src="./js/pums.js" defer></script>
+    <script src="./js/pses_evolution.js" defer></script>
+    <script src="./js/connectors.js" defer></script>
     <script src="./js/core.js" defer></script>
   </body>
 </html>

@@ -7,6 +7,8 @@ const APP_SHELL = [
   "./js/uie.js",
   "./js/maos.js",
   "./js/pums.js",
+  "./js/pses_evolution.js",
+  "./js/connectors.js",
   "./js/core.js",
   "./js/vault.js"
 ];
