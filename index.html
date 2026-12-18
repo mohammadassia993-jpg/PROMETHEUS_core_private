@@ -22,7 +22,7 @@
         </a>
         <div class="topbar-status">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>العمل محلي على هذا الجهاز</span>
+          <span>تخزين محلي · الإرسال الخارجي بعد الموافقة</span>
         </div>
         <button id="kill-switch" class="button button-danger kill-button" type="button" aria-pressed="false">
           <span aria-hidden="true">⏻</span>
@@ -52,9 +52,9 @@
             </div>
             <span id="governance-status" class="status-pill">العمليات مفعّلة</span>
           </div>
-          <p class="governance-copy">لا يتصل هذا النموذج بمزوّدي الذكاء الاصطناعي ولا يرسل ملفاتك. يوقف المفتاح التفاعل داخل هذه الواجهة ويقفل الخزنة؛ وهو تحكم محلي لا يفرض صلاحيات على الجهاز أو خدمات خارجية.</p>
+          <p class="governance-copy">لا يُرسل أي طلب إلى مزوّد خارجي إلا بعد تفعيل الموافقة لكل مهمة. عندها يُرسل نص التوجيه والذاكرة ذات الصلة فقط؛ لا تُرسل ملفات المكتبة. يوقف المفتاح التفاعل ويُلغي المهمة الجارية ويقفل الخزنة.</p>
           <div class="governance-foot">
-            <span><span class="status-dot" aria-hidden="true"></span> لا توجد مهام بعيدة قيد التشغيل</span>
+            <span><span class="status-dot" aria-hidden="true"></span> <span id="task-governance-status">لا توجد مهمة خارجية قيد التشغيل</span></span>
             <span id="pwa-status">جاهز للاستخدام دون اتصال</span>
           </div>
         </section>
@@ -64,23 +64,36 @@
             <div class="panel-heading">
               <div class="heading-icon conversation-icon" aria-hidden="true">✦</div>
               <div>
-                <p class="eyebrow">المساحة الرئيسية</p>
+                <p class="eyebrow">UIE · تنسيق MAOS</p>
                 <h2 id="conversation-title">المحادثة والتوجيه</h2>
               </div>
-              <span class="local-tag">محلي</span>
+              <span class="local-tag">بموافقتك</span>
             </div>
             <div id="conversation-log" class="conversation-log" aria-live="polite" aria-label="سجل المحادثة">
               <div class="welcome-message">
                 <span class="assistant-avatar" aria-hidden="true">P</span>
-                <p>مرحباً بك. اكتب توجيهاً أو أضف نصاً إلى مدير الوسائط. رسائلك تبقى في هذه الجلسة ولا تُرسل إلى أي خدمة.</p>
+                <p>اختر مفتاح مزوّد من الخزنة ووافق صراحةً قبل إرسال المهمة. ينسّق MAOS سبعة أدوار متتابعة؛ لا تنفذ الواجهة شيفرة أو إجراءات خارجية.</p>
               </div>
             </div>
             <form id="prompt-form" class="prompt-form">
               <label class="sr-only" for="prompt-input">اكتب توجيهاً</label>
               <textarea id="prompt-input" rows="2" placeholder="اكتب توجيهاً أو فكرة..." maxlength="5000" required></textarea>
+              <label class="field-label" for="uie-credential">مفتاح المزوّد من الخزنة</label>
+              <select id="uie-credential">
+                <option value="">افتح الخزنة لاختيار مفتاح</option>
+              </select>
+              <label class="consent-option">
+                <input id="external-consent" type="checkbox">
+                <span>أوافق على إرسال التوجيه والذاكرة ذات الصلة ومخرجات الأدوار السابقة إلى المزوّد. قد تنشأ حتى ٧ طلبات وتكاليف استخدام.</span>
+              </label>
+              <label class="consent-option">
+                <input id="save-memory" type="checkbox">
+                <span>احفظ التوجيه والنتائج في الذاكرة المحلية (غير مشفّرة؛ لا تحفظ أسراراً).</span>
+              </label>
+              <p id="uie-status" class="field-hint" aria-live="polite">لن يبدأ أي اتصال خارجي دون موافقتك لهذه المهمة.</p>
               <div class="prompt-footer">
-                <span class="field-hint">حتى ٥٠٠٠ حرف · محلي فقط</span>
-                <button class="button button-primary" type="submit"><span>إضافة التوجيه</span><span aria-hidden="true">←</span></button>
+                <span class="field-hint">حتى ٥٠٠٠ حرف · ٧ أدوار متتابعة</span>
+                <button id="prompt-submit" class="button button-primary" type="submit"><span>بدء المهمة</span><span aria-hidden="true">←</span></button>
               </div>
             </form>
           </section>
@@ -157,11 +170,28 @@
             </div>
           </section>
         </div>
+        <section id="pums" class="panel pums-panel" aria-labelledby="pums-title">
+          <div class="panel-heading">
+            <div class="heading-icon pums-icon" aria-hidden="true">⌕</div>
+            <div>
+              <p class="eyebrow">PUMS · ذاكرة محلية أولية</p>
+              <h2 id="pums-title">سجل المهام المحفوظة</h2>
+            </div>
+            <span id="pums-count" class="count-pill">٠ سجلات</span>
+          </div>
+          <label class="sr-only" for="pums-search">ابحث في الذاكرة المحلية</label>
+          <input id="pums-search" class="pums-search" type="search" placeholder="ابحث في المهام والنتائج المحفوظة...">
+          <div id="pums-list" class="pums-list" aria-live="polite"></div>
+          <p class="privacy-note">تُخزّن السجلات اختيارياً في هذا المتصفح دون تشفير، ولا تتصل بقاعدة PROMETHEUS CORE؛ تجنّب حفظ البيانات الحساسة.</p>
+        </section>
         <footer class="page-footer"><span>PROMETHEUS CORE · واجهة أولية محلية</span><span>لا تضع أسراراً على جهاز مشترك</span></footer>
       </main>
       <div id="app-notice" class="app-notice" role="status" aria-live="polite" hidden></div>
     </div>
     <script src="./js/vault.js" defer></script>
+    <script src="./js/uie.js" defer></script>
+    <script src="./js/maos.js" defer></script>
+    <script src="./js/pums.js" defer></script>
     <script src="./js/core.js" defer></script>
   </body>
 </html>
