@@ -4,14 +4,20 @@
   const $ = (selector) => document.querySelector(selector);
   const mediaItems = [];
   let killSwitchActive = false;
+  let activeTaskController = null;
   let noticeTimer;
 
   const elements = {
     killSwitch: $("#kill-switch"),
     killSwitchLabel: $("#kill-switch-label"),
     governanceStatus: $("#governance-status"),
+    taskGovernanceStatus: $("#task-governance-status"),
     promptForm: $("#prompt-form"),
     promptInput: $("#prompt-input"),
+    credentialSelect: $("#uie-credential"),
+    externalConsent: $("#external-consent"),
+    saveMemory: $("#save-memory"),
+    uieStatus: $("#uie-status"),
     conversationLog: $("#conversation-log"),
     textItemForm: $("#text-item-form"),
     textItemInput: $("#text-item-input"),
@@ -35,7 +41,10 @@
     credentialSecret: $("#credential-secret"),
     credentialList: $("#credential-list"),
     vaultLock: $("#vault-lock"),
-    pwaStatus: $("#pwa-status")
+    pwaStatus: $("#pwa-status"),
+    pumsSearch: $("#pums-search"),
+    pumsList: $("#pums-list"),
+    pumsCount: $("#pums-count")
   };
 
   try {
@@ -59,6 +68,7 @@
 
   function setKillSwitch(active, persist = true) {
     killSwitchActive = active;
+    if (active) activeTaskController?.abort();
     document.body.classList.toggle("is-killed", active);
     elements.killSwitch.setAttribute("aria-pressed", String(active));
     elements.killSwitch.classList.toggle("button-danger", !active);
@@ -257,6 +267,30 @@
     elements.vaultBadge.classList.remove("is-open");
     elements.credentialList.replaceChildren();
     elements.masterPassword.value = "";
+    updateCredentialOptions();
+  }
+
+  function updateCredentialOptions() {
+    const previousValue = elements.credentialSelect.value;
+    elements.credentialSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = window.PrometheusVault.isUnlocked()
+      ? "اختر مفتاح OpenAI أو Gemini"
+      : "افتح الخزنة لاختيار مفتاح";
+    elements.credentialSelect.append(placeholder);
+    if (!window.PrometheusVault.isUnlocked()) return;
+
+    for (const credential of window.PrometheusVault.list()) {
+      if (!["OpenAI", "Gemini"].includes(credential.provider)) continue;
+      const option = document.createElement("option");
+      option.value = credential.id;
+      option.textContent = `${credential.provider} · ${credential.label}`;
+      elements.credentialSelect.append(option);
+    }
+    if (Array.from(elements.credentialSelect.options).some((option) => option.value === previousValue)) {
+      elements.credentialSelect.value = previousValue;
+    }
   }
 
   function renderCredentialList() {
@@ -285,6 +319,7 @@
       empty.textContent = "لا توجد مفاتيح محفوظة.";
       elements.credentialList.append(empty);
     }
+    updateCredentialOptions();
   }
 
   function renderVaultState() {
@@ -293,16 +328,128 @@
     elements.vaultBadge.textContent = unlocked ? "مفتوحة" : "مقفلة";
     elements.vaultBadge.classList.toggle("is-open", unlocked);
     if (unlocked) renderCredentialList();
+    else updateCredentialOptions();
+  }
+
+  function setTaskRunning(running) {
+    Array.from(elements.promptForm.elements).forEach((control) => {
+      control.disabled = running || killSwitchActive;
+    });
+    elements.uieStatus.textContent = running
+      ? "المهمة جارية عبر المزوّد المحدد؛ أوقفها بزر الإيقاف الفوري."
+      : "لن يبدأ أي اتصال خارجي دون موافقتك لهذه المهمة.";
+    elements.taskGovernanceStatus.textContent = running
+      ? "مهمة خارجية قيد التشغيل"
+      : "لا توجد مهمة خارجية قيد التشغيل";
+  }
+
+  function renderPums() {
+    const allRecords = window.PrometheusPums.list();
+    const query = elements.pumsSearch.value.trim();
+    const records = query ? window.PrometheusPums.search(query, 40) : allRecords;
+    elements.pumsCount.textContent = `${allRecords.length.toLocaleString("ar")} سجلات`;
+    elements.pumsList.replaceChildren();
+    if (!records.length) {
+      const empty = document.createElement("p");
+      empty.className = "field-hint";
+      empty.textContent = query ? "لا توجد نتائج مطابقة." : "لم تُحفظ مهام بعد.";
+      elements.pumsList.append(empty);
+      return;
+    }
+
+    for (const record of records) {
+      const row = document.createElement("article");
+      row.className = "pums-record";
+      const body = document.createElement("div");
+      body.className = "pums-record-body";
+      const title = document.createElement("strong");
+      const meta = document.createElement("small");
+      const summary = document.createElement("p");
+      title.textContent = record.prompt;
+      meta.textContent = `${new Date(record.createdAt).toLocaleString("ar")} · ${record.status}${record.credentialLabel ? ` · ${record.credentialLabel}` : ""}`;
+      const lastOutput = record.outputs[record.outputs.length - 1];
+      summary.textContent = lastOutput ? `${lastOutput.agent}: ${lastOutput.text.slice(0, 280)}` : "لا توجد مخرجات مكتملة.";
+      body.append(title, meta, summary);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button-quiet danger-text";
+      remove.dataset.deleteMemory = record.id;
+      remove.textContent = "حذف";
+      remove.setAttribute("aria-label", `حذف سجل ${record.prompt.slice(0, 60)}`);
+      row.append(body, remove);
+      elements.pumsList.append(row);
+    }
   }
 
   elements.killSwitch.addEventListener("click", () => setKillSwitch(!killSwitchActive));
-  elements.promptForm.addEventListener("submit", (event) => {
+  elements.promptForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const prompt = elements.promptInput.value.trim();
     if (!prompt) return;
+    if (!elements.externalConsent.checked) {
+      appendMessage("توجيهك", prompt);
+      appendMessage("وضع محلي", "لم تُرسل المهمة إلى أي مزوّد. فعّل الموافقة لكل مهمة لبدء تنسيق الأدوار السبعة.");
+      elements.promptInput.value = "";
+      return;
+    }
+    const saveMemory = elements.saveMemory.checked;
+    elements.externalConsent.checked = false;
+    elements.saveMemory.checked = false;
+    if (!window.PrometheusVault.isUnlocked()) {
+      notify("افتح الخزنة أولاً لاستخدام مفتاح المزوّد.", true);
+      return;
+    }
+    const credential = window.PrometheusVault.list().find(({ id }) => id === elements.credentialSelect.value);
+    if (!credential) {
+      notify("اختر مفتاح OpenAI أو Gemini صالحاً من الخزنة.", true);
+      return;
+    }
+
     appendMessage("توجيهك", prompt);
-    appendMessage("استجابة محلية", "تم استلام التوجيه في هذه الجلسة. لم يُرسل إلى مزوّد خارجي؛ ربط الخدمات يتطلب إعداداً وموافقة منفصلين.");
     elements.promptInput.value = "";
+    const controller = new AbortController();
+    activeTaskController = controller;
+    setTaskRunning(true);
+    try {
+      const memoryRecords = window.PrometheusPums.search(prompt, 3);
+      const memory = memoryRecords.map((record) => {
+        const priorOutputs = record.outputs.map((output) => `${output.agent}: ${output.text}`).join("\n");
+        return `مهمة سابقة: ${record.prompt}\n${priorOutputs}`;
+      }).join("\n\n").slice(0, 5000);
+      const result = await window.PrometheusMAOS.run({
+        prompt,
+        credentialId: credential.id,
+        memory,
+        signal: controller.signal,
+        onProgress: ({ task }) => {
+          elements.uieStatus.textContent = `جارٍ تنفيذ دور: ${task.title}`;
+        }
+      });
+      for (const output of result.outputs) appendMessage(output.agent, output.text);
+      if (result.status !== "completed") {
+        const failedTask = result.tasks.find((task) => task.status === "failed");
+        appendMessage("حالة المهمة", failedTask
+          ? `توقفت عند ${failedTask.title}: ${failedTask.error}`
+          : "أُوقفت المهمة قبل اكتمال جميع الأدوار.");
+      }
+      if (saveMemory) {
+        window.PrometheusPums.save({
+          id: result.id,
+          prompt,
+          status: result.status,
+          createdAt: result.createdAt,
+          credentialLabel: `${credential.provider} · ${credential.label}`,
+          outputs: result.outputs
+        });
+        renderPums();
+      }
+      notify(result.status === "completed" ? "اكتملت الأدوار السبعة." : "لم تكتمل جميع الأدوار؛ راجع الحالة والمخرجات الجزئية.", result.status !== "completed");
+    } catch (error) {
+      notify(error.message || "تعذر تشغيل المهمة.", true);
+    } finally {
+      activeTaskController = null;
+      setTaskRunning(false);
+    }
   });
 
   elements.textItemForm.addEventListener("submit", (event) => {
@@ -381,6 +528,9 @@
     const button = event.target.closest("[data-remove-credential]");
     if (!button) return;
     try {
+      if (activeTaskController && button.dataset.removeCredential === elements.credentialSelect.value) {
+        activeTaskController.abort();
+      }
       await window.PrometheusVault.remove(button.dataset.removeCredential);
       renderCredentialList();
       setVaultMessage("حُذف المفتاح من الخزنة.");
@@ -388,7 +538,26 @@
       setVaultMessage(error.message || "تعذر حذف المفتاح.", true);
     }
   });
+  elements.pumsSearch.addEventListener("input", () => {
+    try {
+      renderPums();
+    } catch (error) {
+      notify(error.message || "تعذرت قراءة ذاكرة PUMS.", true);
+    }
+  });
+  elements.pumsList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-delete-memory]");
+    if (!button) return;
+    try {
+      window.PrometheusPums.remove(button.dataset.deleteMemory);
+      renderPums();
+      notify("حُذف سجل الذاكرة المحلية.");
+    } catch (error) {
+      notify(error.message || "تعذر حذف سجل الذاكرة.", true);
+    }
+  });
   elements.vaultLock.addEventListener("click", () => {
+    activeTaskController?.abort();
     window.PrometheusVault.lock();
     renderVaultLocked();
     setVaultMessage("قُفلت الخزنة وأُزيل مفتاح فك التشفير من الذاكرة.");
@@ -409,6 +578,11 @@
 
   if (killSwitchActive) setKillSwitch(true, false);
   else renderVaultLocked();
+  try {
+    renderPums();
+  } catch (error) {
+    notify(error.message || "تعذرت قراءة ذاكرة PUMS.", true);
+  }
   try {
     setVaultMessage(
       window.PrometheusVault.isConfigured()

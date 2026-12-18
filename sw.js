@@ -1,9 +1,12 @@
-const CACHE_NAME = "prometheus-core-shell-v1";
+const CACHE_NAME = "prometheus-core-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./css/style.css",
+  "./js/uie.js",
+  "./js/maos.js",
+  "./js/pums.js",
   "./js/core.js",
   "./js/vault.js"
 ];

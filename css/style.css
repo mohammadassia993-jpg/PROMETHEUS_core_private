@@ -110,6 +110,7 @@ h1 { margin-bottom: 9px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.04
 .conversation-icon { background: #343253; color: #c5bafa; }
 .media-icon { background: #3e354e; color: #d3baf3; }
 .vault-icon { background: #3b3a2a; color: #e5dc9a; }
+.pums-icon { background: #273f4d; color: #a7d8ed; }
 .status-pill, .lock-pill, .local-tag, .count-pill { margin-inline-start: auto; padding: 6px 10px; border: 1px solid #3c625b; border-radius: 999px; background: rgba(35, 75, 67, .42); color: #a4e5d6; font-size: 10px; white-space: nowrap; }
 .status-pill.is-stopped { border-color: #855158; background: rgba(102, 43, 52, .48); color: #ffb1b5; }
 .governance-copy { max-width: 900px; margin: 13px 0; color: #b6c3d0; font-size: 12px; line-height: 1.8; }
@@ -127,6 +128,9 @@ h1 { margin-bottom: 9px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.04
 .chat-message { padding: 9px 10px; border-radius: 11px; background: #202d3d; }
 .chat-message .message-label { display: block; margin-bottom: 3px; color: #82cfbf; font-size: 9px; }
 .prompt-form, .text-item-form, .credential-form, .vault-unlock-form { display: grid; gap: 9px; }
+.field-label { color: #c1ccda; font-size: 11px; font-weight: 700; }
+.consent-option { display: flex; align-items: flex-start; gap: 9px; color: #b6c3d0; font-size: 10px; line-height: 1.7; }
+.consent-option input { width: 15px; min-height: 15px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--accent); }
 textarea, input, select {
   width: 100%;
   min-width: 0;
@@ -170,6 +174,15 @@ textarea:focus, input:focus, select:focus { border-color: #6bc6b6; box-shadow: 0
 .privacy-note { margin: 10px 0 0; color: var(--subtle); font-size: 9px; line-height: 1.7; }
 
 .vault-panel { grid-column: 1 / -1; }
+.pums-panel { margin-top: 19px; padding: 19px; }
+.pums-search { max-width: 640px; margin: 15px 0 11px; }
+.pums-list { display: grid; gap: 8px; }
+.pums-record { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 11px; border: 1px solid rgba(107, 127, 151, .22); border-radius: 11px; background: rgba(19, 28, 40, .72); }
+.pums-record-body { min-width: 0; }
+.pums-record strong, .pums-record small { display: block; }
+.pums-record strong { color: #d5deea; font-size: 11px; overflow-wrap: anywhere; }
+.pums-record small { margin-top: 4px; color: var(--subtle); font-size: 9px; }
+.pums-record p { margin: 7px 0 0; color: #aebdcb; font-size: 10px; line-height: 1.7; overflow-wrap: anywhere; }
 .lock-pill { border-color: #655b3c; background: rgba(73, 65, 38, .35); color: #e5d89d; }
 .lock-pill.is-open { border-color: #3c625b; background: rgba(35, 75, 67, .42); color: #a4e5d6; }
 .vault-intro { max-width: 750px; margin: 12px 0 15px; color: var(--muted); font-size: 11px; line-height: 1.8; }

@@ -150,14 +150,30 @@
 
     async add({ provider, label, secret }) {
       if (!this.isUnlocked()) throw new Error("الخزنة مقفلة.");
+      if (typeof provider !== "string" || !provider.trim() ||
+          typeof label !== "string" || !label.trim() ||
+          typeof secret !== "string" || !secret.trim()) {
+        throw new Error("أدخل المزوّد والاسم وقيمة المفتاح.");
+      }
       const nextRecords = records.concat({
         id: window.crypto.randomUUID(),
-        provider,
-        label,
+        provider: provider.trim(),
+        label: label.trim(),
         secret,
         createdAt: new Date().toISOString()
       });
       await saveRecords(nextRecords);
+    },
+
+    getSecret(id) {
+      if (!this.isUnlocked()) throw new Error("افتح الخزنة أولاً.");
+      const credential = records.find((record) => record.id === id);
+      if (!credential) throw new Error("المفتاح المحدد غير موجود في الخزنة.");
+      return {
+        provider: credential.provider,
+        label: credential.label,
+        secret: credential.secret
+      };
     },
 
     async remove(id) {
