@@ -346,6 +346,20 @@ body {
 .composer-attachments .icon-button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--muted); font-size: 18px; }
 .composer-attachments .icon-button:hover { background: var(--surface-soft); color: #fff; }
 .composer-send { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-size: 18px; }
+.composer-actions { display: flex; align-items: center; gap: 8px; }
+.composer-mic { width: 40px; height: 40px; border-color: transparent; background: transparent; color: var(--muted); }
+.composer-mic:hover { border-color: #5b6876; background: var(--surface-soft); color: #fff; }
+.composer-mic.is-listening { color: #ff8b91; animation: voice-pulse 1.15s ease-in-out infinite; }
+@keyframes voice-pulse {
+  50% { box-shadow: 0 0 0 7px rgba(255, 119, 123, .16); }
+}
+.vault-send-dialog { width: min(440px, calc(100vw - 32px)); padding: 22px; border: 1px solid #3a4b5c; border-radius: 18px; background: #1d2a3a; color: #e8edf5; box-shadow: 0 24px 70px rgba(0, 0, 0, .45); }
+.vault-send-dialog::backdrop { background: rgba(5, 10, 16, .72); backdrop-filter: blur(3px); }
+.vault-send-dialog h2 { margin: 0 0 8px; font-size: 18px; }
+.vault-send-dialog p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.vault-send-form { display: grid; gap: 10px; }
+.vault-send-form label { color: #c1ccda; font-size: 12px; font-weight: 700; }
+.vault-send-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 5px; }
 .composer-options { margin: 4px 5px; color: var(--muted); font-size: 12px; }
 .composer-options summary { width: fit-content; cursor: pointer; }
 .composer-options-inner { display: grid; gap: 10px; padding: 12px 2px 4px; }
@@ -416,6 +430,8 @@ body[data-theme="light"] .chat-message.is-user { background: #e8edf0; }
 body[data-theme="light"] .chat-message p { color: #20252b; }
 body[data-theme="light"] .chat-composer { border-color: #d9dee3; background: #fff; box-shadow: 0 12px 35px rgba(26, 34, 41, .1); }
 body[data-theme="light"] .chat-composer textarea { color: #20252b; }
+body[data-theme="light"] .vault-send-dialog { border-color: #d5dbe0; background: #fff; color: #20252b; }
+body[data-theme="light"] .vault-send-form label { color: #3b4650; }
 body[data-theme="light"] .app-drawer { border-color: #d9dee3; background: #fff; }
 body[data-theme="light"] .panel { border-color: #dce1e5; background: linear-gradient(160deg, #fff, #f8f9fa); }
 body[data-theme="light"] .panel-heading h2,
@@ -450,12 +466,17 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
   .chat-message p { font-size: 15px; }
   .chat-composer { width: calc(100% - 16px); margin-bottom: max(8px, env(safe-area-inset-bottom)); border-radius: 21px; }
   .composer-attachments .icon-button { width: 34px; height: 34px; }
+  .composer-actions { gap: 4px; }
+  .composer-mic, .composer-send { width: 38px; height: 38px; min-height: 38px; }
   .app-drawer { padding: 12px; }
   .drawer-section { padding: 13px; }
   body, body :is(p, label, button, input, textarea, select, summary, small, strong, span, a, pre, li) { font-size: 18px !important; line-height: 1.6; }
   h1, h2, h3 { font-size: 21px !important; }
   .brand-mark, .icon-button, .settings-list-icon { font-size: 21px !important; }
   .settings-list-item { min-height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer-mic.is-listening { animation: none; }
 }
 
   </style>
@@ -514,12 +535,34 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
                   <button id="attach-video" class="icon-button" type="button" aria-label="إرفاق فيديو" title="إرفاق فيديو">▷</button>
                   <span class="field-hint">رسالة مفتوحة الطول</span>
                 </div>
-                <button id="prompt-submit" class="button button-primary composer-send" type="submit" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
+                <div class="composer-actions">
+                  <button id="voice-input" class="icon-button composer-mic" type="button" aria-label="بدء التسجيل الصوتي" title="إملاء صوتي بالعربية" aria-pressed="false">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                      <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path>
+                    </svg>
+                  </button>
+                  <button id="prompt-submit" class="button button-primary composer-send" type="submit" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
+                </div>
               </div>
               <input id="file-input" class="visually-hidden-input" type="file" multiple>
             </form>
           </section>
       </main>
+
+      <dialog id="vault-send-dialog" class="vault-send-dialog" aria-labelledby="vault-send-title" aria-describedby="vault-send-description">
+        <form id="vault-send-form" class="vault-send-form">
+          <h2 id="vault-send-title">افتح الخزنة لمتابعة الإرسال</h2>
+          <p id="vault-send-description">أدخل كلمة المرور الرئيسية لفتح الخزنة وإرسال رسالتك الآن.</p>
+          <label for="vault-send-password">كلمة المرور الرئيسية</label>
+          <input id="vault-send-password" type="password" autocomplete="current-password" minlength="12" required>
+          <p id="vault-send-error" class="field-hint" role="alert" aria-live="polite"></p>
+          <div class="vault-send-actions">
+            <button id="vault-send-cancel" class="button button-quiet" type="button">إلغاء</button>
+            <button id="vault-send-submit" class="button button-primary" type="submit">فتح وإرسال الآن</button>
+          </div>
+        </form>
+      </dialog>
 
       <button id="drawer-backdrop" class="drawer-backdrop" type="button" aria-label="إغلاق القائمة" hidden></button>
       <aside id="app-drawer" class="app-drawer" aria-label="القائمة والإعدادات" aria-hidden="true" hidden>
@@ -1689,6 +1732,7 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
     attachFile: $("#attach-file"),
     attachImage: $("#attach-image"),
     attachVideo: $("#attach-video"),
+    voiceInput: $("#voice-input"),
     governanceStatus: $("#governance-status"),
     taskGovernanceStatus: $("#task-governance-status"),
     promptForm: $("#prompt-form"),
@@ -1709,6 +1753,13 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
     deleteSelected: $("#delete-selected"),
     deleteAll: $("#delete-all"),
     appNotice: $("#app-notice"),
+    vaultSendDialog: $("#vault-send-dialog"),
+    vaultSendForm: $("#vault-send-form"),
+    vaultSendPassword: $("#vault-send-password"),
+    vaultSendDescription: $("#vault-send-description"),
+    vaultSendError: $("#vault-send-error"),
+    vaultSendSubmit: $("#vault-send-submit"),
+    vaultSendCancel: $("#vault-send-cancel"),
     vaultUnlockForm: $("#vault-unlock-form"),
     masterPassword: $("#master-password"),
     vaultMessage: $("#vault-message"),
@@ -1893,7 +1944,20 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
 
   function setKillSwitch(active, persist = true) {
     killSwitchActive = active;
-    if (active) activeTaskController?.abort();
+    if (active) {
+      activeTaskController?.abort();
+      if (voiceRecording && voiceRecognition) {
+        const activeRecognition = voiceRecognition;
+        voiceRecognition = null;
+        setVoiceRecording(false);
+        try {
+          activeRecognition.abort();
+        } catch (error) {
+          notify(error.message || "تعذر إيقاف التسجيل الصوتي.", true);
+        }
+      }
+      if (elements.vaultSendDialog.open) elements.vaultSendDialog.close();
+    }
     if (active) evolution.stop();
     document.body.classList.toggle("is-killed", active);
     elements.killSwitch.setAttribute("aria-pressed", String(active));
@@ -2467,21 +2531,11 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
       notify(error.message || "تعذرت قراءة خدمة Google.", true);
     }
   });
-  elements.promptForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const prompt = elements.promptInput.value.trim();
-    if (!prompt) return;
-    if (!elements.externalConsent.checked) {
-      appendMessage("توجيهك", prompt);
-      appendMessage("وضع محلي", "لم تُرسل المهمة إلى أي مزوّد. فعّل الموافقة إذا أردت إرسالها وتنسيق الأدوار السبعة.");
-      elements.promptInput.value = "";
-      resizePromptInput();
-      return;
-    }
-    const saveMemory = elements.saveMemory.checked;
-    elements.saveMemory.checked = false;
+  let pendingVaultSend = null;
+  let vaultSendUnlocking = false;
+  async function sendPrompt(prompt, saveMemory) {
     if (!window.PrometheusVault.isUnlocked()) {
-      notify("افتح الخزنة أولاً لاستخدام مفتاح المزوّد.", true);
+      notify("قُفلت الخزنة قبل بدء الإرسال. أعد فتحها للمتابعة.", true);
       return;
     }
     const credential = window.PrometheusVault.list().find(({ id }) => id === elements.credentialSelect.value);
@@ -2489,7 +2543,7 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
       notify("اختر مفتاح OpenAI أو Gemini صالحاً من الخزنة.", true);
       return;
     }
-
+    elements.saveMemory.checked = false;
     appendMessage("توجيهك", prompt);
     elements.promptInput.value = "";
     resizePromptInput();
@@ -2538,6 +2592,146 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
     } finally {
       activeTaskController = null;
       setTaskRunning(false);
+    }
+  }
+
+  elements.promptForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const prompt = elements.promptInput.value.trim();
+    if (!prompt) return;
+    if (!elements.externalConsent.checked) {
+      appendMessage("توجيهك", prompt);
+      appendMessage("وضع محلي", "لم تُرسل المهمة إلى أي مزوّد. فعّل الموافقة إذا أردت إرسالها وتنسيق الأدوار السبعة.");
+      elements.promptInput.value = "";
+      resizePromptInput();
+      return;
+    }
+    const saveMemory = elements.saveMemory.checked;
+    if (!window.PrometheusVault.isUnlocked()) {
+      pendingVaultSend = { prompt, saveMemory };
+      elements.vaultSendDescription.textContent = window.PrometheusVault.isConfigured()
+        ? "أدخل كلمة المرور الرئيسية لفتح الخزنة وإرسال رسالتك الآن."
+        : "أنشئ كلمة مرور رئيسية من ١٢ حرفاً على الأقل لتهيئة الخزنة وإرسال رسالتك بعد إضافة مفتاح مزوّد.";
+      elements.vaultSendError.textContent = "";
+      elements.vaultSendDialog.showModal();
+      elements.vaultSendPassword.focus();
+      return;
+    }
+    await sendPrompt(prompt, saveMemory);
+  });
+
+  let voiceRecognition = null;
+  let voiceRecording = false;
+  let voiceBaseText = "";
+  let voiceFinalTranscript = "";
+  function setVoiceRecording(recording) {
+    voiceRecording = recording;
+    elements.voiceInput.classList.toggle("is-listening", recording);
+    elements.voiceInput.setAttribute("aria-pressed", String(recording));
+    elements.voiceInput.setAttribute("aria-label", recording ? "إيقاف التسجيل الصوتي" : "بدء التسجيل الصوتي");
+    elements.voiceInput.title = recording ? "اضغط لإيقاف التسجيل" : "إملاء صوتي بالعربية";
+  }
+
+  elements.voiceInput.addEventListener("click", () => {
+    const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognitionApi) {
+      notify("التسجيل الصوتي غير مدعوم في هذا المتصفح.", true);
+      return;
+    }
+    if (voiceRecording && voiceRecognition) {
+      voiceRecognition.stop();
+      return;
+    }
+
+    voiceBaseText = elements.promptInput.value.trim();
+    voiceFinalTranscript = "";
+    let recognition;
+    try {
+      recognition = new SpeechRecognitionApi();
+    } catch (error) {
+      notify(error.message || "تعذر تهيئة التسجيل الصوتي.", true);
+      return;
+    }
+    voiceRecognition = recognition;
+    recognition.lang = "ar-SA";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onstart = () => setVoiceRecording(true);
+    recognition.onresult = (event) => {
+      let interimTranscript = "";
+      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        const transcript = event.results[index][0].transcript;
+        if (event.results[index].isFinal) voiceFinalTranscript += transcript;
+        else interimTranscript += transcript;
+      }
+      elements.promptInput.value = [voiceBaseText, voiceFinalTranscript + interimTranscript]
+        .filter(Boolean)
+        .join(" ");
+      resizePromptInput();
+    };
+    recognition.onerror = (event) => {
+      if (event.error === "aborted") return;
+      const errors = {
+        "audio-capture": "تعذر الوصول إلى الميكروفون.",
+        "not-allowed": "اسمح للمتصفح باستخدام الميكروفون لبدء التسجيل.",
+        "no-speech": "لم يُكتشف صوت. حاول التحدث بوضوح قرب الميكروفون."
+      };
+      notify(errors[event.error] || "تعذر إكمال التسجيل الصوتي.", true);
+    };
+    recognition.onend = () => {
+      if (voiceRecognition === recognition) {
+        voiceRecognition = null;
+        setVoiceRecording(false);
+      }
+    };
+    try {
+      setVoiceRecording(true);
+      recognition.start();
+    } catch (error) {
+      voiceRecognition = null;
+      setVoiceRecording(false);
+      notify(error.message || "تعذر بدء التسجيل الصوتي.", true);
+    }
+  });
+
+  elements.vaultSendCancel.addEventListener("click", () => elements.vaultSendDialog.close());
+  elements.vaultSendDialog.addEventListener("cancel", (event) => {
+    if (vaultSendUnlocking) event.preventDefault();
+  });
+  elements.vaultSendDialog.addEventListener("close", () => {
+    pendingVaultSend = null;
+    elements.vaultSendPassword.value = "";
+    elements.vaultSendError.textContent = "";
+  });
+  elements.vaultSendForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!pendingVaultSend || vaultSendUnlocking) return;
+    vaultSendUnlocking = true;
+    elements.vaultSendSubmit.disabled = true;
+    elements.vaultSendCancel.disabled = true;
+    try {
+      const password = elements.vaultSendPassword.value;
+      const result = await window.PrometheusVault.unlock(password);
+      if (killSwitchActive) {
+        window.PrometheusVault.lock();
+        pendingVaultSend = null;
+        elements.vaultSendDialog.close();
+        return;
+      }
+      renderVaultState();
+      setVaultMessage(result.initialized
+        ? "أُنشئت الخزنة المشفّرة. احتفظ بكلمتك الرئيسية؛ لا يمكن استعادتها."
+        : "فُتحت الخزنة بنجاح.");
+      const queuedSend = pendingVaultSend;
+      pendingVaultSend = null;
+      elements.vaultSendDialog.close();
+      if (queuedSend) await sendPrompt(queuedSend.prompt, queuedSend.saveMemory);
+    } catch (error) {
+      elements.vaultSendError.textContent = error.message || "تعذر فتح الخزنة.";
+    } finally {
+      vaultSendUnlocking = false;
+      elements.vaultSendSubmit.disabled = false;
+      elements.vaultSendCancel.disabled = false;
     }
   });
 
