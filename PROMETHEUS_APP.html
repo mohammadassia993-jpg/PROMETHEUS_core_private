@@ -269,48 +269,255 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+:root {
+  --surface: #151a22;
+  --surface-raised: #1d232d;
+  --surface-soft: #252d38;
+  --border: #303945;
+  --muted: #a6b0bd;
+  --subtle: #7f8a98;
+  --accent: #9bd8c8;
+  --accent-dark: #193d3b;
+}
+
+body {
+  min-height: 100dvh;
+  background: #101318;
+  color: #eef1f4;
+}
+
+.app-shell { display: flex; width: 100%; height: 100dvh; min-height: 0; flex-direction: column; overflow: hidden; }
+.topbar { min-height: 68px; flex: 0 0 auto; justify-content: flex-start; gap: 12px; padding: 10px clamp(14px, 3vw, 30px); background: rgba(18, 22, 28, .96); }
+.brand { gap: 10px; }
+.brand-mark { width: 38px; height: 38px; border-radius: 50%; }
+.brand strong { font-size: 13px; letter-spacing: .06em; }
+.brand small { font-size: 10px; }
+.topbar-status { display: none; }
+.topbar-spacer { flex: 1; }
+.icon-button {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: #e7edf2;
+  font-size: 19px;
+}
+.icon-button:hover { border-color: #69877e; background: var(--surface-soft); }
+.topbar select { width: auto; max-width: min(210px, 38vw); min-height: 42px; padding: 8px 12px; border-color: var(--border); border-radius: 999px; background: var(--surface-raised); }
+.theme-toggle { font-size: 17px; }
+.kill-button { min-height: 38px; padding: 8px 11px; }
+.chat-main { display: flex; width: 100%; min-height: 0; flex: 1; margin: 0; padding: 0; }
+.conversation-panel { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.conversation-heading { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 13px 18px 0; color: var(--muted); font-size: 12px; }
+.conversation-log { width: min(820px, 100%); min-height: 0; max-height: none; flex: 1; gap: 22px; margin: 0 auto; padding: 28px 20px 20px; border: 0; border-radius: 0; background: transparent; }
+.welcome-message { max-width: 700px; margin: auto; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.welcome-message .assistant-avatar { width: 48px; height: 48px; border-radius: 50%; font-size: 20px; }
+.welcome-message p { max-width: 540px; color: var(--muted); font-size: clamp(16px, 3vw, 19px); line-height: 2; }
+.chat-message { max-width: 90%; gap: 0; padding: 14px 16px; border: 1px solid rgba(135, 151, 167, .12); border-radius: 18px; background: var(--surface-raised); }
+.chat-message.is-user { align-self: flex-start; border-color: transparent; border-radius: 18px 18px 4px 18px; background: #27313a; }
+.chat-message > div { min-width: 0; }
+.chat-message .message-label { font-size: 11px; }
+.chat-message p { margin: 0; color: #e5e9ed; font-size: 16px; line-height: 1.95; white-space: pre-wrap; }
+.message-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; opacity: .76; }
+.message-actions .button { min-height: 30px; padding: 5px 8px; font-size: 10px; }
+.chat-composer {
+  position: relative;
+  width: min(820px, calc(100% - 28px));
+  flex: 0 0 auto;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom));
+  padding: 10px;
+  border: 1px solid #3a434d;
+  border-radius: 24px;
+  background: #1c222b;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .22);
+}
+.chat-composer textarea { min-height: 50px; max-height: 180px; padding: 12px 14px; border: 0; border-radius: 15px; background: transparent; color: #f3f5f7; font-size: 16px; line-height: 1.7; resize: vertical; }
+.chat-composer textarea:focus { border: 0; box-shadow: none; }
+.composer-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px 0; }
+.composer-attachments { display: flex; align-items: center; gap: 5px; }
+.composer-attachments .icon-button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--muted); font-size: 18px; }
+.composer-attachments .icon-button:hover { background: var(--surface-soft); color: #fff; }
+.composer-send { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-size: 18px; }
+.composer-options { margin: 4px 5px; color: var(--muted); font-size: 12px; }
+.composer-options summary { width: fit-content; cursor: pointer; }
+.composer-options-inner { display: grid; gap: 10px; padding: 12px 2px 4px; }
+.composer-options-inner .field-label { margin-top: 3px; }
+.composer-options-inner select { min-height: 42px; }
+.composer-options-inner .consent-option { font-size: 12px; }
+.composer-status { margin: 5px 4px 0; font-size: 11px; }
+.page-footer { display: none; }
+.drawer-backdrop { position: fixed; z-index: 20; inset: 0; border: 0; background: rgba(0, 0, 0, .54); }
+.drawer-backdrop[hidden], .app-drawer[hidden] { display: none; }
+.app-drawer {
+  position: fixed;
+  z-index: 21;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(460px, 92vw);
+  padding: 18px;
+  overflow: auto;
+  border-inline-end: 1px solid var(--border);
+  background: #171c24;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, .3);
+}
+.drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.drawer-heading h2 { margin: 0; font-size: 17px; }
+.drawer-section { margin: 12px 0; padding: 15px; scroll-margin-top: 14px; }
+.drawer-section .panel-heading h2 { font-size: 15px; }
+.drawer-section .governance-copy, .drawer-section .vault-intro { font-size: 12px; }
+.drawer-section .field-label, .drawer-section label:not(.upload-zone):not(.consent-option) { font-size: 12px; }
+.drawer-section .field-hint, .drawer-section .privacy-note { font-size: 11px; }
+.drawer-section .media-list { max-height: 270px; }
+.drawer-section .conversation-icon { display: none; }
+.drawer-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.drawer-nav .button { min-height: 34px; }
+.visually-hidden-input { display: none; }
+body[data-theme="light"] { color-scheme: light; background: #f5f6f7; color: #20252b; }
+body[data-theme="light"] .topbar { background: rgba(255, 255, 255, .96); }
+body[data-theme="light"] .topbar select,
+body[data-theme="light"] .icon-button { background: #fff; color: #28313a; }
+body[data-theme="light"] .conversation-heading,
+body[data-theme="light"] .welcome-message p { color: #5c6671; }
+body[data-theme="light"] .chat-message { border-color: #e2e5e8; background: #fff; }
+body[data-theme="light"] .chat-message.is-user { background: #e8edf0; }
+body[data-theme="light"] .chat-message p { color: #20252b; }
+body[data-theme="light"] .chat-composer { border-color: #d9dee3; background: #fff; box-shadow: 0 12px 35px rgba(26, 34, 41, .1); }
+body[data-theme="light"] .chat-composer textarea { color: #20252b; }
+body[data-theme="light"] .app-drawer { border-color: #d9dee3; background: #fff; }
+body[data-theme="light"] .panel { border-color: #dce1e5; background: linear-gradient(160deg, #fff, #f8f9fa); }
+body[data-theme="light"] .panel-heading h2,
+body[data-theme="light"] .pses-proposal h3,
+body[data-theme="light"] .connector-card h3,
+body[data-theme="light"] .media-item-title,
+body[data-theme="light"] .pums-record strong { color: #252b31; }
+body[data-theme="light"] .governance-copy,
+body[data-theme="light"] .pses-proposal p,
+body[data-theme="light"] .pums-record p { color: #535e68; }
+body[data-theme="light"] textarea,
+body[data-theme="light"] input,
+body[data-theme="light"] select { border-color: #cbd2d9; background: #fff; color: #20252b; }
+body[data-theme="light"] .media-item,
+body[data-theme="light"] .pses-proposal,
+body[data-theme="light"] .connector-card,
+body[data-theme="light"] .pums-record,
+body[data-theme="light"] .credential-card { border-color: #dce1e5; background: #f7f8f9; }
+body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f3f5; color: #3b4650; }
+
+@media (max-width: 600px) {
+  .topbar { min-height: 60px; padding-inline: 10px; gap: 7px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand small { display: none; }
+  .topbar select { max-width: 36vw; min-height: 38px; padding: 6px 9px; font-size: 12px; }
+  .topbar .icon-button { width: 38px; height: 38px; }
+  .kill-button { min-height: 36px; padding: 7px 8px; }
+  .drawer-section .kill-button { width: 100%; justify-content: center; margin-top: 12px; }
+  .conversation-heading { padding-top: 8px; }
+  .conversation-log { padding: 18px 14px 12px; }
+  .chat-message { max-width: 96%; padding: 12px 13px; }
+  .chat-message p { font-size: 15px; }
+  .chat-composer { width: calc(100% - 16px); margin-bottom: max(8px, env(safe-area-inset-bottom)); border-radius: 21px; }
+  .composer-attachments .icon-button { width: 34px; height: 34px; }
+  .app-drawer { padding: 12px; }
+  .drawer-section { padding: 13px; }
+}
+
   </style>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
+        <button id="drawer-toggle" class="icon-button" type="button" aria-label="فتح القائمة الجانبية" aria-controls="app-drawer" aria-expanded="false">☰</button>
         <a class="brand" href="#home" aria-label="PROMETHEUS - الرئيسية">
           <span class="brand-mark" aria-hidden="true">P</span>
           <span>
             <strong>PROMETHEUS</strong>
-            <small>مركز القيادة المحلي</small>
+            <small>مساحة محادثتك الخاصة</small>
           </span>
         </a>
+        <span class="topbar-spacer"></span>
+        <label class="sr-only" for="active-agent">الوكيل النشط</label>
+        <select id="active-agent" aria-label="اختر الوكيل النشط">
+          <option value="all">كل الوكلاء · MAOS</option>
+          <option value="deep-search">البحث العميق</option>
+          <option value="deep-thinking">التفكير العميق</option>
+          <option value="planning">التخطيط</option>
+          <option value="analysis">التحليل</option>
+          <option value="coding">البرمجة</option>
+          <option value="execution">التنفيذ</option>
+          <option value="review">المراجعة</option>
+        </select>
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="التبديل إلى الوضع الفاتح" title="تغيير المظهر">☼</button>
         <div class="topbar-status">
           <span class="status-dot" aria-hidden="true"></span>
           <span>تخزين محلي · الإرسال الخارجي بعد الموافقة</span>
         </div>
-        <button id="kill-switch" class="button button-danger kill-button" type="button" aria-pressed="false">
-          <span aria-hidden="true">⏻</span>
-          <span id="kill-switch-label">تفعيل الإيقاف الفوري</span>
-        </button>
       </header>
 
-      <main id="home" class="page-content">
-        <section class="welcome-row" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">مساحة عمل خاصة · لا توجد خدمات خارجية مفعّلة</p>
-            <h1 id="page-title">واجهة القيادة</h1>
-            <p class="welcome-copy">وجّه أفكارك، نظّم ملفاتك، وأدر مفاتيحك من مكان واحد — مع إبقاء بياناتك على جهازك.</p>
-          </div>
-          <div class="owner-badge">
-            <span class="owner-avatar" aria-hidden="true">م</span>
-              <span><strong>تحكم محلي</strong><small>لهذه الجلسة</small></span>
-          </div>
-        </section>
+      <main id="home" class="page-content chat-main">
+          <section class="panel conversation-panel" aria-labelledby="conversation-title">
+            <div class="conversation-heading"><h1 id="conversation-title">ما الذي يدور في ذهنك؟</h1></div>
+            <div id="conversation-log" class="conversation-log" aria-live="polite" aria-label="سجل المحادثة">
+              <div class="welcome-message">
+                <span class="assistant-avatar" aria-hidden="true">P</span>
+                <p>مرحباً بك. اكتب ما تريد التفكير فيه، واختر وكيلاً أو دع MAOS ينسّق الأدوار السبعة. تبقى بياناتك محلية ما لم توافق على الإرسال.</p>
+              </div>
+            </div>
+            <form id="prompt-form" class="chat-composer">
+              <label class="sr-only" for="prompt-input">اكتب توجيهاً</label>
+              <textarea id="prompt-input" rows="2" placeholder="اكتب رسالتك هنا..." maxlength="5000" required></textarea>
+              <details class="composer-options">
+                <summary>خيارات المهمة والخصوصية</summary>
+                <div class="composer-options-inner">
+                  <label class="field-label" for="uie-credential">مفتاح المزوّد من الخزنة</label>
+                  <select id="uie-credential"><option value="">افتح الخزنة لاختيار مفتاح</option></select>
+                  <label class="consent-option">
+                    <input id="external-consent" type="checkbox">
+                    <span>أوافق على إرسال التوجيه والذاكرة ذات الصلة ومخرجات الأدوار السابقة إلى المزوّد. قد تنشأ حتى ٧ طلبات وتكاليف استخدام.</span>
+                  </label>
+                  <label class="consent-option">
+                    <input id="save-memory" type="checkbox">
+                    <span>احفظ التوجيه والنتائج في الذاكرة المحلية (غير مشفّرة؛ لا تحفظ أسراراً).</span>
+                  </label>
+                  <p id="uie-status" class="field-hint composer-status" aria-live="polite">لن يبدأ أي اتصال خارجي دون موافقتك لهذه المهمة.</p>
+                </div>
+              </details>
+              <div class="composer-controls">
+                <div class="composer-attachments" aria-label="إرفاق ملفات">
+                  <button id="attach-file" class="icon-button" type="button" aria-label="إرفاق ملف" title="إرفاق ملف">＋</button>
+                  <button id="attach-image" class="icon-button" type="button" aria-label="إرفاق صورة" title="إرفاق صورة">▧</button>
+                  <button id="attach-video" class="icon-button" type="button" aria-label="إرفاق فيديو" title="إرفاق فيديو">▷</button>
+                  <span class="field-hint">حتى ٥٠٠٠ حرف</span>
+                </div>
+                <button id="prompt-submit" class="button button-primary composer-send" type="submit" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
+              </div>
+              <input id="file-input" class="visually-hidden-input" type="file" multiple>
+            </form>
+          </section>
+      </main>
 
-        <section id="governance" class="governance-card panel" aria-labelledby="governance-title">
+      <button id="drawer-backdrop" class="drawer-backdrop" type="button" aria-label="إغلاق القائمة" hidden></button>
+      <aside id="app-drawer" class="app-drawer" aria-label="القائمة والإعدادات" aria-hidden="true" hidden>
+        <div class="drawer-heading">
+          <h2>القائمة والإعدادات</h2>
+          <button id="drawer-close" class="icon-button" type="button" aria-label="إغلاق القائمة">×</button>
+        </div>
+        <nav class="drawer-nav" aria-label="التنقل بين الأقسام">
+          <a class="button button-quiet" href="#governance">الأمان</a>
+          <a class="button button-quiet" href="#media">الوسائط</a>
+          <a class="button button-quiet" href="#vault">الخزنة</a>
+          <a class="button button-quiet" href="#pums">الذاكرة</a>
+          <a class="button button-quiet" href="#evolution-connectors">التطوير والموصلات</a>
+        </nav>
+
+        <section id="governance" class="governance-card panel drawer-section" aria-labelledby="governance-title">
           <div class="panel-heading">
             <div class="heading-icon governance-icon" aria-hidden="true">◆</div>
-            <div>
-              <p class="eyebrow">بوابة الحوكمة والأمان</p>
-              <h2 id="governance-title">أنت صاحب القرار</h2>
-            </div>
+            <div><p class="eyebrow">بوابة الحوكمة والأمان</p><h2 id="governance-title">أنت صاحب القرار</h2></div>
             <span id="governance-status" class="status-pill">العمليات مفعّلة</span>
           </div>
           <p class="governance-copy">لا يُرسل أي طلب إلى مزوّد خارجي إلا بعد تفعيل الموافقة لكل مهمة. عندها يُرسل نص التوجيه والذاكرة ذات الصلة فقط؛ لا تُرسل ملفات المكتبة. يوقف المفتاح التفاعل ويُلغي المهمة الجارية ويقفل الخزنة.</p>
@@ -318,79 +525,37 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
             <span><span class="status-dot" aria-hidden="true"></span> <span id="task-governance-status">لا توجد مهمة خارجية قيد التشغيل</span></span>
             <span id="pwa-status">جاهز للاستخدام دون اتصال</span>
           </div>
+          <button id="kill-switch" class="button button-danger kill-button" type="button" aria-pressed="false"><span aria-hidden="true">⏻</span><span id="kill-switch-label">تفعيل الإيقاف الفوري</span></button>
         </section>
 
-        <div class="workspace-grid">
-          <section class="panel conversation-panel" aria-labelledby="conversation-title">
-            <div class="panel-heading">
-              <div class="heading-icon conversation-icon" aria-hidden="true">✦</div>
-              <div>
-                <p class="eyebrow">UIE · تنسيق MAOS</p>
-                <h2 id="conversation-title">المحادثة والتوجيه</h2>
-              </div>
-              <span class="local-tag">بموافقتك</span>
-            </div>
-            <div id="conversation-log" class="conversation-log" aria-live="polite" aria-label="سجل المحادثة">
-              <div class="welcome-message">
-                <span class="assistant-avatar" aria-hidden="true">P</span>
-                <p>اختر مفتاح مزوّد من الخزنة ووافق صراحةً قبل إرسال المهمة. ينسّق MAOS سبعة أدوار متتابعة؛ لا تنفذ الواجهة شيفرة أو إجراءات خارجية.</p>
-              </div>
-            </div>
-            <form id="prompt-form" class="prompt-form">
-              <label class="sr-only" for="prompt-input">اكتب توجيهاً</label>
-              <textarea id="prompt-input" rows="2" placeholder="اكتب توجيهاً أو فكرة..." maxlength="5000" required></textarea>
-              <label class="field-label" for="uie-credential">مفتاح المزوّد من الخزنة</label>
-              <select id="uie-credential">
-                <option value="">افتح الخزنة لاختيار مفتاح</option>
-              </select>
-              <label class="consent-option">
-                <input id="external-consent" type="checkbox">
-                <span>أوافق على إرسال التوجيه والذاكرة ذات الصلة ومخرجات الأدوار السابقة إلى المزوّد. قد تنشأ حتى ٧ طلبات وتكاليف استخدام.</span>
-              </label>
-              <label class="consent-option">
-                <input id="save-memory" type="checkbox">
-                <span>احفظ التوجيه والنتائج في الذاكرة المحلية (غير مشفّرة؛ لا تحفظ أسراراً).</span>
-              </label>
-              <p id="uie-status" class="field-hint" aria-live="polite">لن يبدأ أي اتصال خارجي دون موافقتك لهذه المهمة.</p>
-              <div class="prompt-footer">
-                <span class="field-hint">حتى ٥٠٠٠ حرف · ٧ أدوار متتابعة</span>
-                <button id="prompt-submit" class="button button-primary" type="submit"><span>بدء المهمة</span><span aria-hidden="true">←</span></button>
-              </div>
-            </form>
-          </section>
+        <section id="media" class="panel media-panel drawer-section" aria-labelledby="media-title">
+          <div class="panel-heading">
+            <div class="heading-icon media-icon" aria-hidden="true">▧</div>
+            <div><p class="eyebrow">إدارة الملفات والوسائط</p><h2 id="media-title">مكتبة الجلسة</h2></div>
+            <span id="media-count" class="count-pill">٠ عناصر</span>
+          </div>
+          <form id="text-item-form" class="text-item-form">
+            <label for="text-item-input">أضف نصاً إلى المكتبة</label>
+            <textarea id="text-item-input" rows="2" maxlength="20000" placeholder="الصق نصاً أو ملاحظة هنا..."></textarea>
+            <button class="button button-secondary" type="submit">إضافة النص</button>
+          </form>
+          <label id="upload-zone" class="upload-zone" for="file-input">
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+            <span><strong>اسحب الملفات هنا أو اختر من جهازك</strong><small>صور، فيديو، مستندات وملفات نصية · لا يتم رفعها إلى الإنترنت</small></span>
+          </label>
+          <div class="media-toolbar" aria-label="إجراءات المكتبة">
+            <button id="share-items" class="button button-quiet" type="button">مشاركة المحدد</button>
+            <button id="copy-items" class="button button-quiet" type="button">نسخ الكل</button>
+            <button id="delete-selected" class="button button-quiet" type="button">حذف المحدد</button>
+            <button id="delete-all" class="button button-quiet danger-text" type="button">حذف الكل</button>
+          </div>
+          <div id="media-list" class="media-list" aria-live="polite">
+            <div class="empty-state"><span aria-hidden="true">▱</span><p>مكتبتك فارغة حالياً</p><small>أضف نصاً أو اختر ملفات لتظهر هنا</small></div>
+          </div>
+          <p class="privacy-note">الملفات محفوظة في ذاكرة الجلسة فقط، وتُزال عند إغلاق الصفحة.</p>
+        </section>
 
-          <section class="panel media-panel" aria-labelledby="media-title">
-            <div class="panel-heading">
-              <div class="heading-icon media-icon" aria-hidden="true">▧</div>
-              <div>
-                <p class="eyebrow">إدارة الملفات والوسائط</p>
-                <h2 id="media-title">مكتبة الجلسة</h2>
-              </div>
-              <span id="media-count" class="count-pill">٠ عناصر</span>
-            </div>
-            <form id="text-item-form" class="text-item-form">
-              <label for="text-item-input">أضف نصاً إلى المكتبة</label>
-              <textarea id="text-item-input" rows="2" maxlength="20000" placeholder="الصق نصاً أو ملاحظة هنا..."></textarea>
-              <button class="button button-secondary" type="submit">إضافة النص</button>
-            </form>
-            <label id="upload-zone" class="upload-zone" for="file-input">
-              <span class="upload-symbol" aria-hidden="true">↑</span>
-              <span><strong>اسحب الملفات هنا أو اختر من جهازك</strong><small>صور، فيديو، مستندات وملفات نصية · لا يتم رفعها إلى الإنترنت</small></span>
-              <input id="file-input" type="file" multiple>
-            </label>
-            <div class="media-toolbar" aria-label="إجراءات المكتبة">
-              <button id="share-items" class="button button-quiet" type="button">مشاركة المحدد</button>
-              <button id="copy-items" class="button button-quiet" type="button">نسخ الكل</button>
-              <button id="delete-selected" class="button button-quiet" type="button">حذف المحدد</button>
-              <button id="delete-all" class="button button-quiet danger-text" type="button">حذف الكل</button>
-            </div>
-            <div id="media-list" class="media-list" aria-live="polite">
-              <div class="empty-state"><span aria-hidden="true">▱</span><p>مكتبتك فارغة حالياً</p><small>أضف نصاً أو اختر ملفات لتظهر هنا</small></div>
-            </div>
-            <p class="privacy-note">الملفات محفوظة في ذاكرة الجلسة فقط، وتُزال عند إغلاق الصفحة.</p>
-          </section>
-
-          <section id="vault" class="panel vault-panel" aria-labelledby="vault-title">
+        <section id="vault" class="panel vault-panel drawer-section" aria-labelledby="vault-title">
             <div class="panel-heading">
               <div class="heading-icon vault-icon" aria-hidden="true">⌑</div>
               <div>
@@ -431,9 +596,8 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
                 <button class="button button-secondary" type="submit">حفظ مشفّر محلياً</button>
               </form>
             </div>
-          </section>
-        </div>
-        <section id="evolution-connectors" class="panel evolution-panel" aria-labelledby="evolution-title">
+        </section>
+        <section id="evolution-connectors" class="panel evolution-panel drawer-section" aria-labelledby="evolution-title">
           <div class="panel-heading">
             <div class="heading-icon evolution-icon" aria-hidden="true">⌘</div>
             <div>
@@ -498,7 +662,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
             </div>
           </div>
         </section>
-        <section id="pums" class="panel pums-panel" aria-labelledby="pums-title">
+        <section id="pums" class="panel pums-panel drawer-section" aria-labelledby="pums-title">
           <div class="panel-heading">
             <div class="heading-icon pums-icon" aria-hidden="true">⌕</div>
             <div>
@@ -512,8 +676,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
           <div id="pums-list" class="pums-list" aria-live="polite"></div>
           <p class="privacy-note">تُخزّن السجلات اختيارياً في هذا المتصفح دون تشفير، ولا تتصل بقاعدة PROMETHEUS CORE؛ تجنّب حفظ البيانات الحساسة.</p>
         </section>
-        <footer class="page-footer"><span>PROMETHEUS CORE · واجهة أولية محلية</span><span>لا تضع أسراراً على جهاز مشترك</span></footer>
-      </main>
+      </aside>
       <div id="app-notice" class="app-notice" role="status" aria-live="polite" hidden></div>
     </div>
     <script>
@@ -861,12 +1024,12 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   ]);
   const MAX_CONTEXT_LENGTH = 9000;
 
-  function makeTask(agent, index) {
+  function makeTask(agent, index, agents) {
     return {
       id: `${index + 1}-${agent.id}`,
       owner: agent.id,
       title: agent.name,
-      dependencies: index ? [`${index}-${AGENTS[index - 1].id}`] : [],
+      dependencies: index ? [`${index}-${agents[index - 1].id}`] : [],
       acceptanceCriteria: "تسليم نتيجة موجزة قابلة للمراجعة دون ادعاء تنفيذ أو تحقق غير حاصل.",
       status: "queued",
       output: ""
@@ -886,15 +1049,17 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   window.PrometheusMAOS = Object.freeze({
     agents: AGENTS.map(({ id, name }) => ({ id, name })),
 
-    async run({ prompt, credentialId, memory = "", signal, onProgress = () => {} }) {
+    async run({ prompt, credentialId, memory = "", signal, agentId = "all", onProgress = () => {} }) {
       if (typeof prompt !== "string" || !prompt.trim()) throw new Error("أدخل توجيهاً صالحاً.");
+      const selectedAgents = agentId === "all" ? AGENTS : AGENTS.filter((agent) => agent.id === agentId);
+      if (!selectedAgents.length) throw new Error("الوكيل المحدد غير موجود.");
       const taskId = window.crypto.randomUUID();
-      const tasks = AGENTS.map(makeTask);
+      const tasks = selectedAgents.map((agent, index) => makeTask(agent, index, selectedAgents));
       const outputs = [];
       let status = "completed";
 
-      for (let index = 0; index < AGENTS.length; index += 1) {
-        const agent = AGENTS[index];
+      for (let index = 0; index < selectedAgents.length; index += 1) {
+        const agent = selectedAgents[index];
         const task = tasks[index];
         if (signal?.aborted) {
           task.status = "cancelled";
@@ -902,7 +1067,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
           break;
         }
         task.status = "in_progress";
-        onProgress({ taskId, task: { ...task }, index, total: AGENTS.length });
+        onProgress({ taskId, task: { ...task }, index, total: selectedAgents.length });
         try {
           task.output = await window.PrometheusUIE.complete({
             credentialId,
@@ -919,7 +1084,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
           status = task.status;
           break;
         }
-        onProgress({ taskId, task: { ...task }, index, total: AGENTS.length });
+        onProgress({ taskId, task: { ...task }, index, total: selectedAgents.length });
       }
 
       for (const task of tasks) {
@@ -1465,6 +1630,15 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   const elements = {
     killSwitch: $("#kill-switch"),
     killSwitchLabel: $("#kill-switch-label"),
+    drawer: $("#app-drawer"),
+    drawerToggle: $("#drawer-toggle"),
+    drawerClose: $("#drawer-close"),
+    drawerBackdrop: $("#drawer-backdrop"),
+    themeToggle: $("#theme-toggle"),
+    activeAgent: $("#active-agent"),
+    attachFile: $("#attach-file"),
+    attachImage: $("#attach-image"),
+    attachVideo: $("#attach-video"),
     governanceStatus: $("#governance-status"),
     taskGovernanceStatus: $("#task-governance-status"),
     promptForm: $("#prompt-form"),
@@ -1526,6 +1700,15 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
     elements.appNotice.classList.toggle("is-error", isError);
     elements.appNotice.hidden = false;
     noticeTimer = window.setTimeout(() => { elements.appNotice.hidden = true; }, 4200);
+  }
+
+  function setDrawerOpen(open) {
+    elements.drawer.hidden = !open;
+    elements.drawer.setAttribute("aria-hidden", String(!open));
+    elements.drawerBackdrop.hidden = !open;
+    elements.drawerToggle.setAttribute("aria-expanded", String(open));
+    if (open) elements.drawerClose.focus();
+    else elements.drawerToggle.focus();
   }
 
   const evolution = window.PrometheusEvolution.create({
@@ -1673,6 +1856,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   function appendMessage(label, text) {
     const article = document.createElement("article");
     article.className = "chat-message";
+    if (label === "توجيهك") article.classList.add("is-user");
     const body = document.createElement("div");
     const title = document.createElement("span");
     const message = document.createElement("p");
@@ -1688,6 +1872,18 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
       propose.textContent = "اقتراح كمهارة";
       body.append(propose);
     }
+    const actions = document.createElement("div");
+    actions.className = "message-actions";
+    for (const [action, textLabel] of [["copy", "نسخ"], ["share", "مشاركة"], ["delete", "حذف"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button-quiet";
+      button.dataset.messageAction = action;
+      button.textContent = textLabel;
+      button.setAttribute("aria-label", `${textLabel} رسالة ${label}`);
+      actions.append(button);
+    }
+    body.append(actions);
     article.append(body);
     elements.conversationLog.append(article);
     elements.conversationLog.scrollTop = elements.conversationLog.scrollHeight;
@@ -1962,6 +2158,31 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   }
 
   elements.killSwitch.addEventListener("click", () => setKillSwitch(!killSwitchActive));
+  elements.drawerToggle.addEventListener("click", () => setDrawerOpen(true));
+  elements.drawerClose.addEventListener("click", () => setDrawerOpen(false));
+  elements.drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+  elements.drawer.querySelectorAll(".drawer-nav a").forEach((link) => {
+    link.addEventListener("click", () => setDrawerOpen(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !elements.drawer.hidden) setDrawerOpen(false);
+  });
+  elements.themeToggle.addEventListener("click", () => {
+    const light = document.body.dataset.theme !== "light";
+    document.body.dataset.theme = light ? "light" : "dark";
+    elements.themeToggle.textContent = light ? "☾" : "☼";
+    elements.themeToggle.setAttribute("aria-label", light ? "التبديل إلى الوضع الداكن" : "التبديل إلى الوضع الفاتح");
+  });
+  for (const [button, accept] of [
+    [elements.attachFile, "*/*"],
+    [elements.attachImage, "image/*"],
+    [elements.attachVideo, "video/*"]
+  ]) {
+    button.addEventListener("click", () => {
+      elements.fileInput.accept = accept;
+      elements.fileInput.click();
+    });
+  }
   document.querySelectorAll("[role='tab']").forEach((tab) => {
     tab.addEventListener("click", () => {
       const selected = tab.getAttribute("aria-controls");
@@ -1997,10 +2218,33 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
       notify(error.message || "تعذر تحديث المقترح.", true);
     }
   });
-  elements.conversationLog.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-propose-skill]");
-    if (!button) return;
-    const article = button.closest(".chat-message");
+  elements.conversationLog.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest("button");
+    const article = button?.closest(".chat-message");
+    if (!button || !article) return;
+    if (button.dataset.messageAction) {
+      const text = article.querySelector("p")?.textContent || "";
+      try {
+        if (button.dataset.messageAction === "copy") {
+          await navigator.clipboard.writeText(text);
+          notify("نُسخت الرسالة إلى الحافظة.");
+        } else if (button.dataset.messageAction === "share") {
+          if (navigator.share) await navigator.share({ title: "رسالة من PROMETHEUS", text });
+          else {
+            await navigator.clipboard.writeText(text);
+            notify("المشاركة غير متاحة؛ نُسخت الرسالة إلى الحافظة.");
+          }
+        } else if (button.dataset.messageAction === "delete") {
+          article.remove();
+          notify("حُذفت الرسالة من سجل المحادثة.");
+        }
+      } catch (error) {
+        notify(error.message || "تعذر تنفيذ إجراء الرسالة.", true);
+      }
+      return;
+    }
+    if (!button.matches("[data-propose-skill]")) return;
     const text = article.querySelector("p")?.textContent || "";
     try {
       evolution.propose({
@@ -2130,6 +2374,7 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
       const result = await window.PrometheusMAOS.run({
         prompt,
         credentialId: credential.id,
+        agentId: elements.activeAgent.value,
         memory,
         signal: controller.signal,
         onProgress: ({ task }) => {
@@ -2154,7 +2399,9 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
         });
         renderPums();
       }
-      notify(result.status === "completed" ? "اكتملت الأدوار السبعة." : "لم تكتمل جميع الأدوار؛ راجع الحالة والمخرجات الجزئية.", result.status !== "completed");
+      notify(result.status === "completed"
+        ? (elements.activeAgent.value === "all" ? "اكتملت الأدوار السبعة." : "اكتمل الوكيل المحدد.")
+        : "لم تكتمل جميع الأدوار؛ راجع الحالة والمخرجات الجزئية.", result.status !== "completed");
     } catch (error) {
       notify(error.message || "تعذر تشغيل المهمة.", true);
     } finally {
@@ -2174,6 +2421,11 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   elements.fileInput.addEventListener("change", () => {
     addFiles(Array.from(elements.fileInput.files || []));
     elements.fileInput.value = "";
+    elements.fileInput.accept = "";
+  });
+  elements.uploadZone.addEventListener("click", (event) => {
+    event.preventDefault();
+    elements.fileInput.click();
   });
   for (const eventName of ["dragenter", "dragover"]) {
     elements.uploadZone.addEventListener(eventName, (event) => {
@@ -2275,7 +2527,9 @@ body.is-killed .governance-card .governance-icon { background: #542f38; color: #
   });
 
   document.addEventListener("click", (event) => {
-    if (killSwitchActive && !elements.killSwitch.contains(event.target)) {
+    if (killSwitchActive && !elements.killSwitch.contains(event.target) &&
+        !elements.drawerToggle.contains(event.target) &&
+        !elements.drawerClose.contains(event.target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
