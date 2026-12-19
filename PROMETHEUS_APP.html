@@ -4,9 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#101723">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PROMETHEUS">
     <meta name="description" content="واجهة PROMETHEUS المحلية لإدارة التوجيه والوسائط والخزنة والحوكمة.">
     <title>PROMETHEUS | واجهة القيادة</title>
     <link rel="icon" href="data:,">
+    <link rel="manifest" href="./manifest.json">
     <style>
 :root {
   color-scheme: dark;
@@ -313,6 +318,12 @@ body {
 .icon-button:hover { border-color: #69877e; background: var(--surface-soft); }
 .topbar select { width: auto; max-width: min(210px, 38vw); min-height: 42px; padding: 8px 12px; border-color: var(--border); border-radius: 999px; background: var(--surface-raised); }
 .theme-toggle { font-size: 17px; }
+.install-app-button {
+  min-height: 38px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.install-app-button svg { width: 18px; height: 18px; flex: 0 0 auto; }
 .kill-button { min-height: 38px; padding: 8px 11px; }
 .chat-main { display: flex; width: 100%; min-height: 0; flex: 1; margin: 0; padding: 0; }
 .conversation-panel { display: flex; min-height: 0; flex: 1; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -458,6 +469,8 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
   .brand-mark { width: 34px; height: 34px; }
   .brand small { display: none; }
   .topbar .icon-button { width: 38px; height: 38px; }
+  .install-app-button { min-height: 38px; width: 38px; padding: 8px; border-radius: 50%; }
+  .install-app-button span { display: none; }
   .kill-button { min-height: 36px; padding: 7px 8px; }
   .drawer-section .kill-button { width: 100%; justify-content: center; margin-top: 12px; }
   .conversation-heading { padding-top: 8px; }
@@ -493,6 +506,14 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
           </span>
         </a>
         <span class="topbar-spacer"></span>
+        <button id="install-app" class="button button-secondary install-app-button" type="button" aria-label="تثبيت التطبيق على الشاشة الرئيسية" title="تثبيت التطبيق على الشاشة الرئيسية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span>تثبيت التطبيق على الشاشة الرئيسية</span>
+        </button>
         <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="التبديل إلى الوضع الفاتح" title="تغيير المظهر">☼</button>
         <div class="topbar-status">
           <span class="status-dot" aria-hidden="true"></span>
@@ -970,8 +991,8 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
       model: "gpt-4o-mini"
     },
     Gemini: {
-      endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-      model: "gemini-2.0-flash"
+      endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      model: "gemini-2.5-flash"
     }
   });
   const MAX_INPUT_LENGTH = 12000;
@@ -1025,11 +1046,13 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
   }
 
   async function requestGemini(config, apiKey, role, prompt, signal) {
-    const response = await window.fetch(config.endpoint, {
+    const trimmedApiKey = apiKey.trim();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`;
+    const response = await window.fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
+        "x-goog-api-key": trimmedApiKey
       },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildSystemInstruction(role) }] },
@@ -1038,7 +1061,16 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
       }),
       signal
     });
-    if (!response.ok) throw new Error(`تعذر الاتصال بمزوّد Gemini (HTTP ${response.status}).`);
+    if (!response.ok) {
+      let details = "";
+      try {
+        const errorBody = await response.json();
+        details = JSON.stringify(errorBody, null, 2);
+      } catch {
+        details = await response.text().catch(() => "");
+      }
+      throw new Error(`تعذر الاتصال بمزوّد Gemini (HTTP ${response.status})${details ? `:\n${details}` : "."}`);
+    }
     const result = await response.json();
     const text = result.candidates?.[0]?.content?.parts
       ?.map((part) => part.text || "")
@@ -1056,14 +1088,15 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
       }
       const credential = window.PrometheusVault.getSecret(credentialId);
       const config = getProviderConfig(credential.provider);
-      if (typeof credential.secret !== "string" || !credential.secret) {
+      if (typeof credential.secret !== "string" || !credential.secret.trim()) {
         throw new Error("المفتاح المحفوظ فارغ.");
       }
+      const apiKey = credential.secret.trim();
       const prompt = buildPrompt({ task, context });
       if (credential.provider === "OpenAI") {
-        return requestOpenAI(config, credential.secret, role, prompt, signal);
+        return requestOpenAI(config, apiKey, role, prompt, signal);
       }
-      return requestGemini(config, credential.secret, role, prompt, signal);
+      return requestGemini(config, apiKey, role, prompt, signal);
     }
   });
 })();
@@ -1715,6 +1748,7 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
   let killSwitchActive = false;
   let activeTaskController = null;
   let noticeTimer;
+  let installPrompt = null;
 
   const elements = {
     killSwitch: $("#kill-switch"),
@@ -1728,6 +1762,7 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
     settingsBack: $("#settings-back"),
     settingsViews: Array.from(document.querySelectorAll("[data-setting-view]")),
     themeToggle: $("#theme-toggle"),
+    installApp: $("#install-app"),
     activeAgent: $("#active-agent"),
     attachFile: $("#attach-file"),
     attachImage: $("#attach-image"),
@@ -2364,6 +2399,29 @@ body[data-theme="light"] .button-quiet { border-color: #d5dbe0; background: #f1f
     elements.themeToggle.textContent = light ? "☾" : "☼";
     elements.themeToggle.setAttribute("aria-label", light ? "التبديل إلى الوضع الداكن" : "التبديل إلى الوضع الفاتح");
   });
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    elements.installApp.hidden = true;
+  });
+  elements.installApp.addEventListener("click", async () => {
+    if (!installPrompt) {
+      window.alert("في متصفح Chrome: افتح قائمة المتصفح ⋮ ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+  });
+  if (window.matchMedia("(display-mode: standalone)").matches) {
+    elements.installApp.hidden = true;
+  }
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register(new URL("./sw.js", window.location.href)).catch(() => {});
+  }
   for (const [button, accept] of [
     [elements.attachFile, "*/*"],
     [elements.attachImage, "image/*"],

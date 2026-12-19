@@ -7,8 +7,8 @@
       model: "gpt-4o-mini"
     },
     Gemini: {
-      endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-      model: "gemini-2.0-flash"
+      endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      model: "gemini-2.5-flash"
     }
   });
   const MAX_INPUT_LENGTH = 12000;
@@ -62,11 +62,13 @@
   }
 
   async function requestGemini(config, apiKey, role, prompt, signal) {
-    const response = await window.fetch(config.endpoint, {
+    const trimmedApiKey = apiKey.trim();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`;
+    const response = await window.fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
+        "x-goog-api-key": trimmedApiKey
       },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildSystemInstruction(role) }] },
@@ -75,7 +77,16 @@
       }),
       signal
     });
-    if (!response.ok) throw new Error(`تعذر الاتصال بمزوّد Gemini (HTTP ${response.status}).`);
+    if (!response.ok) {
+      let details = "";
+      try {
+        const errorBody = await response.json();
+        details = JSON.stringify(errorBody, null, 2);
+      } catch {
+        details = await response.text().catch(() => "");
+      }
+      throw new Error(`تعذر الاتصال بمزوّد Gemini (HTTP ${response.status})${details ? `:\n${details}` : "."}`);
+    }
     const result = await response.json();
     const text = result.candidates?.[0]?.content?.parts
       ?.map((part) => part.text || "")
@@ -93,14 +104,15 @@
       }
       const credential = window.PrometheusVault.getSecret(credentialId);
       const config = getProviderConfig(credential.provider);
-      if (typeof credential.secret !== "string" || !credential.secret) {
+      if (typeof credential.secret !== "string" || !credential.secret.trim()) {
         throw new Error("المفتاح المحفوظ فارغ.");
       }
+      const apiKey = credential.secret.trim();
       const prompt = buildPrompt({ task, context });
       if (credential.provider === "OpenAI") {
-        return requestOpenAI(config, credential.secret, role, prompt, signal);
+        return requestOpenAI(config, apiKey, role, prompt, signal);
       }
-      return requestGemini(config, credential.secret, role, prompt, signal);
+      return requestGemini(config, apiKey, role, prompt, signal);
     }
   });
 })();
